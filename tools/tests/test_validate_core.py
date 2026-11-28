@@ -73,7 +73,7 @@ def test_same_model_and_unknown(repo, worker, reviewer, expected):
     actual = codes()
     assert (expected in actual) if expected else ('SAME_MODEL' not in actual and 'MODEL_UNKNOWN' not in actual)
 def test_claim_mismatch_and_unknown_behavior(repo):
-    make_run(repo, self_check=[{'done_when': 1, 'claim': 'PASS', 'evidence': 'missing.txt'}, {'done_when': 2, 'claim': 'PASS', 'evidence': 'present.txt'}])
+    make_run(repo, evidence=['missing.txt', 'present.txt'], self_check=[{'done_when': 1, 'claim': 'PASS', 'evidence': 'missing.txt'}, {'done_when': 2, 'claim': 'PASS', 'evidence': 'present.txt'}])
     (repo / 'present.txt').write_text('exists', encoding='utf-8')
     commit_changes()
     issues = [x for x in validate.check(os.environ['TK_TEST_BASE']) if x['code'] == 'CLAIM_MISMATCH']
@@ -100,6 +100,34 @@ def test_prohibited_test_mention_is_not_authorization():
 def test_claim_fail_contradicts_independent_file_existence(repo):
     make_run(repo, self_check=[{'done_when': 1, 'claim': 'FAIL', 'evidence': 'proof.txt'}])
     assert 'CLAIM_MISMATCH' in codes()
+@pytest.mark.parametrize(('goal', 'claim', 'evidence', 'listed', 'present', 'working_only', 'expected'), [
+    ('behavior works', 'PASS', '21 tests passed', False, False, False, False),
+    ('behavior works', 'PASS', '21/21', False, False, False, False),
+    ('behavior works', 'PASS', 'missing.txt', True, False, False, True),
+    ('behavior works', 'PASS', 'proof.txt', True, True, False, False),
+    ('behavior works', 'PASS', 'missing.txt', False, False, False, False),
+    ('file exists: README.md', 'PASS', 'README.md', False, False, False, True),
+    ('file exists: proof.txt', 'FAIL', 'proof.txt', False, True, False, True),
+    ('behavior works', 'FAIL', 'proof.txt', True, True, False, False),
+    ('behavior works', 'PASS', 'missing report.txt', False, False, False, False),
+    ('behavior works', 'PASS', 'dir/../missing.txt', True, False, False, False),
+    ('behavior works', 'PASS', 'report..txt', True, False, False, True),
+    ('behavior works', 'PASS', 'work-only.txt', True, False, True, True),
+])
+def test_e40_reference_contract(repo, monkeypatch, goal, claim, evidence, listed, present, working_only, expected):
+    source = repo / validate.SOURCE
+    text = source.read_text(encoding='utf-8').replace('"behavior works"', json.dumps(goal))
+    source.write_text(text, encoding='utf-8')
+    subprocess.run(['git', 'add', '--', validate.SOURCE], check=True)
+    subprocess.run(['git', 'commit', '--allow-empty', '-qm', 'goal'], check=True)
+    monkeypatch.setenv('TK_TEST_BASE', subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())
+    make_run(repo, evidence=[evidence] if listed else [], self_check=[{'done_when': 2, 'claim': claim, 'evidence': evidence}])
+    commit_changes()
+    if working_only:
+        (repo / evidence).write_text('untracked', encoding='utf-8')
+    found = [i for i in validate.check(os.environ['TK_TEST_BASE']) if i['code'] == 'CLAIM_MISMATCH']
+    assert len(found) == int(expected)
+    assert all('done_when 2:' in i['detail'] for i in found)
 def test_dec0039_b3_model_unknown_is_not_a_failure(repo):
     p = repo / '04_control/decisions/DEC-0039_quy-tac-van-hanh.md'
     p.parent.mkdir(parents=True)

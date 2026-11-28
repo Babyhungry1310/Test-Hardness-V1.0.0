@@ -142,13 +142,17 @@ def check(base):
             if not isinstance(entry, dict):
                 continue
             n, claim, evidence = entry.get('done_when'), entry.get('claim'), entry.get('evidence')
-            if isinstance(n, int) and 1 <= n <= len(goals) and claim == 'PASS' and isinstance(evidence, str):
-                if re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_./ -]*', evidence) and '..' not in Path(evidence).parts and not exists(evidence):
-                    add('CLAIM_MISMATCH', path, f'done_when {n}: missing {evidence}')
-            if isinstance(n, int) and 1 <= n <= len(goals) and claim == 'FAIL' and isinstance(evidence, str):
-                goal = str(goals[n - 1]).strip()
-                if goal == 'file exists: ' + evidence and exists(evidence):
-                    add('CLAIM_MISMATCH', path, f'done_when {n}: file exists {evidence}')
+            if not isinstance(n, int) or not 1 <= n <= len(goals) or not isinstance(evidence, str):
+                continue
+            goal_file = str(goals[n - 1]).strip() == 'file exists: ' + evidence
+            referenced = evidence in (data.get('evidence') or []) or goal_file
+            if not referenced or '..' in Path(evidence).parts or Path(evidence).is_absolute() or '\\' in evidence:
+                continue
+            present = exists(evidence)
+            if claim == 'PASS' and not present:
+                add('CLAIM_MISMATCH', path, f'done_when {n}: missing {evidence}')
+            if claim == 'FAIL' and goal_file and present:
+                add('CLAIM_MISMATCH', path, f'done_when {n}: file exists {evidence}')
         scope = set(card.get('write_scope') or [])
         cycle = str(card.get('cycle', ''))
         for status, changed in diff:
