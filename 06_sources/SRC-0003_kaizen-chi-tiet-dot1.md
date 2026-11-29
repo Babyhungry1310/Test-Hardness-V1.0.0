@@ -1244,6 +1244,10 @@ constraints:
   - "DEC lien tuc: cham theo chenh lech: PR khong tao khoang trong moi, DEC moi = so lon nhat + 1; khoang trong lich su DEC-0022..0025, DEC-0027 la da biet (DEC-0037 dot 2 ghi nhan), khong bao loi"
   - "VERSION: dang X.Y.Z; khong giam so voi base; PR upgrade/ tang dung mot lan (E25 REJECTED)"
   - "STATE: C6 (HARNESS 8.3); chi doc, khong ghi, khong sync (E29)"
+  - "C6: PHASE/CYCLE theo PREFLIGHT buoc 11, plan va cong chu ky. Muc 2 doi chieu ID/trang thai rui ro dang mo voi status moi nhat trong 04_control/risks; muc 3 lay toi da 9 DEC ACTIVE moi nhat theo ID giam dan tu 04_control/decisions; muc 5 doi chieu cac bullet cua 00_brief/BRIEF.md muc Khong lam. Bo qua dong con tro toi so day du."
+  - "done_when 1 → tools/tests/test_drift_check.py::test_drift_matrix: doi chieu finding dung nhom cho lead 0/1/2/thieu input (WARN); DEC max+1/gap moi/gap lich su; VERSION hop le/sai dang/giam/upgrade dung va sai; C6 PHASE/CYCLE va tung muc 2/3/5 (thieu/du); so them dong/sua/xoa."
+  - "done_when 2 → tools/tests/test_drift_check.py::test_clean_cli va lenh CLI trong verify: fixture base=head sach, --open-lead 0 --json, exit 0 va JSON PASS khong finding; tren main sach doi chieu cung ket qua."
+  - "done_when 3 → tools/tests/test_drift_check.py::test_validate_drift_and_readme: goi validate voi drift tren fixture co sai lech, assert finding dung doi tuong; kiem muc drift_check.py trong tools/README.md."
   - "So append-only (E38 phan so): file trong 04_control/decisions, risks, requests va 05_memory/discussions chi them dong so voi base (nhu gate G3); phan casefold ten secret thuoc TK-0046"
   - "Ma thoat theo SPEC_TOOLS#CONVENTIONS va harness/exit_codes.json; HARNESS 8.4: khong comment, khong docstring; khong goi mang"
 inputs:
