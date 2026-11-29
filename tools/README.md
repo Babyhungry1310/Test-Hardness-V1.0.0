@@ -27,7 +27,7 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 ## Danh mục công cụ và hook
 ### `tools/drift_check.py`
 - Kiểm drift PR `lead/`, số DEC, VERSION, STATE/C6 và sổ append-only; STATE chỉ đọc, không đồng bộ ghi.
-- `python tools/drift_check.py --base origin/main --open-lead 0 --json`; có thể dùng `--open-prs <file.json>`. Thiếu số PR trả WARN; mã 0 hoàn tất, 1 có vi phạm, 2 lỗi đầu vào/môi trường.
+- `python tools/drift_check.py --base origin/main --branch main --open-lead 0 --json --strict`; có thể dùng `--open-prs <file.json>`. Thiếu số PR trả WARN; strict trả 0 chỉ khi JSON PASS không có finding, 1 cho WARN/finding/JSON lỗi, 2 cho lỗi đầu vào/môi trường.
 - `python tools/validate.py --base origin/main --drift --open-lead 0 --json` tích hợp các finding drift. Công cụ không gọi mạng.
 ### `tools/validate.py`
 - Kiểm C1–C3, SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.

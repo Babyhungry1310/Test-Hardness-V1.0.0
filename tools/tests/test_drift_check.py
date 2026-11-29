@@ -53,11 +53,14 @@ def test_drift_matrix(tmp_path, monkeypatch):
     assert not finding(drift_check.check(base, open_lead=0), 'APPEND_ONLY', risk); write(cold, Path(cold).read_text(encoding='utf-8').replace('Risk title', 'Missing original')); commit(); assert finding(drift_check.check(base, open_lead=0), 'APPEND_ONLY', risk)
     Path(cold).rename('04_control/risks/closed/RSK-0002_wrong.md'); commit(); assert finding(drift_check.check(base, open_lead=0), 'APPEND_ONLY', risk)
 def test_clean_cli(tmp_path, monkeypatch):
-    base = init_repo(tmp_path / 'repo', monkeypatch); p = subprocess.run([sys.executable, str(ROOT / 'tools/drift_check.py'), '--base', base, '--open-lead', '0', '--json'], capture_output=True, text=True)
-    assert p.returncode == 0 and json.loads(p.stdout) == {'status': 'PASS', 'findings': []}; call('checkout', '--detach'); args = [sys.executable, str(ROOT / 'tools/drift_check.py'), '--base', base, '--open-lead', '0', '--json']
-    detached = subprocess.run(args, capture_output=True, text=True); assert finding(json.loads(detached.stdout)['findings'], 'BRANCH_UNKNOWN'); write('harness/VERSION', '1.0.1\n'); commit()
+    base = init_repo(tmp_path / 'repo', monkeypatch); p = subprocess.run([sys.executable, str(ROOT / 'tools/drift_check.py'), '--base', base, '--open-lead', '0', '--json', '--strict'], capture_output=True, text=True)
+    assert p.returncode == 0 and json.loads(p.stdout) == {'status': 'PASS', 'findings': []}; call('checkout', '--detach'); args = [sys.executable, str(ROOT / 'tools/drift_check.py'), '--base', base, '--open-lead', '0', '--json', '--strict']
+    detached = subprocess.run(args, capture_output=True, text=True); assert detached.returncode == 1 and finding(json.loads(detached.stdout)['findings'], 'BRANCH_UNKNOWN')
+    task = subprocess.run(args + ['--branch', 'task/TK-0044-R1'], capture_output=True, text=True); assert task.returncode == 0 and json.loads(task.stdout) == {'status': 'PASS', 'findings': []}; write('harness/VERSION', '1.0.1\n'); commit()
     valid = subprocess.run(args + ['--branch', 'upgrade/1.0.1'], capture_output=True, text=True); assert valid.returncode == 0 and not finding(json.loads(valid.stdout)['findings'], 'VERSION'); write('harness/VERSION', '1.0.2\n'); commit()
     invalid = subprocess.run(args + ['--branch', 'upgrade/1.0.2'], capture_output=True, text=True); assert invalid.returncode == 1 and finding(json.loads(invalid.stdout)['findings'], 'VERSION')
+    assert drift_check.strict_exit('{') == 1 and drift_check.strict_exit('{"status":"PASS","findings":[{"code":"VERSION"}]}') == 1
+    monkeypatch.setattr(drift_check.json, 'dumps', lambda *a, **k: '{'); assert drift_check.main(['--base', base, '--open-lead', '0', '--branch', 'task/TK-0044-R1', '--json', '--strict']) == 1
 def test_validate_drift_and_readme(tmp_path, monkeypatch):
     base = init_repo(tmp_path / 'repo', monkeypatch); changed('04_control/STATE.md', 'Risk title', 'Wrong title')
     p = subprocess.run([sys.executable, str(ROOT / 'tools/validate.py'), '--base', base, '--drift', '--open-lead', '0', '--json'], capture_output=True, text=True); issues = json.loads(p.stdout)['issues']

@@ -154,8 +154,14 @@ def check(base, head='HEAD', branch='', open_lead=None):
             if old is None or new_text is None or not is_subsequence(old.splitlines(), new_text.splitlines()):
                 add('APPEND_ONLY', path, 'existing ledger lines removed or changed')
     return result
+def strict_exit(payload):
+    try:
+        data = json.loads(payload)
+        return 0 if isinstance(data, dict) and data.get('status') == 'PASS' and data.get('findings') == [] else 1
+    except (TypeError, ValueError):
+        return 1
 def main(argv=None):
-    parser = argparse.ArgumentParser(); parser.add_argument('--base', default='origin/main'); parser.add_argument('--open-lead', type=int); parser.add_argument('--open-prs'); parser.add_argument('--branch'); parser.add_argument('--json', action='store_true')
+    parser = argparse.ArgumentParser(); parser.add_argument('--base', default='origin/main'); parser.add_argument('--open-lead', type=int); parser.add_argument('--open-prs'); parser.add_argument('--branch'); parser.add_argument('--json', action='store_true'); parser.add_argument('--strict', action='store_true')
     args = parser.parse_args(argv)
     try:
         if args.open_lead is not None and (args.open_lead < 0 or args.open_prs):
@@ -169,8 +175,8 @@ def main(argv=None):
         branch = args.branch if args.branch is not None else git('branch', '--show-current').strip(); issues = check(args.base, branch=branch, open_lead=count)
         if not branch:
             issues.append({'code': 'BRANCH_UNKNOWN', 'path': '', 'detail': 'detached HEAD: provide --branch', 'level': 'WARN'})
-        status = 'FAIL' if any(x['level'] == 'FAIL' for x in issues) else ('WARN' if issues else 'PASS'); out = {'status': status, 'findings': issues}; print(json.dumps(out, ensure_ascii=False) if args.json else f'{status}: {issues}')
-        return 1 if status == 'FAIL' else 0
+        status = 'FAIL' if any(x['level'] == 'FAIL' for x in issues) else ('WARN' if issues else 'PASS'); out = {'status': status, 'findings': issues}; payload = json.dumps(out, ensure_ascii=False); print(payload if args.json else f'{status}: {issues}')
+        return strict_exit(payload) if args.strict else (1 if status == 'FAIL' else 0)
     except (OSError, ValueError, UnicodeError, TypeError) as exc:
         print(json.dumps({'status': 'ERROR', 'error': str(exc)}, ensure_ascii=False) if args.json else f'ERROR: {exc}')
         return 2
