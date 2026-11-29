@@ -1,11 +1,28 @@
 #!/bin/sh
+ON_CRASH=block
 while read -r local_ref local_sha remote_ref remote_sha
 do
   case "$remote_ref" in
     refs/heads/main|refs/tags/*)
-      printf '%s\n' "refused: destination ref $remote_ref"
+      printf '%s\n' "BLOCKED: refused destination ref $remote_ref" >&2
       exit 1
       ;;
   esac
 done
+if ! command -v detect-secrets >/dev/null 2>&1; then
+  printf '%s\n' 'BLOCKED: detect-secrets unavailable' >&2
+  exit 1
+fi
+scan_output=$(detect-secrets scan --all-files 2>&1)
+scan_status=$?
+if [ "$scan_status" -ne 0 ]; then
+  printf '%s\n' "BLOCKED: detect-secrets failed with status $scan_status" >&2
+  exit 1
+fi
+printf '%s' "$scan_output" | python -c 'import json,sys; d=json.load(sys.stdin); r=d["results"]; assert isinstance(r,dict) and all(isinstance(v,list) for v in r.values()); sys.exit(1 if any(r.values()) else 0)'
+result=$?
+if [ "$result" -ne 0 ]; then
+  printf '%s\n' 'BLOCKED: secret found or scanner output invalid' >&2
+  exit 1
+fi
 exit 0

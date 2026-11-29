@@ -1,0 +1,35 @@
+LỆNH OWNER O3.1 — cho PR chạm .github/ (🔒)
+TỪ: OWNER → ĐẾN: Astra (LEAD), Terra (WORKER), Luna (REVIEWER)
+MÃ: O3.1 · TK-0045 R1 · batch B3d
+NGÀY: 2026-11-29 20:24 +07:00
+NỀN: origin/main 89967838ddb12d496c62197e828e107ec1081b79 (#136). Thẻ TK-0045 theo 06_sources/SRC-0003_kaizen-chi-tiet-dot1.md tại SHA này.
+
+1. VIỆC ĐƯỢC PHÉP (xác nhận lần 1)
+OWNER cho phép TK-0045 R1 mở PR sửa hoặc tạo ĐÚNG 5 path sau:
+  1. .github/workflows/verify.yml       (tạo mới; 🔒 .github/)
+  2. tools/hooks/pre-push               (sửa)
+  3. tools/tests/test_hooks_secret.py   (tạo mới)
+  4. tools/requirements.txt             (sửa: thêm detect-secrets ghim phiên bản cụ thể)
+  5. tools/README.md                    (sửa: hướng dẫn cài và O3.4)
+Ngoài 5 path trên chỉ được thêm file run 02_work/runs/TK-0045_R1_<OUTCOME>.md và bằng chứng 03_output/CYC-08/checks/TK-0045_R1_*.
+
+2. HẬU QUẢ ĐÃ BIẾT (xác nhận lần 2)
+- Sau khi merge, .github/workflows/verify.yml chạy trên mọi PR vào main bằng runner Windows của GitHub. Chính PR TK-0045 sẽ tự chạy workflow mới từ head của nó.
+- Sau O3.4 (chỉ sau khi TK-0056 merge), hook pre-push chặn mọi push khi gặp secret, thiếu detect-secrets, scanner trả mã 3 hoặc lỗi không rõ (ON_CRASH = chặn). Mọi máy chạy tác tử phải chạy pip install -r tools/requirements.txt và kiểm scanner chạy được trước khi bật core.hooksPath.
+- Hook vẫn chặn push vào refs/heads/main và refs/tags/* như hiện nay.
+OWNER đã đọc mục 1 và mục 2 và xác nhận cả hai.
+
+3. PHẠM VI VÀ RÀNG BUỘC
+- Chỉ cho TK-0045 R1 và chỉ cho 5 path trên. Không sửa check.yml, test.yml, alert-main.yml hay bất kỳ path nào khác dưới .github/.
+- Workflow: on chỉ có pull_request; permissions: contents: read ở cấp workflow, job không khai quyền khác; không dùng secrets context dưới mọi cách viết; mọi job chạy windows-latest; theo đủ constraint của thẻ.
+- Run ghi touched_protected: "yes". Lưu nguyên văn lệnh này thành 03_output/CYC-08/checks/TK-0045_R1_O3.1.txt và liệt kê trong evidence. Không ghi O3.1 vào deviations.differences (làm đúng thẻ).
+- Ghi file bằng Python (encoding="utf-8", newline="\n"). Stage từng path bằng git add -- <path>; cấm git add -A, -u, hoặc ".".
+
+4. HIỆU LỰC
+- Từ thời điểm ghi ở dòng NGÀY tới khi PR TK-0045 R1 merge hoặc đóng.
+- Sửa trong cùng PR và giữ R1 (sau gate FAIL hoặc review FAIL, trong max_loops của thẻ) vẫn thuộc lệnh này.
+- Run R2 trở đi, nâng max_loops, hoặc thêm path ngoài mục 1 cần lệnh O3.1 mới.
+
+5. ĐIỀU KIỆN MERGE
+- Không tác tử nào merge, bật auto-merge hay đẩy thẳng vào main.
+- OWNER merge khi đủ: gate ĐẠT (tools/gate.py từ origin/main, có --run-verify --run-tools-tests); workflow verify.yml chạy xanh trên chính PR; Luna báo PASS trên head cuối, kèm SHA.

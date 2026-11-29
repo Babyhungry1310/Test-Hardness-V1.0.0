@@ -119,3 +119,6 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - Lệnh mẫu: `sh tools/hooks/pre-push` (mã thoát: 0 khi không có dòng ref từ chối). Mã thoát: 0 cho phép push ref hợp lệ, 1 từ chối khi đích là `main`/thẻ.
 - Đầu vào / Đầu ra: Vào các dòng ref từ stdin của git push. Ra thông báo từ chối nếu ref đích bị cấm.
 - Không làm: Không xác thực quyền hạn trên máy chủ GitHub; vượt được bằng `--no-verify`.
+
+## O3.4 — bật hook sau TK-0056
+Sau khi TK-0056 merge, trên từng máy chạy `pip install -r tools/requirements.txt`, kiểm tra `detect-secrets --version` chạy được với phiên bản đã ghim, rồi mới bật hook bằng `git config core.hooksPath tools/hooks`. Pre-push chặn đẩy main/thẻ và chặn khi phát hiện secret hoặc scanner lỗi.
