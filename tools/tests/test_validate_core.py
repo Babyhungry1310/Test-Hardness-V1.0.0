@@ -16,7 +16,7 @@ def repo(tmp_path, monkeypatch):
     git('config', 'user.name', 'tester')
     source = tmp_path / validate.SOURCE
     source.parent.mkdir(parents=True)
-    source.write_text('```yaml\nid: TK-1234\ncycle: CYC-08\nwrite_scope: [src/a.py, tests/test_old.py]\nconstraints: ["allow tests/test_old.py"]\nmax_loops: 2\ndone_when: ["file exists: proof.txt", "behavior works"]\n```\n', encoding='utf-8')
+    source.write_text('```yaml\nid: TK-1234\ncycle: CYC-08\nwrite_scope: [src/a.py, tests/test_old.py]\nconstraints: ["allow edit tests/test_old.py"]\nmax_loops: 2\ndone_when: ["file exists: proof.txt", "behavior works"]\n```\n', encoding='utf-8')
     (tmp_path / 'proof.txt').write_text('proof', encoding='utf-8')
     old = tmp_path / 'tests/test_old.py'
     old.parent.mkdir()
@@ -97,6 +97,32 @@ def test_prohibited_test_mention_is_not_authorization():
     assert validate.declared_test('tests/test_old.py', ['được sửa tests/test_old.py'])
     assert not validate.declared_test('tests/test_old.py', ['không được sửa tests/test_old.py'])
     assert not validate.declared_test('tests/Test_old.py', ['được sửa tests/test_old.py'])
+@pytest.mark.parametrize(('verb', 'expected'), [('read', True), ('edit', False)])
+def test_e20_read_or_edit_permission(repo, monkeypatch, verb, expected):
+    source = repo / validate.SOURCE
+    source.write_text(source.read_text(encoding='utf-8').replace('allow edit tests/test_old.py', f'may {verb} tests/test_old.py'), encoding='utf-8')
+    commit_changes()
+    monkeypatch.setenv('TK_TEST_BASE', subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())
+    make_run(repo)
+    (repo / 'tests/test_old.py').write_text('x = 2\n', encoding='utf-8')
+    commit_changes()
+    found = [x for x in validate.check(os.environ['TK_TEST_BASE']) if x['code'] == 'E20']
+    assert len(found) == int(expected)
+    assert all(x['path'] == 'tests/test_old.py' for x in found)
+@pytest.mark.parametrize(('number', 'expected'), [(3, False), (4, True)])
+def test_c1_review_count_from_head(repo, monkeypatch, number, expected):
+    folder = repo / '03_output/CYC-08/checks'
+    folder.mkdir(parents=True)
+    for i in range(1, 4):
+        (folder / f'RVW-CYC-08_{i}.md').write_text('---\nreviewer_model: a\nworker_models: [b]\n---\n', encoding='utf-8')
+    commit_changes()
+    monkeypatch.setenv('TK_TEST_BASE', subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())
+    target = folder / f'RVW-CYC-08_{number}.md'
+    target.write_text('---\nreviewer_model: c\nworker_models: [b]\n---\n', encoding='utf-8')
+    commit_changes()
+    found = [x for x in validate.check(os.environ['TK_TEST_BASE']) if x['code'] == 'C1']
+    assert len(found) == int(expected)
+    assert all(x['path'] == target.relative_to(repo).as_posix() for x in found)
 def test_claim_fail_contradicts_independent_file_existence(repo):
     make_run(repo, self_check=[{'done_when': 1, 'claim': 'FAIL', 'evidence': 'proof.txt'}])
     assert 'CLAIM_MISMATCH' in codes()

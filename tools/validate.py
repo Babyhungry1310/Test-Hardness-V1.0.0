@@ -66,7 +66,7 @@ def declared_test(path, constraints):
         for raw in re.split(r'[;\n]', text):
             paths = re.findall(r'[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+', raw)
             clause = ''.join(c for c in unicodedata.normalize('NFD', raw.lower().replace('đ', 'd')) if unicodedata.category(c) != 'Mn')
-            if path in paths and re.search(r'\b(?:allow|allowed|permit|permitted|may|duoc|cho phep)\b', clause) and not re.search(r'\b(?:not|no|never|forbid|khong|cam)\b', clause):
+            if path in paths and re.search(r'\b(?:allow|allowed|permit|permitted|may|duoc|cho phep)\b', clause) and re.search(r'\b(?:edit|modify|change|update|sua|thay doi)\b', clause) and not re.search(r'\b(?:not|no|never|forbid|khong|cam)\b', clause):
                 return True
     return False
 def check(base):
@@ -167,8 +167,8 @@ def check(base):
         if not review:
             continue
         cycle = RVW.match(path).group(1)
-        prior = sum(bool(RVW.match(p) and RVW.match(p).group(1) == cycle) for p in files)
-        if prior + sum(bool(RVW.match(p) and RVW.match(p).group(1) == cycle) for _, p in diff) > 3:
+        head_files = git('ls-tree', '-r', '--name-only', 'HEAD', '03_output').splitlines()
+        if sum(bool(RVW.match(p) and RVW.match(p).group(1) == cycle) for p in head_files) > 3:
             add('C1', path, 'review limit exceeded')
         reviewer = model_codes(review.get('reviewer_model'))
         workers = [(run_path, run.get('model')) for run_path, _, run in runs]
