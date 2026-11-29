@@ -1195,6 +1195,7 @@ constraints:
   - "Chi doc; khong ghi file, khong goi mang; HARNESS 8.4: khong comment, khong docstring"
   - "E20: mac dinh khong sua test cu"
   - "DEC-0042: R2 duoc them dung L05, chi sua E40 trong tools/validate.py; duoc sua fixture E40 hien co va them ca hoi quy E40 trong tools/tests/test_validate_core.py"
+  - "DEC-0044: R2 duoc them dung L06 de sua E20 va C1 trong tools/validate.py; duoc sua tools/tests/test_validate_core.py. Kiem ma E20 cho quyen doc/sua va C1 cho sua RVW thu ba/them RVW thu tu."
   - "DEC-0042 E40: evidence la tham chieu file khi khop nguyen mot phan tu run.evidence hoac tieu chi co dang file exists: <path>; con lai UNKNOWN; test kiem ma CLAIM_MISMATCH va so done_when"
 inputs:
   - harness/schemas/run.schema.json
@@ -1220,7 +1221,7 @@ depends_on:
   - TK-0055
 fixes: ""
 log_level: LOOP
-max_loops: 3
+max_loops: 4
 ```
 
 ### TK-0044 — B3c · `task/`
