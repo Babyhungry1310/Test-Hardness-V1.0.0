@@ -192,6 +192,7 @@ def main(argv=None):
     p.add_argument('--drift', action='store_true')
     p.add_argument('--open-lead', type=int)
     p.add_argument('--open-prs')
+    p.add_argument('--branch')
     args = p.parse_args(argv)
     try:
         issues = check(args.base)
@@ -208,7 +209,10 @@ def main(argv=None):
                 if not isinstance(rows, list) or any(not isinstance(x, dict) or not isinstance(x.get('headRefName'), str) for x in rows):
                     raise ValueError('invalid PR list')
                 count = sum(x['headRefName'].startswith('lead/') for x in rows)
-            issues.extend(module.check(args.base, branch=git('branch', '--show-current').strip(), open_lead=count))
+            branch = args.branch if args.branch is not None else git('branch', '--show-current').strip()
+            issues.extend(module.check(args.base, branch=branch, open_lead=count))
+            if not branch:
+                issues.append({'code': 'BRANCH_UNKNOWN', 'path': '', 'detail': 'detached HEAD: provide --branch', 'level': 'WARN'})
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         if args.json:
             print(json.dumps({'status': 'ERROR', 'error': str(exc)}, ensure_ascii=False))
