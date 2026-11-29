@@ -14,18 +14,25 @@ outputs:
   - 03_output/CYC-08/checks/TK-0044_R1_base.txt
   - 03_output/CYC-08/checks/TK-0044_R1_L01_verify.txt
   - 03_output/CYC-08/checks/TK-0044_R1_L02_verify.txt
+  - 03_output/CYC-08/checks/TK-0044_R1_L03_verify.txt
+  - 03_output/CYC-08/checks/TK-0044_R1_L03_main.txt
+  - 03_output/CYC-08/checks/TK-0044_R1_Luna_review_v1.txt
 evidence:
   - 03_output/CYC-08/checks/TK-0044_R1_base.txt
   - 03_output/CYC-08/checks/TK-0044_R1_L01_verify.txt
   - 03_output/CYC-08/checks/TK-0044_R1_L02_verify.txt
+  - 03_output/CYC-08/checks/TK-0044_R1_L03_verify.txt
+  - 03_output/CYC-08/checks/TK-0044_R1_L03_main.txt
+  - 03_output/CYC-08/checks/TK-0044_R1_Luna_review_v1.txt
 done_check:
-  - "1 → 03_output/CYC-08/checks/TK-0044_R1_L02_verify.txt"
-  - "2 → 03_output/CYC-08/checks/TK-0044_R1_L02_verify.txt"
-  - "3 → 03_output/CYC-08/checks/TK-0044_R1_L02_verify.txt"
+  - "1 → 03_output/CYC-08/checks/TK-0044_R1_L03_verify.txt"
+  - "2 → 03_output/CYC-08/checks/TK-0044_R1_L03_verify.txt"
+  - "3 → 03_output/CYC-08/checks/TK-0044_R1_L03_verify.txt"
 loops:
   - "L01 | PASS | passed=3 failed=0"
   - "L02 | PASS | passed=3 failed=0"
-deviations: {assumptions: [], differences: [], unverified: []}
+  - "L03 | PASS | passed=3 failed=0"
+deviations: {assumptions: [], differences: ["Luna FAIL vòng 1; DEC-0045 cấp L03 cho strict và branch."], unverified: []}
 escalate: "no"
 escalation: {spec: "", problem: "", proposal: ""}
 touched_protected: "no"
