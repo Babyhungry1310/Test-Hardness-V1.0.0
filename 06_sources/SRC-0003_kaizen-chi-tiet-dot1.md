@@ -1247,7 +1247,8 @@ constraints:
   - "C6: PHASE/CYCLE theo PREFLIGHT buoc 11, plan va cong chu ky. Muc 2 doi chieu ID/trang thai rui ro dang mo voi status moi nhat trong 04_control/risks; muc 3 lay toi da 9 DEC ACTIVE moi nhat theo ID giam dan tu 04_control/decisions; muc 5 doi chieu cac bullet cua 00_brief/BRIEF.md muc Khong lam. Bo qua dong con tro toi so day du."
   - "done_when 1 → tools/tests/test_drift_check.py::test_drift_matrix: doi chieu finding dung nhom cho lead 0/1/2/thieu input (WARN); DEC max+1/gap moi/gap lich su; VERSION hop le/sai dang/giam/upgrade dung va sai; C6 PHASE/CYCLE va tung muc 2/3/5 (thieu/du); so them dong/sua/xoa."
   - "C6 field tests in test_drift_matrix: section 2 compares ID, latest OPEN/MITIGATING status, level, owner and YAML title of each open risk; section 3 compares ordered ID, ACTIVE status and exact YAML title. Mutate each field alone, including title with unchanged ID; assert C6 for the affected record. Section 5 compares BRIEF exclusions including missing and extra bullets."
-  - "done_when 2 → tools/tests/test_drift_check.py::test_clean_cli va lenh CLI trong verify: fixture base=head sach kiem exit 0 va JSON PASS khong finding; lenh CLI chay tren task HEAD voi --base origin/main --open-lead 0 --json sau khi PR chuan bi the da merge."
+  - "DEC-0045: R1 them dung L03. --strict: WARN, co finding hoac JSON loi tra 1; chi PASS khi JSON hop le, status PASS va findings rong. Khi kiem main truyen --branch main; khi kiem PR truyen dung nhanh PR ke ca detached HEAD."
+  - "done_when 2 → tools/tests/test_drift_check.py::test_clean_cli va CLI verify: strict detached thieu branch -> BRANCH_UNKNOWN/1; dung branch task, sach -> PASS/[]/0; upgrade/ tang VERSION sai buoc -> VERSION/1; test JSON loi -> 1."
   - "done_when 3 → tools/tests/test_drift_check.py::test_validate_drift_and_readme: goi validate voi drift tren fixture co sai lech, assert finding dung doi tuong; kiem muc drift_check.py trong tools/README.md."
   - "So append-only (E38 phan so): file trong 04_control/decisions, risks, requests va 05_memory/discussions chi them dong so voi base (nhu gate G3); phan casefold ten secret thuoc TK-0046"
   - "Ma thoat theo SPEC_TOOLS#CONVENTIONS va harness/exit_codes.json; HARNESS 8.4: khong comment, khong docstring; khong goi mang"
@@ -1263,17 +1264,17 @@ read_also:
 line_budget: 300
 verify: >-
   python -m pytest -q --tb=line tools/tests/test_drift_check.py
-  && python tools/drift_check.py --base origin/main --open-lead 0 --json
+  && python tools/drift_check.py --base origin/main --branch task/TK-0044-R1 --open-lead 0 --json --strict
 done_when:
   - "Test duong va am cho tung kiem (lead/ mo, DEC lien tuc gom ca ca khoang trong lich su, VERSION, C6, append-only); PASS tren Windows"
-  - "Tren task HEAD so voi origin/main sau PR chuan bi the, --open-lead 0 --json tra ma 0 va JSON PASS khong finding; fixture base=head sach kiem cung hop dong."
+  - "Tren task HEAD so voi origin/main, lenh CLI strict trong verify tra 0 va JSON PASS khong finding; fixture base=head sach kiem cung hop dong."
   - "validate.py goi drift_check (hoac co co --drift); tools/README.md co muc drift_check.py"
 size: "1 session · 4 files"
 depends_on:
   - TK-0043
 fixes: ""
 log_level: LOOP
-max_loops: 2
+max_loops: 3
 ```
 
 ### TK-0045 — B3d · `task/`
