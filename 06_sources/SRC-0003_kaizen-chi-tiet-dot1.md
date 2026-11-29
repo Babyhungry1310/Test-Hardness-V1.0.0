@@ -1294,8 +1294,14 @@ write_scope:
   - tools/README.md
 constraints:
   - "CAM mo PR truoc khi co lenh truc tiep OWNER O3.1 bang van ban (cham .github/, 🔒); touched_protected: yes"
+  - "Giao Run cho Terra chi sau khi the da merge va OWNER cap O3.1. V2 truoc merge: Luna chay fixture cach ly co doi chung tot, roi thay rieng trigger thanh pull_request_target, mot job thanh write-all, hoac hook tra 0 khi scanner bao secret gia. Ca tot phai dat; tung ca sai phai truot dung ly do. Ghi lenh, expected/actual va exit; neu dung fixture mo phong truoc Run thi ghi ro."
+  - "done_when 1 → tools/tests/test_hooks_secret.py::test_workflow_policy: doc YAML workflow that; on chi co pull_request, bac bo pull_request_target/workflow_run/push ke ca khi di kem pull_request. Jobs khong rong, moi job windows-latest; workflow permissions dung {contents: read}, moi job ke thua hoac khai dung cung mapping. Kiem moi bieu thuc (ke ca if ngam dinh), cam secrets context khong phan biet hoa thuong, ke ca dot/bracket. Test doi chung tot va am cho tung quy tac."
+  - "done_when 2 → tools/tests/test_hooks_secret.py::test_pre_push_policy: chay hook that bang sh cua Git for Windows, thieu sh phai fail co chan doan. Dung stdin ref push va scanner stub: nhanh hop le sach qua; secret gia, refs/heads/main, refs/tags/* deu bi chan; ma 3, thieu scanner, loi bat ngo bi chan kem chan doan; kiem ON_CRASH."
+  - "done_when 3 → tools/tests/test_hooks_secret.py::test_requirements_and_readme: doi chieu detect-secrets ghim phien ban cu the va README huong dan cai, chay hook truoc khi bat core.hooksPath tai O3.4; kiem ca thieu pin/huong dan."
   - "Khong cap secret cho job CI; permissions: contents: read; on: pull_request"
-  - "verify.yml chay pytest tren cac file test lien quan va buoc 'python tools/ci/run_checks.py' chi khi file do ton tai (TK-0056 them sau, khong can sua .github/)"
+  - "verify.yml chay pytest tools/tests/test_hooks_secret.py tren PR Windows; test.yml hien chi workflow_dispatch voi placeholder exit 0, khong chay pytest. Buoc python tools/ci/run_checks.py chi chay khi file ton tai (TK-0056)."
+  - "DW1/test_workflow_policy: yeu cau job Windows cua PR co step run bat buoc voi lenh python -m pytest -q --tb=line tools/tests/test_hooks_secret.py. Fixture tot phai dat; bo step hoac thay run bang echo/lenh khac phai truot pytest_step_missing, ke ca khi ten step van ghi pytest. Luna chay ca doi chung nay trong V2."
+  - "pull_request_target dung ngu canh base cua PR. Chi cho phep pull_request. README ghi O3.4 sau TK-0056: tren tung may cai pip install -r tools/requirements.txt, kiem lenh scanner da ghim chay duoc, roi moi bat core.hooksPath."
   - "pre-push: khai ON_CRASH = chan (hook gac, E37); ma 3 hoac loi khong ro thi chan, bao BLOCKED kem chan doan (E16, DEC-0037 B3); giu hanh vi hien co cua hook (bao ve main)"
   - "tools/requirements.txt them detect-secrets ghim phien ban (E24: cai qua pip); danh sach thu vien ngoai trong SPEC_TOOLS#CONVENTIONS do TK-0042 cap nhat"
   - "write_scope co .github/: the chi qua task.schema sau khi TK-0055 mo rong pattern (F01); truoc do validate_task_schema bao 1 vi pham da biet cho the nay"
@@ -1312,10 +1318,9 @@ read_also:
 line_budget: 350
 verify: >-
   python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
-  && python -c "from ruamel.yaml import YAML;d=YAML(typ='safe').load(open('.github/workflows/verify.yml',encoding='utf-8'));j=list(d['jobs'].values());t=open('.github/workflows/verify.yml',encoding='utf-8').read();assert d['permissions']=={'contents':'read'};assert all(x['runs-on']=='windows-latest' for x in j);assert 'secrets.' not in t;assert 'pull_request' in t"
 done_when:
-  - "verify.yml: windows-latest, permissions contents read, khong dung secrets, chay tren pull_request (python -c)"
-  - "Hook pre-push: test gap secret thi chan; gap ma 3 thi chan kem chan doan; khai ON_CRASH; test PASS tren Windows"
+  - "Workflow that chi chay pull_request tren windows-latest va chay pytest tools/tests/test_hooks_secret.py; quyen workflow va job chi contents read; khong bieu thuc nao dung secrets context."
+  - "Hook pre-push giu chan main/tag, chan secret, ma 3 va loi scanner kem chan doan; khai ON_CRASH; test PASS tren Windows."
   - "requirements.txt co detect-secrets ghim phien ban; tools/README.md cap nhat"
 size: "1 session · 5 files"
 depends_on:
