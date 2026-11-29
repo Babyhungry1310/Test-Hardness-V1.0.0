@@ -1300,6 +1300,7 @@ constraints:
   - "done_when 3 → tools/tests/test_hooks_secret.py::test_requirements_and_readme: doi chieu detect-secrets ghim phien ban cu the va README huong dan cai, chay hook truoc khi bat core.hooksPath tai O3.4; kiem ca thieu pin/huong dan."
   - "Khong cap secret cho job CI; permissions: contents: read; on: pull_request"
   - "verify.yml chay pytest tools/tests/test_hooks_secret.py tren PR Windows; test.yml hien chi workflow_dispatch voi placeholder exit 0, khong chay pytest. Buoc python tools/ci/run_checks.py chi chay khi file ton tai (TK-0056)."
+  - "DW1/test_workflow_policy: yeu cau job Windows cua PR co step run bat buoc voi lenh python -m pytest -q --tb=line tools/tests/test_hooks_secret.py. Fixture tot phai dat; bo step hoac thay run bang echo/lenh khac phai truot pytest_step_missing, ke ca khi ten step van ghi pytest. Luna chay ca doi chung nay trong V2."
   - "pull_request_target dung ngu canh base cua PR. Chi cho phep pull_request. README ghi O3.4 sau TK-0056: tren tung may cai pip install -r tools/requirements.txt, kiem lenh scanner da ghim chay duoc, roi moi bat core.hooksPath."
   - "pre-push: khai ON_CRASH = chan (hook gac, E37); ma 3 hoac loi khong ro thi chan, bao BLOCKED kem chan doan (E16, DEC-0037 B3); giu hanh vi hien co cua hook (bao ve main)"
   - "tools/requirements.txt them detect-secrets ghim phien ban (E24: cai qua pip); danh sach thu vien ngoai trong SPEC_TOOLS#CONVENTIONS do TK-0042 cap nhat"
@@ -1318,7 +1319,7 @@ line_budget: 350
 verify: >-
   python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
 done_when:
-  - "Workflow that chi chay pull_request tren windows-latest; quyen workflow va job chi contents read; khong bieu thuc nao dung secrets context."
+  - "Workflow that chi chay pull_request tren windows-latest va chay pytest tools/tests/test_hooks_secret.py; quyen workflow va job chi contents read; khong bieu thuc nao dung secrets context."
   - "Hook pre-push giu chan main/tag, chan secret, ma 3 va loi scanner kem chan doan; khai ON_CRASH; test PASS tren Windows."
   - "requirements.txt co detect-secrets ghim phien ban; tools/README.md cap nhat"
 size: "1 session · 5 files"
