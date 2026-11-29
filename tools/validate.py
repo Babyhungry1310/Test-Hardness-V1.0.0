@@ -189,9 +189,30 @@ def main(argv=None):
     p.add_argument('--base', default='origin/main')
     p.add_argument('--strict', action='store_true')
     p.add_argument('--json', action='store_true')
+    p.add_argument('--drift', action='store_true')
+    p.add_argument('--open-lead', type=int)
+    p.add_argument('--open-prs')
+    p.add_argument('--branch')
     args = p.parse_args(argv)
     try:
         issues = check(args.base)
+        if args.drift:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('drift_check', Path(__file__).with_name('drift_check.py'))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            if args.open_lead is not None and (args.open_lead < 0 or args.open_prs):
+                raise ValueError('invalid open PR arguments')
+            count = args.open_lead
+            if args.open_prs:
+                rows = json.loads(Path(args.open_prs).read_text(encoding='utf-8'))
+                if not isinstance(rows, list) or any(not isinstance(x, dict) or not isinstance(x.get('headRefName'), str) for x in rows):
+                    raise ValueError('invalid PR list')
+                count = sum(x['headRefName'].startswith('lead/') for x in rows)
+            branch = args.branch if args.branch is not None else git('branch', '--show-current').strip()
+            issues.extend(module.check(args.base, branch=branch, open_lead=count))
+            if not branch:
+                issues.append({'code': 'BRANCH_UNKNOWN', 'path': '', 'detail': 'detached HEAD: provide --branch', 'level': 'WARN'})
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         if args.json:
             print(json.dumps({'status': 'ERROR', 'error': str(exc)}, ensure_ascii=False))
