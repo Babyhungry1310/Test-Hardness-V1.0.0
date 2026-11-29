@@ -25,6 +25,10 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 | 10. Mẫu `pytest.ini` | `tools/pytest_ini_check.py` | Hoàn thành |
 
 ## Danh mục công cụ và hook
+### `tools/drift_check.py`
+- Kiểm drift PR `lead/`, số DEC, VERSION, STATE/C6 và sổ append-only; STATE chỉ đọc, không đồng bộ ghi.
+- `python tools/drift_check.py --base origin/main --open-lead 0 --json`; có thể dùng `--open-prs <file.json>`. Thiếu số PR trả WARN; mã 0 hoàn tất, 1 có vi phạm, 2 lỗi đầu vào/môi trường.
+- `python tools/validate.py --base origin/main --drift --open-lead 0 --json` tích hợp các finding drift. Công cụ không gọi mạng.
 ### `tools/validate.py`
 - Kiểm C1–C3, SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.
 - `python tools/validate.py --base origin/main --json`; mặc định mã 0 kèm WARN nếu có phát hiện, `--strict` trả mã 1 khi có phát hiện; mã 2 là lỗi dùng hoặc môi trường.
