@@ -57,7 +57,7 @@
     }
   ],
   "$defs": {
-    "path": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]*$"},
+    "path": {"type": "string", "pattern": "^(?:\\.github/)?[A-Za-z0-9_][A-Za-z0-9_./-]*$"},
     "lines": {"type": "array", "items": {"type": "string", "minLength": 1}}
   }
 }
