@@ -35,3 +35,6 @@ Thay đổi: thêm trường tùy chọn `related` (danh sách con trỏ, như �
 ## 4. Run 1 → 2 (TK-0042)
 
 Thay đổi MINOR thêm ba trường tùy chọn `models`, `evidence_kind` và `self_check`. Riêng run dùng `schema: 1` hoặc `schema: 2` trong cùng `run.schema.json`, vì gate G10 và các công cụ đọc một file schema. Bản ghi schema 1 giữ nguyên hợp lệ; ba trường mới chỉ được dùng với schema 2.
+## 5. TK-0068 (fixes: TK-0055)
+
+TK-0055 mở tiền tố `.github/` cho path của task nhưng bỏ sót path của run. Khung 1.1.0 (MINOR) đồng bộ hai định nghĩa; các run schema 1 và 2 vẫn đọc được như trước. Thay đổi chỉ mở rộng tập giá trị của path, giữ nguyên cấu trúc bản ghi.
