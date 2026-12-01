@@ -1,0 +1,8 @@
+command: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+base: 0ed1f2085b0e7e2c02043f07f22c7078a715ace7
+...                                                                      [100%]
+3 passed in 62.79s (0:01:02)
+
+EXIT_CODE: 0
+Runner doi chung: https://github.com/Babyhungry1310/Test-of-the-test/actions/runs/46618443344 ; SHA ca9d0434e0be629a44c9d7943c9fa35d3285f10d
+Cwd chua canonical: progress=0 canary=0; cwd canonical: progress=1 canary=1 warning=0 profile=match.
