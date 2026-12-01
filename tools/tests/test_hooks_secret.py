@@ -87,7 +87,7 @@ if mode=="secret" or "FAKE_MARKER" in text: entries.append({"type":"fake","hashe
 if mode=="mismatch": profile["filters_used"]=[]
 if mode=="plugin_mismatch": profile["plugins_used"]=[]
 profile["results"]={name:entries}
-if mode=="read_error" or (mode=="read_mid" and count==25): print("[scan]\\tWARNING\\tUnable to open file: "+name,file=sys.stderr)
+if mode=="read_error" or (mode=="read_mid" and count==25) or (mode=="canonical" and os.getcwd()!=os.path.realpath(os.getcwd())): print("[scan]\\tWARNING\\tUnable to open file: "+name,file=sys.stderr)
 else: print("[scan]\\tINFO\\tChecking file: "+name,file=sys.stderr)
 with open(os.environ["TEST_SCAN_LOG"],"a") as log: log.write("scan\\n")
 print(json.dumps(profile))
@@ -100,13 +100,14 @@ def scanner_profile(tmp_path):
     data = json.loads(result.stdout); return {key: data[key] for key in ('plugins_used', 'filters_used')}
 def git(repo, *args):
     return subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
-def hook_run(tmp_path, mode, repo, remote, refs, profile):
+def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None):
     sh = shell_path(); bin_dir = tmp_path / 'bin'; bin_dir.mkdir(parents=True, exist_ok=True)
     if mode != 'missing':
         stub = bin_dir / 'detect-secrets'; stub.write_text('#!/bin/sh\nexec python ' + ('-m detect_secrets' if mode == 'real' else '-c "$FAKE_DRIVER"') + ' "$@"\n', encoding='utf-8', newline='\n'); stub.chmod(0o755)
     git_root = Path(shutil.which('git')).resolve().parent.parent
     env = os.environ.copy(); env['PATH'] = os.pathsep.join([str(bin_dir), str(Path(sys.executable).parent), str(Path(shutil.which('git')).resolve().parent), str(sh.parent), str(git_root / 'usr/bin')])
     env.update(FAKE_DRIVER=FAKE_SCANNER, FAKE_MODE=mode or 'clean', FAKE_PROFILE=json.dumps(profile), TEST_SCAN_LOG=str(tmp_path / 'scan-log.txt'))
+    if temp is not None: env.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
     return subprocess.run([str(sh), str(ROOT / 'tools/hooks/pre-push'), 'origin', str(remote)], input=refs, text=True, capture_output=True, env=env, cwd=repo)
 def ref_line(local, remote, target='refs/heads/task/test'):
     return f'refs/heads/task/test {local} {target} {remote}\n'
@@ -118,6 +119,11 @@ def test_pre_push_policy(tmp_path):
     (repo / 'new.txt').write_text('new safe content', encoding='utf-8'); git(repo, 'add', '--', 'new.txt'); git(repo, 'commit', '-qm', 'new'); head = git(repo, 'rev-parse', 'HEAD'); zero = '0' * 40
     args = (repo, remote, ref_line(head, zero), profile)
     assert hook_run(tmp_path / 'clean', 'clean', *args).returncode == 0
+    actual = tmp_path / 'canonical-temp'; actual.mkdir(); alias = tmp_path / 'alias-temp'
+    if os.name == 'nt': subprocess.run(['cmd', '/c', 'mklink', '/J', str(alias), str(actual)], capture_output=True, check=True)
+    else: alias.symlink_to(actual, target_is_directory=True)
+    assert os.path.normcase(str(alias)) != os.path.normcase(os.path.realpath(alias))
+    assert hook_run(tmp_path / 'canonical', 'canonical', *args, temp=alias).returncode == 0
     git(repo, 'replace', head, base); replaced = tmp_path / 'replaced'; p = hook_run(replaced, 'clean', *args); assert p.returncode == 0 and len((replaced / 'scan-log.txt').read_text().splitlines()) == 1; git(repo, 'replace', '-d', head)
     graft = repo / '.git/info/grafts'; graft.write_text(base + '\n', encoding='ascii'); p = hook_run(tmp_path / 'grafts', 'clean', *args); assert p.returncode != 0 and 'grafts' in p.stderr; graft.unlink()
     for label, mode, target, detail in [('secret', 'secret', 'refs/heads/task/test', 'secret detected'), ('main', 'clean', 'refs/heads/main', 'destination ref'), ('tag', 'clean', 'refs/tags/v1', 'destination ref'), ('unknown', 'exit3', 'refs/heads/task/test', 'scanner exit 3'), ('missing', 'missing', 'refs/heads/task/test', 'detect-secrets unavailable'), ('version', 'version', 'refs/heads/task/test', 'version mismatch'), ('crash', 'exit7', 'refs/heads/task/test', 'scanner exit 7'), ('badjson', 'badjson', 'refs/heads/task/test', 'scanner profile'), ('read_error', 'read_error', 'refs/heads/task/test', 'scanner read warning'), ('missing_canary', 'missing_canary', 'refs/heads/task/test', 'scanner profile'), ('wrong_line', 'wrong_line', 'refs/heads/task/test', 'scanner profile'), ('mismatch', 'mismatch', 'refs/heads/task/test', 'scanner profile'), ('plugin_mismatch', 'plugin_mismatch', 'refs/heads/task/test', 'scanner profile')]:

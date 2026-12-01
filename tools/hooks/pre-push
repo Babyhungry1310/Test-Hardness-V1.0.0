@@ -91,6 +91,7 @@ def main():
     outgoing = run(["git", "rev-list", "--objects", "--no-object-names", *refs, "--not", *advertised]).decode("ascii").splitlines()
     blobs = [oid for oid, kind in object_types(outgoing).items() if kind == "blob"] if outgoing else []
     with tempfile.TemporaryDirectory(prefix="pre-push-scan-") as folder:
+        folder = os.path.realpath(folder)
         for oid in blobs: scan(oid, folder)
     return 0
 try:
