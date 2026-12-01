@@ -1294,6 +1294,7 @@ write_scope:
   - tools/README.md
 constraints:
   - "CAM mo PR truoc khi co lenh truc tiep OWNER O3.1 bang van ban (cham .github/, 🔒); touched_protected: yes"
+  - "DEC-0046: OWNER cap dung L03 cho R1, chi sua theo bang chung tu runner Windows trong pham vi O3.1."
   - "Giao Run cho Terra chi sau khi the da merge va OWNER cap O3.1. V2 truoc merge: Luna chay fixture cach ly co doi chung tot, roi thay rieng trigger thanh pull_request_target, mot job thanh write-all, hoac hook tra 0 khi scanner bao secret gia. Ca tot phai dat; tung ca sai phai truot dung ly do. Ghi lenh, expected/actual va exit; neu dung fixture mo phong truoc Run thi ghi ro."
   - "done_when 1 → tools/tests/test_hooks_secret.py::test_workflow_policy: doc YAML workflow that; on chi co pull_request, bac bo pull_request_target/workflow_run/push ke ca khi di kem pull_request. Jobs khong rong, moi job windows-latest; workflow permissions dung {contents: read}, moi job ke thua hoac khai dung cung mapping. Kiem moi bieu thuc (ke ca if ngam dinh), cam secrets context khong phan biet hoa thuong, ke ca dot/bracket. Test doi chung tot va am cho tung quy tac."
   - "done_when 2 → tools/tests/test_hooks_secret.py::test_pre_push_policy: chay hook that bang sh cua Git for Windows, thieu sh phai fail co chan doan. Dung stdin ref push va scanner stub: nhanh hop le sach qua; secret gia, refs/heads/main, refs/tags/* deu bi chan; ma 3, thieu scanner, loi bat ngo bi chan kem chan doan; kiem ON_CRASH."
@@ -1327,7 +1328,7 @@ depends_on:
   - TK-0044
 fixes: ""
 log_level: LOOP
-max_loops: 2
+max_loops: 3
 ```
 
 ### TK-0056 — B3d2 · `task/`
