@@ -1307,6 +1307,7 @@ constraints:
   - "tools/requirements.txt them detect-secrets ghim phien ban (E24: cai qua pip); danh sach thu vien ngoai trong SPEC_TOOLS#CONVENTIONS do TK-0042 cap nhat"
   - "write_scope co .github/: the chi qua task.schema sau khi TK-0055 mo rong pattern (F01); truoc do validate_task_schema bao 1 vi pham da biet cho the nay"
   - "HARNESS 8.4 cho code Python; dong khai bao trinh thong dich cua hook duoc phep"
+  - "Chan main/tag: stdout dung 'refused: destination ref <ref>', stderr rong, exit 1; chay truoc moi kiem khac (URL, mang, scanner) (DEC-0047)"
 inputs:
   - .github/workflows/check.yml
   - tools/hooks/pre-push
@@ -1328,7 +1329,7 @@ depends_on:
   - TK-0044
 fixes: ""
 log_level: LOOP
-max_loops: 3
+max_loops: 4
 ```
 
 ### TK-0056 — B3d2 · `task/`
