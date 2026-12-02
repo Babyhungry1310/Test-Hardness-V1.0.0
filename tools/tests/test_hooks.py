@@ -37,8 +37,8 @@ def sh_path():
     return found
 
 
-def hook(repo, name, stdin=""):
-    return subprocess.run([sh_path(), str(HOOKS / name)], cwd=repo, input=stdin, text=True, capture_output=True, env=git_env())
+def hook(repo, name, stdin="", args=()):
+    return subprocess.run([sh_path(), str(HOOKS / name), *args], cwd=repo, input=stdin, text=True, capture_output=True, env=git_env())
 
 
 def text(proc):
@@ -100,7 +100,8 @@ def test_pre_push_reject_and_allow(tmp_path):
     bare, work = init_repo(tmp_path)
     assert git(work, "switch", "-c", "task/TK-9999-R1").returncode == 0
     assert git(work, "commit", "--allow-empty", "-m", "base").returncode == 0
-    quiet = hook(work, "pre-push", ref_line("refs/heads/task/TK-9999-R1", "refs/heads/task/TK-9999-R1") + ref_line("refs/heads/maintenance", "refs/heads/maintenance"))
+    head = git(work, "rev-parse", "HEAD").stdout.strip()
+    quiet = hook(work, "pre-push", f"refs/heads/task/TK-9999-R1 {head} refs/heads/task/TK-9999-R1 {ZERO}\n" + f"refs/heads/maintenance {head} refs/heads/maintenance {ZERO}\n", ("origin", str(bare)))
     pushed = git(work, "push", "origin", "task/TK-9999-R1")
     assert quiet.returncode == 0 and quiet.stdout == "" and quiet.stderr == ""
     assert pushed.returncode == 0 and "refused:" not in text(pushed)
