@@ -1,5 +1,11 @@
 #!/bin/sh
-while read -r local_ref local_sha remote_ref remote_sha
+ON_CRASH=block
+input=
+while IFS= read -r line || [ -n "$line" ]; do
+  input="${input}${line}
+"
+done
+printf '%s' "$input" | while read -r local_ref local_sha remote_ref remote_sha
 do
   case "$remote_ref" in
     refs/heads/main|refs/tags/*)
@@ -7,5 +13,113 @@ do
       exit 1
       ;;
   esac
-done
+done || exit 1
+printf '%s' "$input" | python -c '
+import hashlib, json, os, pathlib, re, secrets, string, subprocess, sys, tempfile
+os.environ["GIT_TERMINAL_PROMPT"] = "0"
+os.environ["GIT_NO_LAZY_FETCH"] = "1"
+os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
+PLUGINS = "ArtifactoryDetector AWSKeyDetector AzureStorageKeyDetector Base64HighEntropyString BasicAuthDetector CloudantDetector DiscordBotTokenDetector GitHubTokenDetector GitLabTokenDetector HexHighEntropyString IbmCloudIamDetector IbmCosHmacDetector IPPublicDetector JwtTokenDetector KeywordDetector MailchimpDetector NpmDetector OpenAIDetector PrivateKeyDetector PypiTokenDetector SendGridDetector SlackDetector SoftlayerDetector SquareOAuthDetector StripeDetector TelegramBotTokenDetector TwilioKeyDetector".split()
+FILTERS = "is_indirect_reference is_likely_id_string is_not_alphanumeric_string is_potential_uuid is_prefixed_with_dollar_sign is_sequential_string is_templated_secret".split()
+DISABLED = ["detect_secrets.filters.allowlist.is_line_allowlisted"] + ["detect_secrets.filters.heuristic." + name for name in ("is_non_text_file", "is_lock_file", "is_swagger_file")]
+def run(args, input_data=None):
+    result = subprocess.run(args, input=input_data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    if result.returncode:
+        raise RuntimeError("command failed: " + args[1])
+    return result.stdout
+def object_types(ids):
+    data = ("\n".join(ids) + "\n").encode("ascii")
+    rows = run(["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"], data).decode("ascii").splitlines()
+    pairs = [row.split() for row in rows]
+    if len(pairs) != len(ids) or any(len(pair) != 2 or pair[1] not in ("commit", "tree", "blob", "tag") for pair in pairs):
+        raise RuntimeError("object closure incomplete")
+    return {oid: kind for oid, kind in pairs}
+def normalize(raw):
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try: return raw.decode("utf-16")
+        except UnicodeDecodeError: raise RuntimeError("invalid UTF-16 blob")
+    if b"\0" in raw[:8000]:
+        if len(raw) > 8 * 1024 * 1024: raise RuntimeError("binary blob exceeds limit")
+        ascii_runs = [m.group().decode("ascii") for m in re.finditer(rb"[\x20-\x7e]{8,}", raw)]
+        wide_runs = [m.group()[::2].decode("ascii") for m in re.finditer(rb"(?:[\x20-\x7e]\x00){8,}", raw)]
+        if not ascii_runs and not wide_runs: raise RuntimeError("binary blob has no scannable strings")
+        return "\n".join(ascii_runs + wide_runs)
+    try: return raw.decode("utf-8")
+    except UnicodeDecodeError: return raw.decode("latin-1")
+def scan(oid, folder):
+    raw = run(["git", "cat-file", "blob", oid]); text = normalize(raw).replace("\r\n", "\n").replace("\r", "\n")
+    text += "" if text.endswith("\n") else "\n"
+    line = text.count("\n") + 1
+    canary = "AKIA" + "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(16))
+    filename = oid + ".txt"; path = pathlib.Path(folder) / filename
+    path.write_text(text + "canary = \"" + canary + "\"\n", encoding="utf-8", newline="\n")
+    flags = [item for name in DISABLED for item in ("--disable-filter", name)]
+    result = subprocess.run(["sh", "-c", "exec detect-secrets -v scan --all-files --no-verify \"$@\"", "scanner", *flags, filename], cwd=folder, env=dict(os.environ, PYTHONUTF8="1"), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    if result.returncode: raise RuntimeError("scanner exit " + str(result.returncode))
+    messages = result.stderr.decode("utf-8", "replace").splitlines()
+    if any(re.search(r"\b(?:WARNING|ERROR|CRITICAL)\b", item) for item in messages): raise RuntimeError("scanner read warning or error")
+    if sum(bool(re.fullmatch(r"\[scan\]\s+INFO\s+Checking file: " + re.escape(filename), item)) for item in messages) != 1: raise RuntimeError("scanner did not confirm blob")
+    try:
+        data = json.loads(result.stdout); plugins = data["plugins_used"]; filters = data["filters_used"]; results = data["results"]
+        expected_plugins = [{"name": name, **({"limit": 4.5} if name == "Base64HighEntropyString" else {"limit": 3.0} if name == "HexHighEntropyString" else {"keyword_exclude": ""} if name == "KeywordDetector" else {})} for name in PLUGINS]
+        expected_filters = [{"path": "detect_secrets.filters.heuristic." + name} for name in FILTERS]
+        canonical = lambda items: sorted(json.dumps(item, sort_keys=True) for item in items)
+        if canonical(plugins) != canonical(expected_plugins) or canonical(filters) != canonical(expected_filters) or not isinstance(results, dict) or set(results) - {filename}: raise ValueError("profile or results")
+        entries = results.get(filename, []); digest = hashlib.sha1(canary.encode()).hexdigest()
+        if not isinstance(entries, list) or any(not isinstance(item, dict) for item in entries): raise ValueError("entries")
+        markers = [item for item in entries if item.get("hashed_secret") == digest and item.get("line_number") == line and item.get("type") == "AWS Access Key"]
+        if len(markers) != 1: raise ValueError("canary missing or duplicated")
+        if len(entries) != 1: raise RuntimeError("secret detected")
+    except (ValueError, KeyError, TypeError): raise RuntimeError("scanner profile, canary or output invalid")
+def main():
+    if len(sys.argv) != 3 or not sys.argv[2]: raise RuntimeError("remote URL missing")
+    refs = []; seen = False
+    for line in sys.stdin:
+        seen = True
+        fields = line.split()
+        if len(fields) != 4: raise RuntimeError("invalid push ref")
+        local_ref, local_sha, remote_ref, remote_sha = fields
+        if remote_ref == "refs/heads/main" or remote_ref.startswith("refs/tags/"): raise RuntimeError("refused destination ref " + remote_ref)
+        if not all(re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", value) for value in (local_sha, remote_sha)): raise RuntimeError("invalid object id")
+        if local_sha.strip("0"): refs.append(local_sha)
+    if not seen: raise RuntimeError("no push refs; scope unknown")
+    if subprocess.run(["sh", "-c", "command -v detect-secrets"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120).returncode: raise RuntimeError("detect-secrets unavailable")
+    version = subprocess.run(["sh", "-c", "exec detect-secrets --version"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    if version.returncode or version.stdout.strip() != b"1.5.0": raise RuntimeError("detect-secrets version mismatch")
+    if run(["git", "rev-parse", "--is-shallow-repository"]).strip() != b"false": raise RuntimeError("shallow repository")
+    if pathlib.Path(os.fsdecode(run(["git", "rev-parse", "--git-path", "info/grafts"]).strip())).exists(): raise RuntimeError("git grafts present")
+    config = subprocess.run(["git", "config", "--get-regexp", r"^(extensions\.partialclone|remote\..*\.promisor)$"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    entries = [line.lower().split(None, 1) for line in config.stdout.splitlines()]
+    if config.returncode not in (0, 1) or any(len(item) != 2 or item[0] == b"extensions.partialclone" or item[1] not in (b"false", b"no", b"0") for item in entries): raise RuntimeError("partial clone or config error")
+    remote = run(["git", "ls-remote", "--heads", "--", sys.argv[2]]).decode("ascii").splitlines()
+    advertised = []
+    for row in remote:
+        fields = row.split("\t")
+        if len(fields) != 2 or not fields[1].startswith("refs/heads/") or not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", fields[0]): raise RuntimeError("invalid remote advertisement")
+        advertised.append(fields[0])
+    for sha in set(advertised):
+        run(["git", "cat-file", "-e", sha + "^{commit}"])
+        closure = run(["git", "rev-list", "--objects", "--no-object-names", sha]).decode("ascii").splitlines()
+        object_types(closure)
+    if not refs: return 0
+    outgoing = run(["git", "rev-list", "--objects", "--no-object-names", *refs, "--not", *advertised]).decode("ascii").splitlines()
+    blobs = [oid for oid, kind in object_types(outgoing).items() if kind == "blob"] if outgoing else []
+    with tempfile.TemporaryDirectory(prefix="pre-push-scan-") as folder:
+        folder = os.path.realpath(folder)
+        for oid in blobs: scan(oid, folder)
+    return 0
+try:
+    sys.exit(main())
+except subprocess.TimeoutExpired:
+    print("BLOCKED: command timed out", file=sys.stderr)
+    sys.exit(1)
+except Exception as exc:
+    print("BLOCKED: " + str(exc), file=sys.stderr)
+    sys.exit(1)
+' "$@"
+status=$?
+if [ "$status" -ne 0 ]; then
+  printf '%s\n' "BLOCKED: pre-push failed with status $status" >&2
+  exit 1
+fi
 exit 0

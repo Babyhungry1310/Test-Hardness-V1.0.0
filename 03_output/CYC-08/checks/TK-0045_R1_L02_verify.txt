@@ -1,0 +1,7 @@
+command: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+base: 97d0a2a952b5dc144ec4bc8693246b3a3d741c1a
+...                                                                      [100%]
+3 passed in 116.43s (0:01:56)
+
+EXIT_CODE: 0
+Binary scan: chuoi ASCII va UTF-16LE in duoc dai >= 8; khong chung minh toan bo binary sach. Binary khong co chuoi quet duoc hoac > 8 MiB bi chan. Fixture binary sach PASS; khong quet duoc BLOCKED.

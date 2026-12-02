@@ -1,0 +1,26 @@
+LỆNH OWNER O3.1 BỔ SUNG — TK-0045 R1, lượt L04 (🔒)
+TỪ: OWNER → ĐẾN: Terra (WORKER), Luna (REVIEWER)
+MÃ: O3.1-BS1 · TK-0045 R1 · DEC-0047
+NGÀY: 2026-12-02 19:12 +07:00
+NỀN: chỉ có hiệu lực sau khi PR lead/ DEC-0047 đã merge vào main.
+
+1. Cấp thêm đúng MỘT lượt L04 cho TK-0045 R1 (PR #138), theo DEC-0047 B2.
+2. Phạm vi giữ nguyên như O3.1 gốc. Chỉ được sửa 5 path:
+     .github/workflows/verify.yml
+     tools/hooks/pre-push
+     tools/tests/test_hooks_secret.py
+     tools/requirements.txt
+     tools/README.md
+   cùng file run và bằng chứng của TK-0045 R1. Không cấp path mới; không cho sửa file nào khác dưới .github/.
+3. Nội dung L04 chỉ gồm:
+   - pre-push: đặt lại khối chặn main/tag của hook cũ lên đầu. Hook in ra stdout đúng
+     "refused: destination ref <ref>", stderr rỗng, exit 1, và khối này chạy trước mọi kiểm khác.
+   - test_hooks_secret.py: sửa ca main/tag theo hợp đồng trên; thêm ca gọi không URL bị chặn kèm chẩn đoán.
+   - Giữ tổng diff (không tính bằng chứng) trong line_budget 350. Vượt thì dừng, báo OWNER.
+4. Điều kiện chạy: máy chạy verify, gate và test phải cài tools/requirements.txt và detect-secrets 1.5.0 trước.
+   Gate chạy với --task TK-0045 --run-verify --run-tools-tests, timeout 1800 giây; chạy Windows Verify trên head mới
+   trước khi gửi REVIEWER.
+5. File run ghi touched_protected: "yes" và trích "O3.1-BS1" và "DEC-0047" trong deviations.differences.
+6. Không merge. OWNER merge sau khi REVIEWER báo PASS.
+
+HIỆU LỰC: từ thời điểm ở dòng NGÀY tới khi PR #138 merge hoặc đóng. L04 thất bại thì dừng; mọi lượt sau cần lệnh và DEC mới.

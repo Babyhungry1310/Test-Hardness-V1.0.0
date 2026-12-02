@@ -1,0 +1,6 @@
+command: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+base: 737e2983fe4d4c1eef75b96f0ea73f3422f5c920
+...                                                                      [100%]
+3 passed in 64.62s (0:01:04)
+
+EXIT_CODE: 0
