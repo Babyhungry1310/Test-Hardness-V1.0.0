@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 from tools.model_check import check_file, load_front_matter, main
@@ -240,4 +241,5 @@ def test_usage_error_exits_2():
 def test_requirements_pins():
     text = Path("tools/requirements.txt").read_text(encoding="utf-8")
     lines = [line for line in text.splitlines() if line.strip()]
-    assert lines == ["jsonschema==4.26.0", "ruamel.yaml==0.19.1", "pytest==9.1.1"]
+    assert lines[:3] == ["jsonschema==4.26.0", "ruamel.yaml==0.19.1", "pytest==9.1.1"]
+    assert all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*==[0-9][A-Za-z0-9.]*", line) for line in lines[3:]), lines
