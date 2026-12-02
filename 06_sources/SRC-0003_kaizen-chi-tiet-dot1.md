@@ -1329,7 +1329,7 @@ depends_on:
   - TK-0044
 fixes: ""
 log_level: LOOP
-max_loops: 4
+max_loops: 7
 ```
 
 ### TK-0056 — B3d2 · `task/`
