@@ -1,6 +1,17 @@
 #!/bin/sh
 ON_CRASH=block
-python -c '
+input=$(cat; printf x)
+input=${input%x}
+printf '%s' "$input" | while read -r local_ref local_sha remote_ref remote_sha
+do
+  case "$remote_ref" in
+    refs/heads/main|refs/tags/*)
+      printf '%s\n' "refused: destination ref $remote_ref"
+      exit 1
+      ;;
+  esac
+done || exit 1
+printf '%s' "$input" | python -c '
 import hashlib, json, os, pathlib, re, secrets, string, subprocess, sys, tempfile
 os.environ["GIT_TERMINAL_PROMPT"] = "0"
 os.environ["GIT_NO_LAZY_FETCH"] = "1"
