@@ -100,17 +100,32 @@ def scanner_profile(tmp_path):
     data = json.loads(result.stdout); return {key: data[key] for key in ('plugins_used', 'filters_used')}
 def git(repo, *args):
     return subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
-def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None):
+def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None, no_cat=False):
     sh = shell_path(); bin_dir = tmp_path / 'bin'; bin_dir.mkdir(parents=True, exist_ok=True)
     if mode != 'missing':
         stub = bin_dir / 'detect-secrets'; stub.write_text('#!/bin/sh\nexec python ' + ('-m detect_secrets' if mode == 'real' else '-c "$FAKE_DRIVER"') + ' "$@"\n', encoding='utf-8', newline='\n'); stub.chmod(0o755)
     git_root = Path(shutil.which('git')).resolve().parent.parent
     env = os.environ.copy(); env['PATH'] = os.pathsep.join([str(bin_dir), str(Path(sys.executable).parent), str(Path(shutil.which('git')).resolve().parent), str(sh.parent), str(git_root / 'usr/bin')])
     env.update(FAKE_DRIVER=FAKE_SCANNER, FAKE_MODE=mode or 'clean', FAKE_PROFILE=json.dumps(profile), TEST_SCAN_LOG=str(tmp_path / 'scan-log.txt'))
+    if no_cat:
+        for name in ('sh.exe', 'msys-2.0.dll'): shutil.copyfile(git_root / 'usr/bin' / name, bin_dir / name)
+        if mode != 'missing': stub.unlink(); shutil.copyfile(Path(sys.executable).parent / 'Scripts/detect-secrets.exe', bin_dir / 'detect-secrets.exe')
+        if mode == 'exit3': pkg = bin_dir / 'detect_secrets'; pkg.mkdir(); (pkg / '__init__.py').write_text('', encoding='utf-8'); (pkg / 'main.py').write_text('import sys\ndef main():\n if sys.argv[1:]==["--version"]: print("1.5.0"); return 0\n return 3\n', encoding='utf-8'); env['PYTHONPATH'] = str(bin_dir)
+        env['PATH'] = os.pathsep.join(map(str, (bin_dir, Path(sys.executable).parent, Path(shutil.which('git')).resolve().parent, Path(os.environ['SystemRoot']) / 'System32'))); assert subprocess.run([str(sh), '-c', 'command -v cat'], env=env, capture_output=True).returncode != 0
     if temp is not None: env.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
-    return subprocess.run([str(sh), str(ROOT / 'tools/hooks/pre-push'), 'origin', str(remote)], input=refs, text=True, capture_output=True, env=env, cwd=repo)
+    return subprocess.run([str(sh), str(ROOT / 'tools/hooks/pre-push')] + ([] if remote is None else ['origin', str(remote)]), input=refs, text=True, capture_output=True, env=env, cwd=repo)
 def ref_line(local, remote, target='refs/heads/task/test'):
     return f'refs/heads/task/test {local} {target} {remote}\n'
+def test_pre_push_without_cat(tmp_path):
+    if os.name != 'nt': return
+    profile = scanner_profile(tmp_path); repo = tmp_path / 'repo'; repo.mkdir(); remote = tmp_path / 'remote.git'; remote.mkdir(); git(repo, 'init', '-q'); git(repo, 'config', 'user.name', 'fixture'); git(repo, 'config', 'user.email', 'fixture@localhost'); git(remote, 'init', '--bare', '-q')
+    (repo / 'a.txt').write_text('safe', encoding='utf-8'); git(repo, 'add', '--', 'a.txt'); git(repo, 'commit', '-qm', 'base'); git(repo, 'push', str(remote), 'HEAD:refs/heads/base')
+    (repo / 'b.txt').write_text('safe new', encoding='utf-8'); git(repo, 'add', '--', 'b.txt'); git(repo, 'commit', '-qm', 'new'); head = git(repo, 'rev-parse', 'HEAD'); zero = '0' * 40
+    for label, target in [('clean', 'refs/heads/task/test'), ('main', 'refs/heads/main'), ('tag', 'refs/tags/v1')]:
+        p = hook_run(tmp_path / label, 'clean', repo, remote, ref_line(head, zero, target), profile, no_cat=True); assert (p.returncode == 0 and p.stdout == '' and p.stderr == '') if label == 'clean' else (p.returncode == 1 and p.stdout == 'refused: destination ref ' + target + '\n' and p.stderr == '')
+    p = hook_run(tmp_path / 'missing', 'missing', repo, remote, ref_line(head, zero), profile, no_cat=True); assert p.returncode != 0 and 'detect-secrets unavailable' in p.stderr; p = hook_run(tmp_path / 'no-url', 'clean', repo, None, ref_line(head, zero), profile, no_cat=True); assert p.returncode != 0 and 'remote URL missing' in p.stderr
+    p = hook_run(tmp_path / 'no-lf', 'missing', repo, remote, ref_line(head, zero) + ref_line(head, zero, 'refs/heads/main').rstrip('\n'), profile, no_cat=True); assert p.returncode == 1 and p.stdout == 'refused: destination ref refs/heads/main\n' and p.stderr == ''
+    p = hook_run(tmp_path / 'scan-error', 'exit3', repo, remote, ref_line(head, zero), profile, no_cat=True); assert p.returncode != 0 and 'scanner exit 3' in p.stderr
 def test_pre_push_policy(tmp_path):
     hook = (ROOT / 'tools/hooks/pre-push').read_text(encoding='utf-8'); assert re.search(r'^ON_CRASH=block$', hook, re.M)
     profile = scanner_profile(tmp_path); repo = tmp_path / 'repo'; repo.mkdir(); remote = tmp_path / 'remote.git'; remote.mkdir()
