@@ -2,29 +2,30 @@ PHASE: EXECUTE
 CYCLE: CYC-08
 PROFILE: SHORT
 
-## Handover board (updated: 2026-11-29, base đã kiểm @ 9899902)
+## Handover board (updated: 2026-12-03, base đã kiểm @ ccc3040)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
-- CYC-08 | BUILD | Kaizen Đợt 1 | Bước 1, Bước 2 DONE; cửa sổ trước Bước 3 DONE: TK-0062…TK-0066, F24, F58 (#111–#119); ghi nhận ở DEC-0036; O3.6 (#121), TK-0061 (#122), TK-0042 (#124), DEC-0039 (#125) DONE
+- CYC-08 | EXECUTE | Kaizen Đợt 1 | Bước 1–2 DONE; Bước 3 đã qua TK-0045 (#138), TK-0069 R2 DONE (#146); chi tiết trong hồ sơ CYC-08
 ### 2. Open risks
 - RSK-0004 | OPEN | HIGH | owner: OWNER | Tác tử có shell trên máy OWNER có thể tự đẩy thẻ git hoặc merge
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0050 | ACTIVE | Thẻ TK-0069 dạng khối cho gate; R1 BLOCKED, mở R2
+- DEC-0049 | ACTIVE | Sửa hai fixture TK-0045 sau merge
+- DEC-0048 | ACTIVE | TK-0045 R1: sửa tương thích stdin trong Git sh
+- DEC-0047 | ACTIVE | Cấp L04 cho TK-0045 R1; sửa hai test cũ trái yêu cầu mới
+- DEC-0046 | ACTIVE | Cấp L03 và chấp nhận một phát hiện G5 cho TK-0045
 - DEC-0045 | ACTIVE | TK-0044 L03: strict drift verify và đối chứng V2
 - DEC-0044 | ACTIVE | Cấp L06 để sửa E20 và C1 trong TK-0043 R2
 - DEC-0043 | ACTIVE | Soát thẻ: mỗi done_when có phép kiểm đối chiếu được trước khi giao
 - DEC-0042 | ACTIVE | TK-0043: nâng max_loops lên 3 để sửa E40 trong R2, không mở R3
-- DEC-0041 | ACTIVE | Mở lại TK-0043 sau R1 BLOCKED
-- DEC-0040 | ACTIVE | Ghi nhận TK-0042 và kết quả DEC-0039; cập nhật CYC-08
-- DEC-0039 | ACTIVE | Quy tắc vận hành Đợt 1: gói bằng chứng, manifest, ngoại lệ bằng chứng model
-- DEC-0038 | ACTIVE | Ghi nhận TK-0061 (B3a0): phân vai, G5, model UNKNOWN, việc sửa công cụ còn treo
-- DEC-0037 | ACTIVE | O3.6 — thẻ Bước 3: chốt E5/E7/E16/E18, nguồn TK-0056, cách làm PR P3b
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- TK-0044 R1: sau merge DEC-0045, Terra cập nhật #134 và chạy L03; gate kiểm JSON G7 rồi Luna review vòng 2/3. TK-0067 xử lý SAME_MODEL trước Đ5-C.
-- Task sửa harness/ (TK-0055, TK-0046) và TK-0045 (.github/, O3.1) cần lệnh OWNER 🔒 trước khi mở PR.
+- Kế tiếp: P1 soát thẻ TK-0056, TK-0046 và TK-0047, rồi giao TK-0056. TK-0067 xử lý SAME_MODEL trước Đ5-C.
+- Trước O3.4: cài requirements đã ghim và kiểm scanner qua Git sh trên từng máy; OWNER phân loại finding C16 của blob lịch sử và xác nhận phạm vi quét thực tế.
+- TK-0046 cần lệnh OWNER 🔒 trước khi mở PR sửa harness/.
 - Chuỗi Bước 3–5: TK-0055 → TK-0043 → TK-0044 → TK-0045 → TK-0056 → TK-0046 → TK-0047 → Bước 4, 5; đồ thị SRC-0003 mục 2
 - Câu mở DEC-0036 C1, C2: chờ OWNER
 - Gate chuẩn: tools/gate.py v5 từ checkout origin/main, với --run-verify --run-tools-tests
