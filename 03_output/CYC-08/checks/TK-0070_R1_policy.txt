@@ -1,0 +1,45 @@
+Base: 9e2a1d09c8c70ee46e78a15a98aa1f5559e7e217
+Product head: cee7ad86e707ebb696dd0fd527fc1346f551818b
+Case | base | head
+clean | PASS | PASS
+canonical | PASS | PASS
+replaced | PASS | PASS
+grafts | PASS | PASS
+secret | PASS | PASS
+exit3 | PASS | PASS
+missing_scanner | PASS | PASS
+version_mismatch | PASS | PASS
+exit7 | PASS | PASS
+badjson | PASS | PASS
+read_error | PASS | PASS
+missing_canary | PASS | PASS
+wrong_line | PASS | PASS
+filter_mismatch | PASS | PASS
+plugin_mismatch | PASS | PASS
+missing_remote | PASS | PASS
+missing_url | PASS | PASS
+delete | PASS | PASS
+main | PASS | PASS
+tag | PASS | PASS
+delete_main | PASS | PASS
+partial | PASS | PASS
+shallow | PASS | PASS
+reuse | PASS | PASS
+latin | PASS | PASS
+binary | PASS | PASS
+multiple | PASS | PASS
+wide | PASS | PASS
+empty_binary | PASS | PASS
+large_binary | PASS | PASS
+two_refs | PASS | PASS
+filtered | PASS | PASS
+late | PASS | PASS
+read_mid | PASS | PASS
+empty_remote | PASS | PASS
+real_clean | PASS | PASS
+real_secret | PASS | PASS
+history | PASS | PASS
+missing_advertised | PASS | PASS
+missing_blob | PASS | PASS
+
+Base: test_pre_push_policy passed in isolated fixture; head: L03 test_pre_push_policy passed as part of 7 tests. Results refer to assertions within each aggregate test.
