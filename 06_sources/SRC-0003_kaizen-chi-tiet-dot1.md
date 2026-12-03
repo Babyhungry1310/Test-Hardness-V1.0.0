@@ -1386,8 +1386,11 @@ constraints:
   - "Giu nguyen: hop dong chan main/tag (stdout refused: destination ref, stderr rong, exit 1, chay truoc moi kiem khac), ON_CRASH=block, cach tinh tap blob moi so voi remote, normalize, ghim profile."
   - "done_when 1 → tools/tests/test_hooks_secret.py::test_scan_integrity: tai tao noi dung YAML hop le co hex khong ngoac (nhu blob 2b7f0d68) thi hook BLOCK vi Hex; ban v1 noi canary vao cuoi phai bi phat hien la sai (doi chung)."
   - "done_when 2 → tools/tests/test_hooks_secret.py::test_scan_evidence_fail_closed: thieu Checking file, khoa la trong results, canary thieu / hai khoa / sai dong, profile sai, scanner exit khac 0, stderr WARNING deu BLOCK kem chan doan; tren Windows bo PYTHONUTF8 thi BLOCK vi canary."
-  - "done_when 3 → tools/tests/test_hooks_secret.py::test_pre_push_policy: cac ca hien co van dat (main/tag, secret gia, ma 3, thieu scanner, ON_CRASH)."
-  - "V2 buoc 3 bat buoc: chay hook moi tren toan bo file cua main nhu blob moi; so finding = bang khao sat v5 (158 tren aa66e4c); moi blob co bang chung hop le; bang test ID / base / head. Doi chung Windows venv va khong venv; Linux neu co."
+  - "Cho phep sua tools/tests/test_hooks_secret.py; fixture test_pre_push_policy chi cap nhat so luot scanner va canary rieng, giu moi ca, ket qua ALLOW/BLOCK va chan doan."
+  - "done_when 3 → tools/tests/test_hooks_secret.py::test_pre_push_policy: cac ca hien co van dat (main/tag, secret gia, ma 3, thieu scanner, ON_CRASH); lap bang ten ca/base/head."
+  - "V2(3): audit ngoai repo bang hook that va scanner ghim, fixture co lap, moi lan mot blob snapshot aa66e4c; lap danh sach OID duy nhat va SHA256, doi chieu 632 path v5, phan biet so path va OID."
+  - "V2(3): theo bang v5, blob co finding phai BLOCK secret detected, blob khong finding phai ALLOW; moi BLOCK ly do khac la loi kiem. Doi chung blob gate 2b7f0d68 tren base/head; CSV oid/v5/base/head/reason kem SHA256 va timing. Windows trong/ngoai venv, Linux neu co."
+  - "Audit day du la bang chung nghiem thu san pham; truoc merge the kiem kha thi bang fixture nho va cac ca am V2, khong them mode vao hook."
   - "Ghi nhan: sau task nay hook chan NHIEU hon ban hien tai (khong con finding bi canary che). O3.4 chua bat cho toi khi task 2 (ngoai le Hex) merge."
 inputs:
   - tools/hooks/pre-push
@@ -1400,7 +1403,7 @@ verify: >-
 done_when:
   - "Noi dung blob duoc quet nguyen ban; blob YAML co hex van bi chan; khong con finding bi canary che."
   - "Moi ca thieu bang chung doc file hoac canary sai deu fail closed kem chan doan; test PASS tren Windows trong va ngoai venv."
-  - "Hanh vi hien co cua hook (main/tag, secret, ma 3, thieu scanner, ON_CRASH) giu nguyen."
+  - "Hanh vi hien co cua hook (main/tag, secret, ma 3, thieu scanner, ON_CRASH) giu nguyen; bang ten ca/base/head doi chieu ket qua."
 size: "1 session · 2 files"
 depends_on:
   - TK-0069
