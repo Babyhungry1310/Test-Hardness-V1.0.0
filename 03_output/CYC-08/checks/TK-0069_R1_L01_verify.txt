@@ -1,0 +1,9 @@
+command: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+base: 617b4a4e9bfab98e3e0852ac82df7608fdb64097
+python: 3.14.5
+environment: windows_nonvenv
+scanner: 1.5.0
+....                                                                     [100%]
+4 passed in 75.28s (0:01:15)
+
+EXIT_CODE: 0
