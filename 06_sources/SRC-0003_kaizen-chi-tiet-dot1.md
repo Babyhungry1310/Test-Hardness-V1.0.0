@@ -1344,7 +1344,7 @@ goal: "Sua hai fixture A13 va without_cat sau TK-0045."
 write_scope: [tools/tests/test_hooks_secret.py]
 constraints:
   - "Cho phep sua test cu tools/tests/test_hooks_secret.py; khong sua hook."
-  - "A13: bo thu muc Python khoi PATH fixture missing; stub goi sys.executable bang duong dan tuyet doi; assert shutil.which('detect-secrets', path=PATH) is None truoc khi chay hook."
+  - "A13: loai thu muc chua scanner khoi PATH fixture missing; giu python qua shim chi goi sys.executable tuyet doi, stub cung goi interpreter tuyet doi. Assert shutil.which('python', path=PATH) co ket qua va shutil.which('detect-secrets', path=PATH) is None; kiem python chay duoc va scanner vang trong cung Git sh, cwd va env cua hook."
   - "without_cat: dung sysconfig.get_path('scripts'), assert scanner executable ton tai truoc khi dung."
   - "Doi chung Windows trong va ngoai venv, Linux neu co. Ca sai PATH cu phai truot vi scanner van tim thay. Neu hook khong chan khi scanner thuc su vang thi BLOCK va bao OWNER."
   - "done_when 1 → tools/tests/test_hooks_secret.py::test_pre_push_policy; ca missing that va doi chung PATH bi nhiem scanner."
@@ -1354,7 +1354,7 @@ read_also: [DEC-0049]
 line_budget: 100
 verify: "python -m pytest -q --tb=line tools/tests/test_hooks_secret.py"
 done_when:
-  - "Scanner thuc su vang va hook chan dung chan doan; PATH sai cu bi phat hien."
+  - "Python chay duoc, scanner thuc su vang va hook chan voi chan doan detect-secrets unavailable; PATH sai cu bi phat hien."
   - "without_cat dat tren Windows co va khong venv; ghi ket qua Linux neu co."
 size: "1 session"
 depends_on: [TK-0045]
