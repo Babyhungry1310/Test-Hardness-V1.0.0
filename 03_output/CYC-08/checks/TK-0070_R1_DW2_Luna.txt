@@ -1,0 +1,20 @@
+DW2 Windows system interpreter test
+Base: 9e2a1d09c8c70ee46e78a15a98aa1f5559e7e217
+Head: cee7ad86e707ebb696dd0fd527fc1346f551818b
+Clone: 
+C:\Users\linhdh\orca\Test-Hardness-V1.0.0.local\scratch\TK-0070-DW2-system-cee7ad8
+Python: C:\Users\linhdh\AppData\Local\Python\pythoncore-3.14-64\python.exe (3.14.5; venv=False)
+Scripts: C:\Users\linhdh\AppData\Local\Python\pythoncore-3.14-64\Scripts
+detect-secrets: C:\Users\linhdh\AppData\Local\Python\pythoncore-3.14-64\Scripts\detect-secrets.exe (1.5.0)
+Git sh: C:\Users\linhdh\AppData\Local\Programs\Git\usr\bin\sh.exe; command -v sh => /bin/sh
+Test shell helper: C:\Users\linhdh\AppData\Local\Programs\Git\usr\bin\sh.exe
+Command: C:\Users\linhdh\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+Start: 2026-12-03T21:00:09.1660069+07:00
+End: 2026-12-03T21:02:42.5306185+07:00
+Exit: 0; 7 passed in 152.05s
+pre-push SHA256: 
+E5E2DAF81230E5AC5A5C1F62BB05AFB7A2F44DEFDDF035CBE4F90F8EFDB7D996
+test_hooks_secret.py SHA256: 
+6816AF7B528733B03FF580E456731B3529F0608752DC97612A0794C23B8CB34C
+pytest log SHA256: 
+8CFDC2CABFA9FD5E447D0C4C2CCBB2F5C65DCCD04B9D8486B4E1ED0760D8E02D

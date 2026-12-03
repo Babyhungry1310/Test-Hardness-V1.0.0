@@ -48,11 +48,19 @@ def normalize(raw):
     except UnicodeDecodeError: return raw.decode("latin-1")
 def scan(oid, folder):
     raw = run(["git", "cat-file", "blob", oid]); text = normalize(raw).replace("\r\n", "\n").replace("\r", "\n")
-    text += "" if text.endswith("\n") else "\n"
-    line = text.count("\n") + 1
     canary = "AKIA" + "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(16))
     filename = oid + ".txt"; path = pathlib.Path(folder) / filename
-    path.write_text(text + "canary = \"" + canary + "\"\n", encoding="utf-8", newline="\n")
+    path.write_text(text, encoding="utf-8", newline="\n")
+    path.read_bytes().decode("utf-8")
+    findings = scan_file(filename, folder)
+    canary_file = "canary.txt"
+    (pathlib.Path(folder) / canary_file).write_text("Á encoding probe\ncanary = \"" + canary + "\"\n", encoding="utf-8", newline="\n")
+    entries = scan_file(canary_file, folder)
+    digest = hashlib.sha1(canary.encode()).hexdigest()
+    markers = [item for item in entries if item.get("hashed_secret") == digest and item.get("line_number") == 2 and item.get("type") == "AWS Access Key"]
+    if len(entries) != 1 or len(markers) != 1: raise RuntimeError("scanner profile, canary or output invalid")
+    if findings: raise RuntimeError("secret detected")
+def scan_file(filename, folder):
     flags = [item for name in DISABLED for item in ("--disable-filter", name)]
     result = subprocess.run(["sh", "-c", "exec detect-secrets -v scan --all-files --no-verify \"$@\"", "scanner", *flags, filename], cwd=folder, env=dict(os.environ, PYTHONUTF8="1"), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
     if result.returncode: raise RuntimeError("scanner exit " + str(result.returncode))
@@ -65,11 +73,9 @@ def scan(oid, folder):
         expected_filters = [{"path": "detect_secrets.filters.heuristic." + name} for name in FILTERS]
         canonical = lambda items: sorted(json.dumps(item, sort_keys=True) for item in items)
         if canonical(plugins) != canonical(expected_plugins) or canonical(filters) != canonical(expected_filters) or not isinstance(results, dict) or set(results) - {filename}: raise ValueError("profile or results")
-        entries = results.get(filename, []); digest = hashlib.sha1(canary.encode()).hexdigest()
+        entries = results.get(filename, [])
         if not isinstance(entries, list) or any(not isinstance(item, dict) for item in entries): raise ValueError("entries")
-        markers = [item for item in entries if item.get("hashed_secret") == digest and item.get("line_number") == line and item.get("type") == "AWS Access Key"]
-        if len(markers) != 1: raise ValueError("canary missing or duplicated")
-        if len(entries) != 1: raise RuntimeError("secret detected")
+        return entries
     except (ValueError, KeyError, TypeError): raise RuntimeError("scanner profile, canary or output invalid")
 def main():
     if len(sys.argv) != 3 or not sys.argv[2]: raise RuntimeError("remote URL missing")

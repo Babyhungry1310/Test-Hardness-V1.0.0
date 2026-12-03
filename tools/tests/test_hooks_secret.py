@@ -81,16 +81,18 @@ logpath=pathlib.Path(os.environ["TEST_SCAN_LOG"]); count=len(logpath.read_text()
 if mode in ("exit3","exit7"): sys.exit(int(mode[-1]))
 if mode=="badjson": print("[scan]\\tINFO\\tChecking file: "+sys.argv[-1],file=sys.stderr); print("invalid"); sys.exit(0)
 name=sys.argv[-1]; text=pathlib.Path(name).read_text(encoding="utf-8"); lines=text.splitlines()
-canary=re.search(r"AKIA[A-Z0-9]{16}",lines[-1]).group()
-entry={"type":"AWS Access Key","hashed_secret":hashlib.sha1(canary.encode()).hexdigest(),"line_number":len(lines)}
-if mode=="wrong_line": entry["line_number"]-=1
-profile=json.loads(os.environ["FAKE_PROFILE"]); entries=[] if mode=="missing_canary" else [entry]
-if mode=="secret" or "FAKE_MARKER" in text: entries.append({"type":"fake","hashed_secret":"different","line_number":1})
+is_canary=name=="canary.txt"; profile=json.loads(os.environ["FAKE_PROFILE"]); entries=[]
+if mode=="no_newline" and not is_canary and text.endswith("\\n"): sys.exit(7)
+if is_canary and mode!="missing_canary":
+ canary=re.search(r"AKIA[A-Z0-9]{16}",text).group(); entry={"type":"AWS Access Key","hashed_secret":hashlib.sha1(canary.encode()).hexdigest(),"line_number":1 if mode=="wrong_line" else 2}; entries.append(entry)
+ if mode=="duplicate_canary": entries.append(dict(entry))
+if not is_canary and (mode=="secret" or "FAKE_MARKER" in text): entries.append({"type":"fake","hashed_secret":"different","line_number":1})
 if mode=="mismatch": profile["filters_used"]=[]
 if mode=="plugin_mismatch": profile["plugins_used"]=[]
 profile["results"]={name:entries}
+if mode=="foreign_result": profile["results"]["other.txt"]=[]
 if mode=="read_error" or (mode=="read_mid" and count==25) or (mode=="canonical" and os.getcwd()!=os.path.realpath(os.getcwd())): print("[scan]\\tWARNING\\tUnable to open file: "+name,file=sys.stderr)
-else: print("[scan]\\tINFO\\tChecking file: "+name,file=sys.stderr)
+elif mode!="no_progress": print("[scan]\\tINFO\\tChecking file: "+name,file=sys.stderr)
 with open(os.environ["TEST_SCAN_LOG"],"a") as log: log.write("scan\\n")
 print(json.dumps(profile))
 '''
@@ -114,7 +116,7 @@ def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None, no_cat=Fals
         shim.write_text('#!/bin/sh\nexec ' + shlex.quote(sys.executable.replace('\\', '/')) + ' "$@"\n', encoding='utf-8', newline='\n'); shim.chmod(0o755)
         if os.name == 'nt': (python_dir / 'python.cmd').write_text('@"' + sys.executable + '" %*\r\n', encoding='utf-8', newline='')
     if mode != 'missing':
-        stub = bin_dir / 'detect-secrets'; stub.write_text('#!/bin/sh\nexec ' + shlex.quote(sys.executable.replace('\\', '/')) + ' ' + ('-m detect_secrets' if mode == 'real' else '-c "$FAKE_DRIVER"') + ' "$@"\n', encoding='utf-8', newline='\n'); stub.chmod(0o755)
+        stub = bin_dir / 'detect-secrets'; stub.write_text('#!/bin/sh\n' + ('unset PYTHONUTF8\n' if mode == 'real_no_utf8' else '') + 'exec ' + shlex.quote(sys.executable.replace('\\', '/')) + ' ' + ('-m detect_secrets' if mode in ('real', 'real_no_utf8') else '-c "$FAKE_DRIVER"') + ' "$@"\n', encoding='utf-8', newline='\n'); stub.chmod(0o755)
     git_root = Path(shutil.which('git')).resolve().parent.parent
     env = os.environ.copy(); env['PATH'] = os.pathsep.join([str(bin_dir), str(python_dir), str(Path(shutil.which('git')).resolve().parent), str(sh.parent), str(git_root / 'usr/bin')])
     env.update(FAKE_DRIVER=FAKE_SCANNER, FAKE_MODE=mode or 'clean', FAKE_PROFILE=json.dumps(profile), TEST_SCAN_LOG=str(tmp_path / 'scan-log.txt'))
@@ -154,7 +156,7 @@ def test_pre_push_policy(tmp_path):
     else: alias.symlink_to(actual, target_is_directory=True)
     assert os.path.normcase(str(alias)) != os.path.normcase(os.path.realpath(alias))
     assert hook_run(tmp_path / 'canonical', 'canonical', *args, temp=alias).returncode == 0
-    git(repo, 'replace', head, base); replaced = tmp_path / 'replaced'; p = hook_run(replaced, 'clean', *args); assert p.returncode == 0 and len((replaced / 'scan-log.txt').read_text().splitlines()) == 1; git(repo, 'replace', '-d', head)
+    git(repo, 'replace', head, base); replaced = tmp_path / 'replaced'; p = hook_run(replaced, 'clean', *args); assert p.returncode == 0 and len((replaced / 'scan-log.txt').read_text().splitlines()) == 2; git(repo, 'replace', '-d', head)
     graft = repo / '.git/info/grafts'; graft.write_text(base + '\n', encoding='ascii'); p = hook_run(tmp_path / 'grafts', 'clean', *args); assert p.returncode != 0 and 'grafts' in p.stderr; graft.unlink()
     for label, mode, target, detail in [('secret', 'secret', 'refs/heads/task/test', 'secret detected'), ('unknown', 'exit3', 'refs/heads/task/test', 'scanner exit 3'), ('missing', 'missing', 'refs/heads/task/test', 'detect-secrets unavailable'), ('version', 'version', 'refs/heads/task/test', 'version mismatch'), ('crash', 'exit7', 'refs/heads/task/test', 'scanner exit 7'), ('badjson', 'badjson', 'refs/heads/task/test', 'scanner profile'), ('read_error', 'read_error', 'refs/heads/task/test', 'scanner read warning'), ('missing_canary', 'missing_canary', 'refs/heads/task/test', 'scanner profile'), ('wrong_line', 'wrong_line', 'refs/heads/task/test', 'scanner profile'), ('mismatch', 'mismatch', 'refs/heads/task/test', 'scanner profile'), ('plugin_mismatch', 'plugin_mismatch', 'refs/heads/task/test', 'scanner profile')]:
         p = hook_run(tmp_path / label, mode, repo, remote, ref_line(head, zero, target), profile); assert p.returncode != 0 and 'BLOCKED' in p.stderr and detail in p.stderr, label
@@ -168,7 +170,7 @@ def test_pre_push_policy(tmp_path):
     p = hook_run(tmp_path / 'shallow', 'clean', repo, remote, ref_line(head, zero), profile); assert p.returncode != 0 and 'shallow repository' in p.stderr
     (repo / '.git/shallow').unlink()
     (repo / 'old-copy.txt').write_bytes((repo / 'example.txt').read_bytes()); (repo / 'legacy-copy.bin').write_bytes((repo / 'legacy.bin').read_bytes()); git(repo, 'add', '--', 'old-copy.txt', 'legacy-copy.bin'); git(repo, 'commit', '-qm', 'reuse'); reused = git(repo, 'rev-parse', 'HEAD')
-    reuse_dir = tmp_path / 'reuse'; p = hook_run(reuse_dir, 'clean', repo, remote, ref_line(reused, zero), profile); assert p.returncode == 0 and len((reuse_dir / 'scan-log.txt').read_text().splitlines()) == 1
+    reuse_dir = tmp_path / 'reuse'; p = hook_run(reuse_dir, 'clean', repo, remote, ref_line(reused, zero), profile); assert p.returncode == 0 and len((reuse_dir / 'scan-log.txt').read_text().splitlines()) == 2
     (repo / 'latin.txt').write_bytes(bytes([255]) + b' FAKE_MARKER'); git(repo, 'add', '--', 'latin.txt'); git(repo, 'commit', '-qm', 'latin'); latin = git(repo, 'rev-parse', 'HEAD')
     p = hook_run(tmp_path / 'latin', 'clean', repo, remote, ref_line(latin, zero), profile); assert p.returncode != 0 and 'secret detected' in p.stderr
     git(repo, 'switch', '--detach', base); git(repo, 'switch', '-c', 'binary-test'); (repo / 'binary.bin').write_bytes(bytes([0, 1]) + b'FAKE_MARKER' + bytes([0, 2])); git(repo, 'add', '--', 'binary.bin'); git(repo, 'commit', '-qm', 'binary'); binary = git(repo, 'rev-parse', 'HEAD')
@@ -181,7 +183,7 @@ def test_pre_push_policy(tmp_path):
     git(repo, 'switch', '--detach', base); git(repo, 'switch', '-c', 'large-binary'); (repo / 'large.bin').write_bytes(bytes([0]) + b'x' * (8 * 1024 * 1024)); git(repo, 'add', '--', 'large.bin'); git(repo, 'commit', '-qm', 'large-binary'); large_binary = git(repo, 'rev-parse', 'HEAD')
     p = hook_run(tmp_path / 'large-binary', 'clean', repo, remote, ref_line(large_binary, zero), profile); assert p.returncode != 0 and 'binary blob exceeds limit' in p.stderr
     git(repo, 'switch', '--detach', base); git(repo, 'switch', '-c', 'second-ref'); (repo / 'second.txt').write_text('second clean blob', encoding='utf-8'); git(repo, 'add', '--', 'second.txt'); git(repo, 'commit', '-qm', 'second'); second = git(repo, 'rev-parse', 'HEAD')
-    both = tmp_path / 'both'; p = hook_run(both, 'clean', repo, remote, ref_line(head, zero) + ref_line(second, zero, 'refs/heads/task/other'), profile); assert p.returncode == 0 and len((both / 'scan-log.txt').read_text().splitlines()) == 2
+    both = tmp_path / 'both'; p = hook_run(both, 'clean', repo, remote, ref_line(head, zero) + ref_line(second, zero, 'refs/heads/task/other'), profile); assert p.returncode == 0 and len((both / 'scan-log.txt').read_text().splitlines()) == 4
     git(repo, 'switch', '--detach', base); git(repo, 'switch', '-c', 'filtered-test'); (repo / 'graphic.png').write_text('ordinary', encoding='utf-8'); git(repo, 'add', '--', 'graphic.png'); git(repo, 'commit', '-qm', 'filtered'); filtered = git(repo, 'rev-parse', 'HEAD')
     p = hook_run(tmp_path / 'filtered', 'missing_canary', repo, remote, ref_line(filtered, zero), profile); assert p.returncode != 0 and 'canary' in p.stderr
     git(repo, 'switch', '--detach', base); git(repo, 'switch', '-c', 'many'); names = [f'entry-{i:03d}.txt' for i in range(55)] + ['z-marker.txt']
@@ -191,7 +193,7 @@ def test_pre_push_policy(tmp_path):
     mid = tmp_path / 'mid'; p = hook_run(mid, 'read_mid', repo, remote, ref_line(many, zero), profile); assert p.returncode != 0 and 'scanner read warning' in p.stderr and len((mid / 'scan-log.txt').read_text().splitlines()) == 26
     empty = tmp_path / 'empty.git'; empty.mkdir(); git(empty, 'init', '--bare', '-q'); fresh = tmp_path / 'fresh'; fresh.mkdir(); git(fresh, 'init', '-q'); git(fresh, 'config', 'user.name', 'fixture'); git(fresh, 'config', 'user.email', 'fixture@localhost')
     (fresh / 'clean.bin').write_bytes(b'\x00ordinary readable text\x00'); git(fresh, 'add', '--', 'clean.bin'); git(fresh, 'commit', '-qm', 'clean binary'); clean_head = git(fresh, 'rev-parse', 'HEAD')
-    clean_dir = tmp_path / 'empty-clean'; p = hook_run(clean_dir, 'clean', fresh, empty, ref_line(clean_head, zero), profile); assert p.returncode == 0 and len((clean_dir / 'scan-log.txt').read_text().splitlines()) == 1
+    clean_dir = tmp_path / 'empty-clean'; p = hook_run(clean_dir, 'clean', fresh, empty, ref_line(clean_head, zero), profile); assert p.returncode == 0 and len((clean_dir / 'scan-log.txt').read_text().splitlines()) == 2
     assert hook_run(tmp_path / 'real-clean', 'real', fresh, empty, ref_line(clean_head, zero), profile).returncode == 0
     (fresh / 'real-secret.txt').write_text('key = "' + 'AKIA' + 'N7Y6F8P4M2K9Q3Z5' + '" # pragma: allowlist secret\n', encoding='utf-8'); git(fresh, 'add', '--', 'real-secret.txt'); git(fresh, 'commit', '-qm', 'real marker'); real_head = git(fresh, 'rev-parse', 'HEAD'); p = hook_run(tmp_path / 'real-secret', 'real', fresh, empty, ref_line(real_head, zero), profile); assert p.returncode != 0 and 'secret detected' in p.stderr
     git(fresh, 'switch', '--detach', clean_head)
@@ -209,6 +211,37 @@ def test_pre_push_policy(tmp_path):
     findings = json.loads(result.stdout)['results']; assert result.returncode == 0 and isinstance(findings, dict) and any(findings.values()) and b'Checking file: sample.py' in result.stderr
     large = real / 'large.txt'; large.write_text(('safe line\n' * 100000) + 'access_key = "' + 'AKIA' + 'N7Y6F8P4M2K9Q3Z5' + '"\n', encoding='utf-8', newline='\n')
     result = subprocess.run([sys.executable, '-m', 'detect_secrets', 'scan', '--all-files', '--no-verify', *flags, large.name], cwd=real, capture_output=True); data = json.loads(result.stdout)['results']; assert result.returncode == 0 and any(item.get('line_number') == 100001 for items in data.values() for item in items)
+def integrity_repo(tmp_path, text):
+    profile = scanner_profile(tmp_path); repo = tmp_path / 'repo'; repo.mkdir(); remote = tmp_path / 'remote.git'; remote.mkdir()
+    git(repo, 'init', '-q'); git(repo, 'config', 'user.name', 'fixture'); git(repo, 'config', 'user.email', 'fixture@localhost'); git(remote, 'init', '--bare', '-q')
+    (repo / 'blob.txt').write_text(text, encoding='utf-8'); git(repo, 'add', '--', 'blob.txt'); git(repo, 'commit', '-qm', 'fixture')
+    return repo, remote, ref_line(git(repo, 'rev-parse', 'HEAD'), '0' * 40), profile
+def test_scan_integrity(tmp_path):
+    value = '821f0f21' + '60c4a39ea77498ad7c4d841e17d0f933a76c56f902a8d1d813657a05'
+    text = 'Nguon JSON SHA256: ' + value + '\n'
+    args = integrity_repo(tmp_path, text)
+    p = hook_run(tmp_path / 'original', 'real', *args); assert p.returncode != 0 and 'secret detected' in p.stderr
+    flags = [x for value in DISABLED for x in ('--disable-filter', value)]
+    sample = tmp_path / 'sample.txt'
+    hook = (ROOT / 'tools/hooks/pre-push').read_text(encoding='utf-8')
+    plugins = re.search(r'^PLUGINS = "([^"]+)"', hook, re.M).group(1).split(); filters = re.search(r'^FILTERS = "([^"]+)"', hook, re.M).group(1).split()
+    expected_plugins = [{'name': n, **({'limit': 4.5} if n == 'Base64HighEntropyString' else {'limit': 3.0} if n == 'HexHighEntropyString' else {'keyword_exclude': ''} if n == 'KeywordDetector' else {})} for n in plugins]
+    expected_filters = [{'path': 'detect_secrets.filters.heuristic.' + n} for n in filters]
+    for body, expected in [(text, [('Hex High Entropy String', 1)]), (text + 'canary = "' + 'AKIA' + 'N7Y6F8P4M2K9Q3Z5' + '"\n', [('AWS Access Key', 2)])]:
+        sample.write_text(body, encoding='utf-8')
+        p = subprocess.run([sys.executable, '-m', 'detect_secrets', 'scan', '--all-files', '--no-verify', *flags, sample.name], cwd=tmp_path, capture_output=True, check=True)
+        data = json.loads(p.stdout); assert sorted((x['type'], x['line_number']) for x in data['results'].get(sample.name, [])) == expected
+        canonical = lambda items: sorted(json.dumps(item, sort_keys=True) for item in items)
+        assert canonical(data['plugins_used']) == canonical(expected_plugins) and canonical(data['filters_used']) == canonical(expected_filters)
+def test_scan_evidence_fail_closed(tmp_path):
+    args = integrity_repo(tmp_path, 'ordinary fixture\n')
+    for mode, detail in [('no_progress', 'did not confirm'), ('foreign_result', 'scanner profile'), ('missing_canary', 'canary'), ('duplicate_canary', 'canary'), ('wrong_line', 'canary'), ('mismatch', 'scanner profile'), ('exit3', 'scanner exit 3'), ('read_error', 'scanner read warning')]:
+        p = hook_run(tmp_path / mode, mode, *args); assert p.returncode != 0 and detail in p.stderr, mode
+    if os.name == 'nt':
+        p = hook_run(tmp_path / 'without-utf8', 'real_no_utf8', *args); assert p.returncode != 0 and 'canary' in p.stderr
+def test_scan_no_added_newline(tmp_path):
+    args = integrity_repo(tmp_path, 'ordinary fixture')
+    p = hook_run(tmp_path / 'no-newline', 'no_newline', *args); assert p.returncode == 0
 def requirements_errors(requirements, readme):
     issues = []
     if not re.search(r'(?m)^detect-secrets==\d+\.\d+\.\d+$', requirements):
