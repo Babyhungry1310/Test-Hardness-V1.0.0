@@ -1,4 +1,4 @@
-﻿DW2 Windows system interpreter test
+DW2 Windows system interpreter test
 Base: 9e2a1d09c8c70ee46e78a15a98aa1f5559e7e217
 Head: cee7ad86e707ebb696dd0fd527fc1346f551818b
 Clone: 
