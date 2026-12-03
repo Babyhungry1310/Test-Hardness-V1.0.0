@@ -222,9 +222,17 @@ def test_scan_integrity(tmp_path):
     args = integrity_repo(tmp_path, text)
     p = hook_run(tmp_path / 'original', 'real', *args); assert p.returncode != 0 and 'secret detected' in p.stderr
     flags = [x for value in DISABLED for x in ('--disable-filter', value)]
-    sample = tmp_path / 'sample.txt'; sample.write_text(text + 'canary = "' + 'AKIA' + 'N7Y6F8P4M2K9Q3Z5' + '"\n', encoding='utf-8')
-    p = subprocess.run([sys.executable, '-m', 'detect_secrets', 'scan', '--all-files', '--no-verify', *flags, sample.name], cwd=tmp_path, capture_output=True, check=True)
-    assert not any(x['type'] == 'Hex High Entropy String' for x in json.loads(p.stdout)['results'].get(sample.name, []))
+    sample = tmp_path / 'sample.txt'
+    hook = (ROOT / 'tools/hooks/pre-push').read_text(encoding='utf-8')
+    plugins = re.search(r'^PLUGINS = "([^"]+)"', hook, re.M).group(1).split(); filters = re.search(r'^FILTERS = "([^"]+)"', hook, re.M).group(1).split()
+    expected_plugins = [{'name': n, **({'limit': 4.5} if n == 'Base64HighEntropyString' else {'limit': 3.0} if n == 'HexHighEntropyString' else {'keyword_exclude': ''} if n == 'KeywordDetector' else {})} for n in plugins]
+    expected_filters = [{'path': 'detect_secrets.filters.heuristic.' + n} for n in filters]
+    for body, expected in [(text, [('Hex High Entropy String', 1)]), (text + 'canary = "' + 'AKIA' + 'N7Y6F8P4M2K9Q3Z5' + '"\n', [('AWS Access Key', 2)])]:
+        sample.write_text(body, encoding='utf-8')
+        p = subprocess.run([sys.executable, '-m', 'detect_secrets', 'scan', '--all-files', '--no-verify', *flags, sample.name], cwd=tmp_path, capture_output=True, check=True)
+        data = json.loads(p.stdout); assert sorted((x['type'], x['line_number']) for x in data['results'].get(sample.name, [])) == expected
+        canonical = lambda items: sorted(json.dumps(item, sort_keys=True) for item in items)
+        assert canonical(data['plugins_used']) == canonical(expected_plugins) and canonical(data['filters_used']) == canonical(expected_filters)
 def test_scan_evidence_fail_closed(tmp_path):
     args = integrity_repo(tmp_path, 'ordinary fixture\n')
     for mode, detail in [('no_progress', 'did not confirm'), ('foreign_result', 'scanner profile'), ('missing_canary', 'canary'), ('duplicate_canary', 'canary'), ('wrong_line', 'canary'), ('mismatch', 'scanner profile'), ('exit3', 'scanner exit 3'), ('read_error', 'scanner read warning')]:
