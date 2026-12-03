@@ -1379,6 +1379,7 @@ write_scope:
   - tools/hooks/pre-push
   - tools/tests/test_hooks_secret.py
 constraints:
+  - "DEC-0052: L04 chi ap dung cho R1, patch test_scan_integrity da preflight; verify tren snapshot co patch, dung neu FAIL."
   - "DEC-0051: chi sua tinh toan ven cua phep quet. CAM them ngoai le Hex, allowlist, mien theo OID/SHA-256 hay doi plugins/filters (task 2)."
   - "Moi blob: hai lan goi scanner TUAN TU, moi lan DUNG MOT file. Lan 1 blob.txt = noi dung goc qua normalize hien co, ghi UTF-8, doc lai decode UTF-8 truoc khi quet; KHONG noi them dong nao. Lan 2 canary.txt = dong 1 ky tu do ma hoa U+00C1, dong 2 canary AWS sinh luc chay."
   - "Moi lan goi: exit 0; dung 1 dong Checking file cho dung ten file; khong WARNING/ERROR/CRITICAL; JSON hop le; plugins_used/filters_used dung profile ghim hien co; results chi chua ten file do; PYTHONUTF8=1; --no-verify; timeout. Sai bat ky dieu nao thi BLOCKED kem chan doan."
@@ -1409,7 +1410,7 @@ depends_on:
   - TK-0069
 fixes: TK-0045
 log_level: LOOP
-max_loops: 3
+max_loops: 8
 ```
 
 ### TK-0056 — B3d2 · `task/`
