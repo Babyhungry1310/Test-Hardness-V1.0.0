@@ -1,0 +1,9 @@
+GATE TK-0069 617b4a4e9bfa..086a818a7f9d: KHONG DAT
+G1 FAIL: write_scope khong duoc gate doc tu the inline.
+G2 FAIL: commit khong dung danh tinh tac tu.
+G7 WARN: verify inline khong duoc gate doc.
+G11 PASS: khong co test hong moi.
+Nguon JSON SHA256: 821f0f21c2cee5b2cd83bd80a5b185ff420c9a522a17f7430a650a8359fbdce2
+Quyet dinh: DEC-0050 R1 BLOCKED; giu L01/L02 PASS.
+Nguon ho so R1 BLOCKED: nhanh task/TK-0069-R1, commit c9b7dbb3ffc1a18714e64dbf5e9a2884a159e740, PR #143 da dong.
+San pham R1 chi nam tren nhanh R1: tools/tests/test_hooks_secret.py tai 086a818a7f9d99de56db9beb33c90a5eb7aa0870 SHA256 0b8491ec378e7435cc79a4a01174f864889dfcedd69dae0dffaedd02558b6d7f.
