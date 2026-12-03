@@ -1,0 +1,13 @@
+L04 Windows system
+base: 9940afb9806bab2eb722ce3dac701797e6ea9293
+snapshot: 2eab5e7b67c417a69b4f9a2058474b32afc90a63
+python: C:\Users\linhdh\AppData\Local\Python\pythoncore-3.14-64\python.exe
+scanner: 1.5.0
+hook_sha256: e5e2daf81230e5ac5a5c1f62bb05afb7a2f44defddf035cbe4f90f8efdb7d996
+test_sha256: b6b4cf3cf2a4ad88d6d9bf245a44ead9461e21463b48f614a494fdec6453f441
+command: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+.......                                                                  [100%]
+7 passed in 102.52s (0:01:42)
+
+exit: 0
+elapsed_seconds: 103.39
