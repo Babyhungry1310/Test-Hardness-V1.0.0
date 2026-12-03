@@ -2,9 +2,11 @@ import copy
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
 from ruamel.yaml import YAML
 ROOT = Path(__file__).resolve().parents[2]
@@ -100,19 +102,32 @@ def scanner_profile(tmp_path):
     data = json.loads(result.stdout); return {key: data[key] for key in ('plugins_used', 'filters_used')}
 def git(repo, *args):
     return subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True, text=True).stdout.strip()
+def missing_path_ok(sh, repo, env):
+    if not shutil.which('python', path=env['PATH']) or shutil.which('detect-secrets', path=env['PATH']): return False
+    p = subprocess.run([str(sh), '-c', 'python --version >/dev/null 2>&1 && ! command -v detect-secrets >/dev/null 2>&1'], cwd=repo, env=env, capture_output=True)
+    return p.returncode == 0
 def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None, no_cat=False):
     sh = shell_path(); bin_dir = tmp_path / ('mini/usr/bin' if no_cat else 'bin'); bin_dir.mkdir(parents=True, exist_ok=True); (tmp_path / 'mini/tmp').mkdir(parents=True, exist_ok=True) if no_cat else None
+    python_dir = Path(sys.executable).parent
+    if mode == 'missing':
+        python_dir = tmp_path / 'python-shim'; python_dir.mkdir(); shim = python_dir / 'python'
+        shim.write_text('#!/bin/sh\nexec ' + shlex.quote(sys.executable.replace('\\', '/')) + ' "$@"\n', encoding='utf-8', newline='\n'); shim.chmod(0o755)
+        if os.name == 'nt': (python_dir / 'python.cmd').write_text('@"' + sys.executable + '" %*\r\n', encoding='utf-8', newline='')
     if mode != 'missing':
-        stub = bin_dir / 'detect-secrets'; stub.write_text('#!/bin/sh\nexec python ' + ('-m detect_secrets' if mode == 'real' else '-c "$FAKE_DRIVER"') + ' "$@"\n', encoding='utf-8', newline='\n'); stub.chmod(0o755)
+        stub = bin_dir / 'detect-secrets'; stub.write_text('#!/bin/sh\nexec ' + shlex.quote(sys.executable.replace('\\', '/')) + ' ' + ('-m detect_secrets' if mode == 'real' else '-c "$FAKE_DRIVER"') + ' "$@"\n', encoding='utf-8', newline='\n'); stub.chmod(0o755)
     git_root = Path(shutil.which('git')).resolve().parent.parent
-    env = os.environ.copy(); env['PATH'] = os.pathsep.join([str(bin_dir), str(Path(sys.executable).parent), str(Path(shutil.which('git')).resolve().parent), str(sh.parent), str(git_root / 'usr/bin')])
+    env = os.environ.copy(); env['PATH'] = os.pathsep.join([str(bin_dir), str(python_dir), str(Path(shutil.which('git')).resolve().parent), str(sh.parent), str(git_root / 'usr/bin')])
     env.update(FAKE_DRIVER=FAKE_SCANNER, FAKE_MODE=mode or 'clean', FAKE_PROFILE=json.dumps(profile), TEST_SCAN_LOG=str(tmp_path / 'scan-log.txt'))
     if no_cat:
         for name in ('sh.exe', 'msys-2.0.dll'): shutil.copyfile(git_root / 'usr/bin' / name, bin_dir / name)
-        if mode != 'missing': stub.unlink(); shutil.copyfile(Path(sys.executable).parent / 'Scripts/detect-secrets.exe', bin_dir / 'detect-secrets.exe')
+        if mode != 'missing': stub.unlink(); scanner = Path(sysconfig.get_path('scripts')) / 'detect-secrets.exe'; assert scanner.is_file(); shutil.copyfile(scanner, bin_dir / 'detect-secrets.exe')
         if mode == 'exit3': pkg = bin_dir / 'detect_secrets'; pkg.mkdir(); (pkg / '__init__.py').write_text('', encoding='utf-8'); (pkg / 'main.py').write_text('import sys\ndef main():\n if sys.argv[1:]==["--version"]: print("1.5.0"); return 0\n return 3\n', encoding='utf-8'); env['PYTHONPATH'] = str(bin_dir)
-        env['PATH'] = os.pathsep.join(map(str, (bin_dir, Path(sys.executable).parent, Path(shutil.which('git')).resolve().parent, Path(os.environ['SystemRoot']) / 'System32'))); sh = bin_dir / 'sh.exe'; assert subprocess.run([str(sh), '-c', 'command -v cat'], env=env, capture_output=True).returncode != 0
+        env['PATH'] = os.pathsep.join(map(str, (bin_dir, python_dir, Path(shutil.which('git')).resolve().parent, Path(os.environ['SystemRoot']) / 'System32'))); sh = bin_dir / 'sh.exe'; assert subprocess.run([str(sh), '-c', 'command -v cat'], env=env, capture_output=True).returncode != 0
     if temp is not None: env.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
+    if mode == 'missing':
+        contaminated = dict(env, PATH=env['PATH'] + os.pathsep + sysconfig.get_path('scripts'))
+        assert not missing_path_ok(sh, repo, contaminated)
+        assert missing_path_ok(sh, repo, env)
     return subprocess.run([str(sh), str(ROOT / 'tools/hooks/pre-push')] + ([] if remote is None else ['origin', str(remote)]), input=refs, text=True, capture_output=True, env=env, cwd=repo)
 def ref_line(local, remote, target='refs/heads/task/test'):
     return f'refs/heads/task/test {local} {target} {remote}\n'
