@@ -1332,6 +1332,37 @@ log_level: LOOP
 max_loops: 7
 ```
 
+### TK-0069 — sửa fixture TK-0045 · `task/`
+
+```yaml
+schema: 1
+id: TK-0069
+cycle: CYC-08
+origin: DEC-0049
+assignee: W1
+goal: "Sua hai fixture A13 va without_cat sau TK-0045."
+write_scope: [tools/tests/test_hooks_secret.py]
+constraints:
+  - "Cho phep sua test cu tools/tests/test_hooks_secret.py; khong sua hook."
+  - "A13: loai thu muc chua scanner khoi PATH fixture missing; giu python qua shim chi goi sys.executable tuyet doi, stub cung goi interpreter tuyet doi. Assert shutil.which('python', path=PATH) co ket qua va shutil.which('detect-secrets', path=PATH) is None; kiem python chay duoc va scanner vang trong cung Git sh, cwd va env cua hook."
+  - "without_cat: dung sysconfig.get_path('scripts'), assert scanner executable ton tai truoc khi dung."
+  - "Doi chung Windows trong va ngoai venv, Linux neu co. Ca sai PATH cu phai truot vi scanner van tim thay. Neu hook khong chan khi scanner thuc su vang thi BLOCK va bao OWNER."
+  - "done_when 1 → tools/tests/test_hooks_secret.py::test_pre_push_policy; ca missing that va doi chung PATH bi nhiem scanner."
+  - "done_when 2 → tools/tests/test_hooks_secret.py::test_pre_push_without_cat; ghi evidence Windows co/khong venv."
+inputs: [tools/hooks/pre-push, tools/requirements.txt]
+read_also: [DEC-0049]
+line_budget: 100
+verify: "python -m pytest -q --tb=line tools/tests/test_hooks_secret.py"
+done_when:
+  - "Python chay duoc, scanner thuc su vang va hook chan voi chan doan detect-secrets unavailable; PATH sai cu bi phat hien."
+  - "without_cat dat tren Windows co va khong venv; ghi ket qua Linux neu co."
+size: "1 session"
+depends_on: [TK-0045]
+fixes: TK-0045
+log_level: LOOP
+max_loops: 2
+```
+
 ### TK-0056 — B3d2 · `task/`
 
 ```yaml
