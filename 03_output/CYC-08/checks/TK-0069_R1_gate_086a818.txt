@@ -1,0 +1,7 @@
+GATE TK-0069 617b4a4e9bfa..086a818a7f9d: KHONG DAT
+G1 FAIL: write_scope khong duoc gate doc tu the inline.
+G2 FAIL: commit khong dung danh tinh tac tu.
+G7 WARN: verify inline khong duoc gate doc.
+G11 PASS: khong co test hong moi.
+Nguon JSON SHA256: 821f0f21c2cee5b2cd83bd80a5b185ff420c9a522a17f7430a650a8359fbdce2
+Quyet dinh: DEC-0050 R1 BLOCKED; giu L01/L02 PASS.
