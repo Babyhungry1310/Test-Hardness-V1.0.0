@@ -1,0 +1,15 @@
+TK-0071 R1 L01
+base 4663097abbbf9c09c842de7d4d2558a08a1259f2; code head 2d97c99e123d6a393b08807c405ba3d399a7c971
+Scanner detect-secrets 1.5.0; Windows venv and system
+python -m pytest -q --tb=line tools/tests/test_hooks.py
+base venv: exit 0, 4 passed, 9.204 s; file SHA256 3869be8aa5271b6ab38fdec3c652950b9a8681994249d71119647a7d9c57c181
+base system: exit 0, 4 passed, 15.036 s; file SHA256 3869be8aa5271b6ab38fdec3c652950b9a8681994249d71119647a7d9c57c181
+head venv: exit 0, 4 passed, 8.072 s; file SHA256 7e920966b242e0d1ff05293cd1d96305f44a4cac9177a5c15549c236fab88728
+head system: exit 0, 4 passed, 8.187 s; file SHA256 7e920966b242e0d1ff05293cd1d96305f44a4cac9177a5c15549c236fab88728
+Test ID | base | head
+tools/tests/test_hooks.py::test_hook_files_lf_executable_and_clone_untouched | PASS | PASS
+tools/tests/test_hooks.py::test_pre_commit_main_task_and_detached | PASS | PASS
+tools/tests/test_hooks.py::test_pre_push_reject_and_allow | PASS | PASS
+tools/tests/test_hooks.py::test_worktree_space_path_and_known_limits | PASS | PASS
+Gate: run after evidence commit; see gate JSON linked from PR.
+E20: chi thay hang SHA dong 13; numstat 1/1.

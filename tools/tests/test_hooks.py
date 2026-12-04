@@ -10,7 +10,7 @@ DETACHED = "warning: detached HEAD"
 PUSH_MAIN = "refused: destination ref refs/heads/main"
 PUSH_TAG = "refused: destination ref refs/tags/v1"
 ZERO = "0000000000000000000000000000000000000000"
-SHA = "0123456789abcdef0123456789abcdef01234567"
+SHA = "1111111111111111111111111111111111111111"
 
 
 def git_env():
