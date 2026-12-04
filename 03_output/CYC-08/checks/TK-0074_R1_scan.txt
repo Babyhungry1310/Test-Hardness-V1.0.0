@@ -1,0 +1,5 @@
+TK-0074 R1: base scan-core-1 and verified quet_profile_hook.py --file; detect-secrets 1.5.0, PYTHONUTF8=1.
+Each product file and each run/evidence file scanned ALLOW and profile valid with findings empty before commit. Run record: 02_work/runs/TK-0074_R1_DONE.md.
+tools/ci/run_checks.py sha256:645b35f585bcad812f55984283e1e073884d935a9b982bb2c5d69773ed331f92.
+tools/tests/test_run_checks.py sha256:70bff196de765249793dc78e798a936a8fc26b67e05cfd4162bb8e0386793476.
+.github/workflows/verify.yml sha256:1f180fde397aabd9e1367eb04a26a6ce25f853d9f2f5351808be2f84148fecac.

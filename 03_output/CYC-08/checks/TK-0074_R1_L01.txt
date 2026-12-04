@@ -1,0 +1,19 @@
+task=TK-0074 R1 L01
+base=git:9b372ef8586b419ea547b2cfc8211ceb5fb0ec2e
+product=git:89a19f42028c67a68b8fbb93f78b5069bc8316da
+decision=OWNER accepted local missing-ref exit 2 for done_when 2 via msg_c418f9971f41; GitHub missing-ref case not run.
+approval=OWNER approved workflow patch via Sol msg_c58eb32965a4; package patch bytes sha256:8bbba97ca3babbea178375bf9d6397638c5b619eccc40b643fda034322bdf88f; regenerated git diff from base to git:abd640f54918dd9f84197e400e6bfba3ce0ff697 byte-equal; workflow blob git:998ecaba95083fab3aba692590c271b866578a6c.
+environment=Windows Python 3.14.5 detect-secrets 1.5.0 PYTHONUTF8=1
+verify=python -m pytest -q --tb=line tools/tests/test_run_checks.py; venv 18 passed 2 skipped exit 0 wall 68.612 s; outside venv 18 passed 2 skipped exit 0 wall 68.097 s.
+windows_sh_control=test_sh_absent_from_path_windows passed exit 0 in 7.07 s.
+runner_local=python tools/ci/run_checks.py --base BASE --head PRODUCT; exit 0, 10.750 s, shallow=false; base hook git:0856733cec2e31610a2f9ce105cc694b695c57c3 sha256:e5e2daf81230e5ac5a5c1f62bb05afb7a2f44defddf035cbe4f90f8efdb7d996; scanner git:381be1dba08ec4582270a1c64df049a41cb4ac81 sha256:49612233f58cbfa4441e4fc02b809f95bd0737e48dbd949d9b8a9adb5d02be2f.
+ci_clean=PR 158 head git:abd640f54918dd9f84197e400e6bfba3ce0ff697 run 47348370206 PASS shallow=false hook and scanner from base; log sha256:2fd067e4d545da25bd8870e1b7222179297fd6bd1993d99669950170ed85834b.
+ci_hook_initial=PR 159 head git:79aec3d8ba5af02d7798ba4f9c89cdb0923b513b run 47348652676 pytest FAIL runner skipped, not counted; log sha256:9202e021f01206ef14edc1f08bffc3bf989556204bcc095b920585f164f3c382.
+ci_hook_final=PR 159 head git:9527f10e625afae8b7b55bd8817e58b6d61971cd run 47349553279 pytest PASS runner exit 1 BLOCKED secret detected; base hook OID and digest matched and head marker absent, supporting actual base hook use; log sha256:2ed198d370e5355bd3f1d490c426004f54809b99e038e1b75d7b336d338a5968.
+head_hook_control=Git sh tools/hooks/pre-push ci synthetic-remote on local PR 159 fixture head git:9527f10e625afae8b7b55bd8817e58b6d61971cd; marker present, exit 0; output sha256:2c27d8961bf9f39e6e72097bcc88da16a0f9bb68a60720fdb4c7e666d7ae0097.
+ci_intermediate=PR 160 head git:6834ad404c81f160a393b019020f1f84982c0493 run 47348654018 runner exit 1 BLOCKED; synthetic finding in intermediate blob absent from head tree; no conclusion about commit messages, path names or tags; log sha256:964985f2be520f63998898238e9fda1bda03b8acae5ee28505d4d3fe4f333a7e.
+missing_ref=local python tools/ci/run_checks.py --base ZERO --head git:a30eccb3c7462db12d665e58cbcba0d6cddde180; exit 2; combined output sha256:b8173079447adfed84cfbbbeaa9371efd97ead8d0c7738acb76759816031c45c; GitHub missing-ref case not run.
+ci_scope=all GitHub cases above are same-repository PRs; fork PR behavior unverified and outside card acceptance.
+ci_evidence=scratch/TK-0074/CI_EVIDENCE.txt sha256:86b7c64449821640f69a5dd13c9c8d70f5af25499663d82e54db93d2c69b013c; each run refers to its exact recorded head.
+review_boundary=workflow and runner execute from PR; changes in .github/, tools/ci/ and tools/hooks/ require separate review.
+gate=full gate on final evidence head recorded outside repository.
