@@ -1413,6 +1413,41 @@ log_level: LOOP
 max_loops: 8
 ```
 
+### TK-0071 — sửa fixture SHA giả trong test_hooks · `task/`
+
+```yaml
+schema: 1
+id: TK-0071
+cycle: CYC-08
+origin: DEC-0053
+assignee: W1
+goal: "Thay SHA gia entropy cao o tools/tests/test_hooks.py dong 13 bang SHA gia entropy thap de file khong con finding Hex theo profile hook; test giu nguyen y nghia."
+write_scope:
+  - tools/tests/test_hooks.py
+constraints:
+  - "E20: duoc sua test cu tools/tests/test_hooks.py::test_pre_push_reject_and_allow, chi doi gia tri hang SHA (dong 13). Ly do: gia tri hien tai bi detect-secrets bao Hex High Entropy String theo profile hook TK-0070, file se bi chan moi khi sua."
+  - "Gia tri moi: 40 ky tu hex chu thuong, mot ky tu lap lai (vi du 40 chu so 1), KHAC hang ZERO; khong doi ham, assert, ca test nao khac."
+  - "Khong sua hook, khong them ngoai le, allowlist hay pragma."
+  - "Bang chung: quet tools/tests/test_hooks.py bang profile hook (PYTHONUTF8=1, --all-files, --no-verify, tat dung 4 filter DISABLED cua hook) truoc va sau: truoc 1 finding Hex dong 13, sau results khong co khoa file. Ghi lenh, phien ban, exit."
+inputs:
+  - tools/tests/test_hooks.py
+  - tools/hooks/pre-push
+read_also:
+  - DEC-0053
+line_budget: 10
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_hooks.py
+done_when:
+  - "tools/tests/test_hooks.py PASS tren Windows trong va ngoai venv; bang test ID / base / head trung ket qua."
+  - "Quet profile hook: base 1 finding Hex dong 13, head 0 finding."
+size: "1 session · 1 file"
+depends_on:
+  - TK-0070
+fixes: ""
+log_level: LOOP
+max_loops: 2
+```
+
 ### TK-0056 — B3d2 · `task/`
 
 ```yaml
@@ -1432,6 +1467,7 @@ constraints:
   - "Nhanh task/; touched_protected: no"
   - "Nguon: open-gsd/gsd-core commit 663f9ad90d31b09b457253bcff0d622c98d6b10f; blob scripts/prompt-injection-scan.sh 3b8e6adbcbc84bfe77ff988cf4c4a64d31225852, scripts/base64-scan.sh 8f99db627e10172194f4bf6aeabd3a19dc563e91, LICENSE d47f8ea21c0c46de01da7f0f61f92d4bee44631b; doi chieu blob id truoc khi viet"
   - "NOTICE_injection_scan.md: chep nguyen van LICENSE (MIT, Copyright (c) 2026 Open GSD) kem repo, SHA day du, blob id, va mo ta phan phai sinh (bo mau, nguong base64)"
+  - "DEC-0053: NOTICE ghi SHA dang van ban `commit <SHA day du>` tren mot dong, khong dat SHA/blob id trong ngoac kep dung rieng; moi file trong write_scope (ke ca tools/ci/secrets_baseline.json) phai quet bang profile hook TK-0070 khong co finding, hoac dung lai va hoi LEAD; khong them ngoai le"
   - "Chuyen 26 mau PATTERNS va 18 mau DECODED_PATTERNS sang Python re voi IGNORECASE; bien trai (?<![A-Za-z0-9]) thay cho (^|[^[:alnum:]])"
   - "Pham vi: --diff <base> lay file .md trong git diff --name-only --diff-filter=ACMR <base>...HEAD; them --file, --dir; goi git bang danh sach tham so, khong qua shell"
   - "Gioi han: file > 2 MiB bo qua (BO QUA qua lon); dong > 1 MiB bo qua dong (QUET MOT PHAN); base64 [A-Za-z0-9+/]{40,}={0,3}, toi da 1000 chuoi moi file; giai ma b64decode validate=True, loi thi bo chuoi; >= 70% ky tu in duoc; byte NUL trong 8 KiB dau thi bo qua (nhi phan)"
@@ -1454,7 +1490,7 @@ line_budget: 400
 verify: >-
   python -m pytest -q --tb=line tools/tests/test_injection_scan.py
   && python tools/injection_scan.py --dir 01_plan --json
-  && python tools/verify_doc_artifact.py tools/NOTICE_injection_scan.md --no-links --contains "663f9ad90d31b09b457253bcff0d622c98d6b10f" --contains "Copyright (c) 2026 Open GSD" --contains "Permission is hereby granted"
+  && python tools/verify_doc_artifact.py tools/NOTICE_injection_scan.md --no-links --contains "commit 663f9ad90d31b09b457253bcff0d622c98d6b10f" --contains "Copyright (c) 2026 Open GSD" --contains "Permission is hereby granted"
   && python -c "import json;d=json.load(open('tools/ci/secrets_baseline.json',encoding='utf-8'));assert {'version','results'}<=set(d)"
 done_when:
   - "Moi mau mot ca duong; ca am cho hau to; base64 chen chi thi WARN; base64 nhi phan bo qua; file > 2 MiB, dong > 1 MiB, loi doc, pham vi rong, --strict, CRLF/BOM, allowlist chinh xac; chuoi 1 MiB chay < 5 giay; PASS tren Windows"
