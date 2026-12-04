@@ -1643,7 +1643,7 @@ log_level: LOOP
 max_loops: 2
 ```
 
-### TK-0046 — B3e · `upgrade/`
+### TK-0046 — B3e · `task/`
 
 ```yaml
 schema: 1
@@ -1659,7 +1659,7 @@ write_scope:
   - harness/VERSION
   - 01_plan/SPEC_TOOLS.md
 constraints:
-  - "Nhanh upgrade/; harness/VERSION 1.0.4 -> 1.0.5; dong 'Phien ban' trong HARNESS.md sua cung so (C12)"
+  - "Nhanh task/ (nhu TK-0042, TK-0055; run.schema chi nhan task/); harness/VERSION 1.1.0 -> 1.1.1; dong 'Phien ban' trong HARNESS.md sua cung so (C12)"
   - "Lenh OWNER 🔒 cho harness/ truoc khi mo PR; touched_protected: yes"
   - "E4 (DEC-0036 B2): danh sach diem dung cua WORKER chuyen tu WORKER.md sang muc moi ## STOP trong harness/templates/BLOCKS.md; WORKER.md tro toi do; 'khong ro model' khong con la diem dung (E21); them luat lech ke hoach chi trong write_scope va khong thu ten goi gan giong"
   - "E6 (DEC-0036 B3): ghi dung muc da co: verify chay trong worktree tam cua head bang gate lay tu origin/main, mot lan chay chuan; worktree tam chi tach thu muc checkout, KHONG phai sandbox; raw capture va cach ly day du HOAN (RSK do LEAD mo o PR lead/ rieng, ngoai write_scope)"
@@ -1684,12 +1684,12 @@ verify: >-
   && python tools/verify_doc_artifact.py harness/templates/BLOCKS.md --no-links --contains "## STOP" --contains "write_scope"
   && python tools/verify_doc_artifact.py 01_plan/SPEC_TOOLS.md --no-links --contains "exit_codes.json" --contains "Out-File" --contains "sandbox" --contains "9Router"
   && python tools/verify_doc_artifact.py harness/HARNESS.md --no-links --contains "casefold"
-  && python tools/verify_doc_artifact.py harness/VERSION --no-links --regex "^1\.0\.5\s*$"
+  && python tools/verify_doc_artifact.py harness/VERSION --no-links --regex "^1\.1\.1\s*$"
   && python -c "import re;v=open('harness/VERSION',encoding='utf-8').read().strip();h=open('harness/HARNESS.md',encoding='utf-8').read();assert re.search(r'^\| Phi\S+ b\S+ \| '+re.escape(v)+r' ',h,re.M),v"
 done_when:
   - "WORKER.md duoi 847 tu va tro BLOCKS.md; BLOCKS.md co muc ## STOP (diem dung) va luat write_scope"
   - "SPEC_TOOLS ghi muc cach ly that (worktree, khong sandbox), quy tac ghi file Windows, binary nen va con tro exit_codes.json; HARNESS ghi casefold"
-  - "harness/VERSION = 1.0.5 va khop HARNESS.md (C12)"
+  - "harness/VERSION = 1.1.1 va khop HARNESS.md (C12)"
 size: "1 session · 5 files"
 depends_on:
   - TK-0074
