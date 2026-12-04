@@ -30,10 +30,15 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - `python tools/drift_check.py --base origin/main --branch main --open-lead 0 --json --strict`; có thể dùng `--open-prs <file.json>`. Thiếu số PR trả WARN; strict trả 0 chỉ khi JSON PASS không có finding, 1 cho WARN/finding/JSON lỗi, 2 cho lỗi đầu vào/môi trường.
 - `python tools/validate.py --base origin/main --drift --open-lead 0 --json` tích hợp các finding drift. Công cụ không gọi mạng.
 ### `tools/validate.py`
-- Kiểm C1–C3, SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.
+- Kiểm C1–C3, C9, SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.
 - `python tools/validate.py --base origin/main --json`; mặc định mã 0 kèm WARN nếu có phát hiện, `--strict` trả mã 1 khi có phát hiện; mã 2 là lỗi dùng hoặc môi trường.
 - Theo DEC-0039 B3, actual model không được chấm trong Đợt 1. E40 báo khi chứng cứ PASS vắng, hoặc claim FAIL cho tiêu chí đúng dạng `file exists: <path>` và file tồn tại. Nội dung hay hành vi chưa có phép kiểm gắn rõ giữ UNKNOWN.
 - Công cụ chỉ đọc, không gọi mạng; thay đổi chưa commit không ảnh hưởng kết quả.
+- C9 (DEC-0036 B5): task mở (không có dòng `outcome: DONE`/`CANCELLED` trong neo `TASKS` của `02_work/cycles/CYC-nn.md` trên base) phải có `origin` là `DEC` đang `ACTIVE` hoặc `01_plan/PLAN.md#CYC_nn` tra được, và mọi `DEC` trong `constraints` đang `ACTIVE`; thiếu `DEC` ở `decisions/` và `superseded/` là FAIL. Task đã đóng mà PR không đụng thì không chấm.
+- Task đã đóng chỉ đổi tên nguyên byte: chấm theo trạng thái `DEC` tại ngày lập (ngày commit đầu tiên thêm file `02_work/tasks/**/TK-nnnn.md`, tra theo mã, không dùng `--follow`), không `ACTIVE` lúc đó là FAIL; file `DEC` được thêm sau ngày lập cũng là FAIL. Có thay đổi nội dung (liệt kê trường đổi), dòng Status đổi trạng thái đúng ngày lập, `DEC` có file nhưng chưa có dòng Status tại ngày lập, thiếu ngày lập hoặc clone nông, không thấy `DEC`: `CAN_KIEM_TRA` (CẦN KIỂM TRA). Clone nông không ảnh hưởng task mở và `PLAN.md`.
+- `01_plan/PLAN.md` `based_on`: mọi `DEC` phải `ACTIVE` (LEAD luật 21); PLAN có front matter mà thiếu hoặc rỗng `based_on` là FAIL.
+- Phạm vi: `C9 PASS` nghĩa là đạt R1–R6 (`origin`, `DEC` trong `constraints`, `based_on`); C9 không tra `read_also`, `inputs`, `depends_on`, `fixes`.
+- JSON có thêm khóa `c9` (`PASS`/`FAIL`/`CAN_KIEM_TRA`); dòng tổng kết là `FAIL` hoặc `CAN_KIEM_TRA` khi C9 có mục, và mã thoát là 1 kể cả không có `--strict`. `CAN_KIEM_TRA` không bao giờ tính là PASS.
 ### `tools/assign_audit.py`
 - Mục đích: Đối chiếu phân công model giữa `MODEL_MATRIX.md`, `MODEL_CATALOG.md`, run và RVW; kiểm tra tính độc lập REVIEWER.
 - Lệnh mẫu: `python tools/assign_audit.py --root . --cycle CYC-01` (mã thoát: 0). Mã thoát: 0 đạt, 1 sai lệch, 2 lỗi đối số/file.

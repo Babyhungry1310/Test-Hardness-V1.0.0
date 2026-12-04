@@ -11,6 +11,12 @@ RUN = re.compile(r'^02_work/runs/(TK-\d{4})_R([1-9]\d*)_(DONE|BLOCKED|CANCELLED)
 RVW = re.compile(r'^03_output/(CYC-\d{2})/checks/RVW-CYC-\d{2}(?:[-_].*)?\.md$')
 MODEL = re.compile(r'^([a-z0-9][a-z0-9._-]*)(?:\[[^\[\]/]+\])?$')
 SOURCE = '06_sources/SRC-0003_kaizen-chi-tiet-dot1.md'
+TASK = re.compile(r'^02_work/tasks/CYC-\d{2}/(TK-\d{4})\.md$')
+DEC_FILE = re.compile(r'^04_control/decisions/(superseded/)?(DEC-\d{4})(?:_[^/]*)?\.md$')
+CLOSED = re.compile(r'^- (TK-\d{4}) \|.*\|\s*outcome:\s*(?:DONE|CANCELLED)\s*(?:\|.*)?$', re.M)
+STATUS = re.compile(r'^- (\d{4}-\d{2}-\d{2}) \| ([^|]*?)\s*(?:\|.*)?$')
+PLAN = '01_plan/PLAN.md'
+REVIEW = 'CAN_KIEM_TRA'
 yaml = YAML(typ='safe')
 def git(*args, allow_missing=False):
     env = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
@@ -184,6 +190,110 @@ def check(base):
             elif not exception and (not reviewer or not worker):
                 add('MODEL_UNKNOWN', path, f'unknown model for {run_path}')
     return issues
+def tree(ref, prefix):
+    rows = {}
+    for row in git('ls-tree', '-r', '-z', ref, '--', prefix).split('\0'):
+        if '\t' in row:
+            rows[row.split('\t', 1)[1]] = row.split('\t', 1)[0].split()[2]
+    return rows
+def safe_record(text):
+    try:
+        return record(text) or {}
+    except ValueError:
+        return {}
+def anchored(text, name):
+    return f'<!-- ANCHOR: {name} -->' in (text or '') and f'<!-- END: {name} -->' in (text or '')
+def statuses(text):
+    m = re.search(r'^## Status[^\n]*\n((?:- [^\n]*(?:\n|$))*)', text, re.M)
+    return [(x.group(1), x.group(2)) for x in map(STATUS.match, m.group(1).splitlines() if m else []) if x]
+def c9(base):
+    git('rev-parse', '--verify', base + '^{commit}')
+    items, decs, closed = [], {}, set()
+    def add(rule, path, level, detail):
+        items.append({'code': 'C9', 'rule': rule, 'level': level, 'path': path, 'detail': f'{rule} {level} {detail}'})
+    for path in tree('HEAD', '04_control/decisions'):
+        m = DEC_FILE.fullmatch(path)
+        if m:
+            decs.setdefault(m.group(2), {}).setdefault(bool(m.group(1)), []).append(path)
+    for path in tree(base, '02_work/cycles'):
+        if re.fullmatch(r'02_work/cycles/CYC-\d{2}\.md', path):
+            text = blob(base, path) or ''
+            body = text.split('<!-- ANCHOR: TASKS -->', 1)[-1].split('<!-- END: TASKS -->', 1)[0] if anchored(text, 'TASKS') else ''
+            closed |= {m.group(1) for m in CLOSED.finditer(body)}
+    plan = current(PLAN)
+    shallow = git('rev-parse', '--is-shallow-repository').strip() == 'true'
+    def created(*specs):
+        days = [] if shallow else git('log', '--diff-filter=A', '--format=%cs', 'HEAD', '--', *(':(glob)' + x for x in specs)).split()
+        return days[-1] if days else None
+    def judge(code, anchor, day):
+        tiers = decs.get(code, {})
+        found = tiers.get(False) or tiers.get(True) or []
+        text = blob('HEAD', found[0]) if len(found) == 1 else None
+        if text is None or (anchor and not anchored(text, anchor)):
+            return None, f'{code}{"#" + anchor if anchor else ""} not found in decisions/ or superseded/'
+        lines = statuses(text)
+        if day is None:
+            state = lines[0][1] if lines else 'no status'
+            return state == 'ACTIVE', f'{code} is {state} now'
+        before = next((s for d, s in lines if d < day), 'absent')
+        seen = {before} | {s for d, s in lines if d == day}
+        if seen == {'absent'}:
+            added = created(*(f'04_control/decisions/{t}{code}{x}.md' for t in ('', 'superseded/') for x in ('', '_*')))
+            if added and added > day:
+                return False, f'{code} file added on {added}, after creation day {day}'
+            return None, f'{code} has no status line on or before creation day {day} (file added: {added or "unknown"})'
+        if len(seen) > 1:
+            return None, f'{code} status on creation day {day} is undetermined: {sorted(seen)}'
+        return before == 'ACTIVE', f'{code} was {before} on {day}'
+    def task_checks(data, day):
+        origin = str(data.get('origin') or '')
+        m = re.fullmatch(r'(DEC-\d{4})(?:#([A-Z][A-Z0-9_]*))?', origin)
+        p = re.fullmatch(r'01_plan/PLAN\.md#(CYC_\d{2})', origin)
+        result = [judge(m.group(1), m.group(2), day)] if m else [(True if p and anchored(plan, p.group(1)) else None, f'origin {origin or "missing"} not resolvable')]
+        constraints = data.get('constraints') if isinstance(data.get('constraints'), list) else [data.get('constraints') or '']
+        return result + [judge(c, None, day) for c in sorted({c for t in constraints for c in re.findall(r'\bDEC-\d{4}\b', str(t))})]
+    def ids(ref):
+        found = {}
+        for path, oid in tree(ref, '02_work/tasks').items():
+            if TASK.fullmatch(path):
+                found.setdefault(TASK.fullmatch(path).group(1), []).append((path, oid))
+        return found
+    old = ids(base)
+    for task, rows in sorted(ids('HEAD').items()):
+        for path, oid in rows:
+            data = safe_record(blob('HEAD', path))
+            if task not in closed:
+                for ok, detail in task_checks(data, None):
+                    if not ok:
+                        add('R5' if ok is None else 'R1', path, 'FAIL', detail)
+                continue
+            before = old.get(task, [])
+            if (path, oid) in before:
+                continue
+            if not any(o == oid for _, o in before):
+                prior = safe_record(blob(base, before[0][0])) if before else {}
+                fields = sorted(k for k in set(prior) | set(data) if prior.get(k) != data.get(k))
+                fields += ['path'] if before and before[0][0] != path else []
+                add('R4', path, REVIEW, 'changed: ' + (', '.join(fields) or 'bytes') if before else 'closed task not on base')
+                continue
+            day = created(f'02_work/tasks/**/{task}.md')
+            if not day:
+                add('R5', path, REVIEW, 'creation date unknown (git history missing)')
+                continue
+            for ok, detail in task_checks(data, day):
+                if ok is None:
+                    add('R5', path, REVIEW, detail)
+                elif not ok:
+                    add('R3', path, 'FAIL', detail)
+    if plan is not None:
+        based = safe_record(plan).get('based_on')
+        if plan.startswith('---') and not (isinstance(based, list) and based):
+            add('R6', PLAN, 'FAIL', 'based_on missing or empty')
+        for code in based if isinstance(based, list) else []:
+            ok, detail = judge(str(code), None, None) if re.fullmatch(r'DEC-\d{4}', str(code)) else (False, f'{code} is not a DEC')
+            if not ok:
+                add('R6', PLAN, 'FAIL', detail)
+    return items
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--base', default='origin/main')
@@ -196,6 +306,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         issues = check(args.base)
+        checks9 = c9(args.base)
+        issues.extend(checks9)
         if args.drift:
             import importlib.util
             spec = importlib.util.spec_from_file_location('drift_check', Path(__file__).with_name('drift_check.py'))
@@ -219,12 +331,15 @@ def main(argv=None):
         else:
             print(f'ERROR: {exc}', file=sys.stderr)
         return 2
+    result9 = 'FAIL' if any(i['level'] == 'FAIL' for i in checks9) else REVIEW if checks9 else 'PASS'
+    status = result9 if checks9 else 'WARN' if issues else 'PASS'
     if args.json:
-        print(json.dumps({'status': 'WARN' if issues else 'PASS', 'issues': issues}, ensure_ascii=False))
+        print(json.dumps({'status': status, 'c9': result9, 'issues': issues}, ensure_ascii=False))
     else:
-        print('WARN' if issues else 'PASS')
+        print(status)
+        print(f'C9 {result9}')
         for issue in issues:
             print(f"{issue['code']}: {issue['path']}: {issue['detail']}")
-    return 1 if args.strict and issues else 0
+    return 1 if checks9 or (args.strict and issues) else 0
 if __name__ == '__main__':
     sys.exit(main())
