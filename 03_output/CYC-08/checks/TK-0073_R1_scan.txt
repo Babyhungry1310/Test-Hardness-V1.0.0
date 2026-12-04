@@ -1,0 +1,5 @@
+TK-0073 R1: profile scan each file before commit using verified quet_profile_hook.py, detect-secrets 1.5.0, PYTHONUTF8=1; all valid, exit 0, findings empty.
+tools/injection_scan.py: git:381be1dba08ec4582270a1c64df049a41cb4ac81; sha256:49612233f58cbfa4441e4fc02b809f95bd0737e48dbd949d9b8a9adb5d02be2f.
+tools/NOTICE_injection_scan.md: git:1b2e65db29e6b99622f63eda17635d1ac4f9d630; sha256:3523ab2c0709797288a2169b4dea9d80c74821120ccefd5f8332507f8a53d4be.
+tools/tests/test_injection_scan.py: git:0fbea5d660a19ace8118cba7cdddeb5202acc599; sha256:28e05ec08327e5f3324135926591bee13fcc27252f0a3743674f690eeda60ffb.
+Also scanned: 02_work/runs/TK-0073_R1_DONE.md; 03_output/CYC-08/checks/TK-0073_R1_L01.txt; 03_output/CYC-08/checks/TK-0073_R1_scan.txt. Base scanner rules classify all files ALLOW.

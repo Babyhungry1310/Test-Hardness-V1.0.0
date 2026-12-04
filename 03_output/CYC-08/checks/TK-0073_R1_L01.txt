@@ -1,0 +1,13 @@
+TK-0073 R1 L01
+base git:69b1e0504750ade2eb2154d1512469709721e47e
+product git:55e6e6a81d7c40af0b38dfae7fb6b389bf6c4e3d
+environment=Windows Python 3.14.5 detect-secrets 1.5.0 PYTHONUTF8=1
+verify=python -m pytest -q --tb=line tools/tests/test_injection_scan.py
+verify=python tools/injection_scan.py --dir 01_plan --json
+verify=python tools/verify_doc_artifact.py tools/NOTICE_injection_scan.md --no-links --contains required_values
+venv: pytest 72 passed exit 0; scan 8 files 0 WARN 0 skipped 0 partial 0 errors exit 0; NOTICE 6 checks PASS exit 0; total 12.920 s.
+outside-venv: pytest 72 passed exit 0; scan 8 files 0 WARN 0 skipped 0 partial 0 errors exit 0; NOTICE 6 checks PASS exit 0; total 12.950 s.
+source_provenance=source blob git:3b8e6adbcbc84bfe77ff988cf4c4a64d31225852 verified by Luna as reported by Sol; worker did not read quarantined source.
+source_provenance=base64 blob git:8f99db627e10172194f4bf6aeabd3a19dc563e91 and LICENSE blob git:d47f8ea21c0c46de01da7f0f61f92d4bee44631b matched and scanned ALLOW.
+source_counts=34 and 18 as recorded by package author; redacted DOI_CHIEU_MAU.md reports 52 patterns compared against 493 ASCII lines, zero differences at LC_ALL=C.
+gate=results recorded outside repo on final commit.
