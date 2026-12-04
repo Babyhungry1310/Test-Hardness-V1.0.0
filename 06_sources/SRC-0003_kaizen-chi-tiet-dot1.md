@@ -1448,6 +1448,42 @@ log_level: LOOP
 max_loops: 2
 ```
 
+### TK-0072 - Fixture scan integrity va quy uoc bang chung
+
+```yaml
+schema: 1
+id: TK-0072
+cycle: CYC-08
+origin: DEC-0054
+assignee: W1
+goal: "Tao gia tri Hex tong hop luc chay cho fixture scan integrity va giu ca hoi quy TK-0070."
+write_scope:
+  - tools/tests/test_hooks_secret.py
+constraints:
+  - "Cho phep sua tools/tests/test_hooks_secret.py: E20 chi sua cach tao gia tri fixture trong test_scan_integrity tai dong 220; giu nguyen moi assertion va ca doi chung."
+  - "Gia tri Hex tong hop phai on dinh va nam trong blob.txt khi test chay. Raw scan van co dung Hex dong 1; hook van BLOCK secret detected; doi chung noi canary chi co AWS dong 2."
+  - "Bang chung moi chi ghi metadata da xac minh: digest co tien to sha256:, OID co tien to git:. Tranh hex dai dung rieng trong ngoac kep hoac file chi co mot dong key: hex. Khong doi artifact da merge."
+  - "Truoc commit, quet tung file du kien commit bang ban scripts/quet_profile_hook.py da xac minh cua goi TK-0071 voi --file; moi file phai co findings rong. Ghi scanner 1.5.0 va lenh; co finding thi dung bao LEAD."
+  - "Khong sua hook, profile, allowlist hay ngoai le; O3.4 giu tat."
+inputs:
+  - tools/tests/test_hooks_secret.py
+  - tools/hooks/pre-push
+read_also:
+  - DEC-0054
+line_budget: 12
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+done_when:
+  - "Verify PASS tren Windows trong va ngoai venv; ca test_scan_integrity giu ket qua va assertions nhu base."
+  - "Quet profile hook tung file moi hoac thay doi truoc commit cho findings rong; bang chung theo DEC-0054."
+size: "1 session, 1 file"
+depends_on:
+  - TK-0071
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
 ### TK-0056 — B3d2 · `task/`
 
 ```yaml
