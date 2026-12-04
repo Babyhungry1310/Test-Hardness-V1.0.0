@@ -217,7 +217,7 @@ def integrity_repo(tmp_path, text):
     (repo / 'blob.txt').write_text(text, encoding='utf-8'); git(repo, 'add', '--', 'blob.txt'); git(repo, 'commit', '-qm', 'fixture')
     return repo, remote, ref_line(git(repo, 'rev-parse', 'HEAD'), '0' * 40), profile
 def test_scan_integrity(tmp_path):
-    value = '821f0f21' + '60c4a39ea77498ad7c4d841e17d0f933a76c56f902a8d1d813657a05'
+    value = __import__('hashlib').sha256(b'TK-0072 synthetic Hex fixture').hexdigest()
     text = 'Nguon JSON SHA256: ' + value + '\n'
     args = integrity_repo(tmp_path, text)
     p = hook_run(tmp_path / 'original', 'real', *args); assert p.returncode != 0 and 'secret detected' in p.stderr
