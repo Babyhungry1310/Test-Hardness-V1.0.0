@@ -1,0 +1,19 @@
+TK-0072 R1 L01 — Windows; PYTHONUTF8=1; detect-secrets 1.5.0
+Base git:ac87fe3b40c74278cbbb47cace82ff4954b6edf2
+Product head git:d63498c234cd3832b1ffcf980375619d13daf69a
+Diff: tools/tests/test_hooks_secret.py, 1 add / 1 delete; assertions unchanged.
+Command: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+Base venv: 7 passed, exit 0, wall 127.456 s.
+Base system: 7 passed, exit 0, wall 133.965 s.
+Head venv: 7 passed, exit 0, wall 112.423 s.
+Head system: 7 passed, exit 0, wall 111.494 s.
+Test ID | base | head
+test_workflow_policy | PASS | PASS
+test_pre_push_without_cat | PASS | PASS
+test_pre_push_policy | PASS | PASS
+test_scan_integrity | PASS | PASS
+test_scan_evidence_fail_closed | PASS | PASS
+test_scan_no_added_newline | PASS | PASS
+test_requirements_and_readme | PASS | PASS
+Negative control: temporarily replace runtime value with repeated digit; python -m pytest -q --tb=line tools/tests/test_hooks_secret.py::test_scan_integrity failed as expected, exit 1, wall 9.570 s; restored before head verify.
+Full gate results are recorded outside the repo against the final commit.
