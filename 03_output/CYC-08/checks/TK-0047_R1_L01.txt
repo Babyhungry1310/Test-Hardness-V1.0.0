@@ -1,0 +1,13 @@
+task=TK-0047 R1 L01
+base=git:cc36823ee7824e7252b503fa9713abadabc99bf6
+product=git:8bcafcd7dc2d673031d5d4add3433a6a2a29fa7e
+environment=Windows Python 3.14.5 PYTHONUTF8=1
+verify=python -m pytest -q --tb=line tools/tests/test_validate_c9.py; python tools/validate.py --base origin/main --json.
+venv=21 passed, pytest exit 0, validator exit 0, status PASS, c9 PASS, total 38.982 s.
+outside_venv=21 passed, pytest exit 0, validator exit 0, status PASS, c9 PASS, total 39.095 s.
+cases=T1-T13 and A1-A3 included in the 21 collected tests and passed in both environments.
+clean=on product commit with base main, --strict --json exit 0, C9 PASS; output sha256:a223c8c04b5625bcc17a709c9260288a040441959ad1b125dbf8cebb356ff3ca.
+r3=isolated scratch commit git:c169f38, TK-0018 byte-identical rename, --strict --json exit 1 with exactly one C9/R3; output sha256:4332eaf17ae32e5980fb8e1b795c460f812e45101055c7c6e987556386a0e200.
+scope=C9 checks R1-R6 for origin, DEC in constraints and PLAN based_on; other pointers are outside this task. PLAN without front matter is a known limitation.
+l4_0=post-merge main confirmation remains required before TK-0048, as directed by Sol in msg_e3614a0ac273.
+gate=full gate on final evidence head recorded outside repository.
