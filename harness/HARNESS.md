@@ -7,7 +7,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phiên bản | 1.1.0 (Semantic Versioning [THY-26]) |
+| Phiên bản | 1.1.1 (Semantic Versioning [THY-26]) |
 | Ngày | 2026-11-14 |
 | Vị trí trong repo | `harness/HARNESS.md` |
 | Ngôn ngữ | Văn bản tiếng Việt. Mọi **mã, tên file, tên thư mục, khóa YAML, giá trị trạng thái, tên neo** dùng tiếng Anh |
@@ -629,7 +629,7 @@ Kiểm theo **nội dung file thay đổi**, không theo tên nhánh hay lời k
 | C5 | Sổ đã có: không dòng nào bị sửa hay xóa; dòng thêm nằm ngay dưới `## Status`; chuyển kho lạnh đúng điều kiện |
 | C6 | `STATE.md`: `PHASE` và `CYCLE` khớp dấu hiệu file; mục 2, 3, 5 khớp bản gốc |
 | C7 | Giới hạn số dòng của từng loại file |
-| C8 | Quét bí mật; chặn đuôi file dữ liệu thật |
+| C8 | Quét bí mật; chặn đuôi file dữ liệu thật. Tên file và tên biến bí mật so khớp không phân biệt hoa thường (`casefold`) |
 | C9 | Mọi con trỏ trong task tra được; `origin` của task là một `DEC` đang `ACTIVE` hoặc một mục chu kỳ của `PLAN.md`; mọi `DEC` trong `constraints` và trong `based_on` của plan còn `ACTIVE` |
 | C10 | Mọi `DEC` có `origin` là `DSC…#Ex` thì `DSC` đó có dòng `Ex ACCEPTED → DEC` tương ứng |
 | C11 | File cổng `PLAN_GO.md` đủ 8 câu, không câu nào `FAIL`; câu `CONDITIONAL` trỏ `RSK` có thật |
