@@ -1,0 +1,15 @@
+task=TK-0046 R1 L01
+base=git:48ad3a81d9881d03232db411c7238d164f210530
+product=git:54251abe4127f3bc7acde4f26e5ee438ea35377b
+authorization=OWNER protected-scope approval relayed by Sol msg_323c3c60f5f2; package patch sha256:9e480f582177bb5e96b7bad29ea10aa5a90d32d2182906fd10614fdbd4be319f; regenerated product diff byte-equal.
+environment=Windows Python 3.14.5 PYTHONUTF8=1
+verify=card six chained checks via Python subprocess using exact arguments; venv all six exit 0 total 1.914 s; outside venv all six exit 0 total 0.683 s.
+worker_size=843 words by len(text.split()), 50 lines; limits 846 words and 50 lines.
+obligation | decision | location | verification
+STOP and scope | DEC-0036 B2 | harness/rules/WORKER.md:10,14; harness/templates/BLOCKS.md:108,115,125 | links and eight stop cases inspected; verify checks 1 and 2 PASS.
+verify isolation | DEC-0036 B3 | 01_plan/SPEC_TOOLS.md:23 | temporary head worktree, base gate, one standard run; no sandbox; raw capture and full isolation deferred.
+encoding and tools | DEC-0036 B4 | 01_plan/SPEC_TOOLS.md:21,22 | UTF-8 no BOM, LF, PowerShell restriction, pip and approved binaries inspected; verify check 3 PASS.
+casefold | DEC-0032 E38 | harness/HARNESS.md:632 | verify check 4 PASS.
+exit codes | DEC-0037 B8 | 01_plan/SPEC_TOOLS.md:9 | verify check 3 PASS.
+version consistency | card C12 | harness/VERSION; harness/HARNESS.md version row | VERSION 1.1.1; verify checks 5 and 6 PASS.
+gate=full gate against final evidence head recorded outside repo.

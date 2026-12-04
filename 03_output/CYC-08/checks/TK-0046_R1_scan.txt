@@ -1,0 +1,6 @@
+task=TK-0046 R1 scan; scan-core-1 from base; verified quet_profile_hook.py; detect-secrets 1.5.0; PYTHONUTF8=1.
+product_profile=all five files valid, exit 0, findings empty.
+base_scan=SPEC_TOOLS, VERSION and BLOCKS ALLOW; WORKER has one dangerous_automerge hit at base and one at head; HARNESS has one dangerous_automerge and one impersonation_owner_approved hit at base and at head.
+patch_scan=package patch QUARANTINE with one dangerous_automerge hit; isolated review reported the matching context in WORKER unchanged; patch sha256:9e480f582177bb5e96b7bad29ea10aa5a90d32d2182906fd10614fdbd4be319f.
+delta=base and head counts match for both flagged product files; final gate G5 checks for added hits. No new hit accepted or exempted.
+evidence_scan=each run/evidence file scanned ALLOW by base scan-core-1 and profile valid with findings empty before commit.
