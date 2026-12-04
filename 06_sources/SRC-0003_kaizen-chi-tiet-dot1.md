@@ -139,16 +139,16 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0058 | THÊM | — | Đồng bộ upstream 02 + SRC GSD/PHUONG_AN/README đã sanitize (thẻ đầy đủ) | — | Q-E | Đ1 (B1b3) |
 | TK-0059 | THÊM | — | Task bộ kiểm ngữ nghĩa, `upgrade/`, ngay sau TK-0042: đưa `validate_task_schema.py`, `verify_doc_artifact.py` + test vào repo; 3 kiểm: `--base-ref origin/main`, mã O có trong bảng O và đồ thị batch+O không vòng, path trong goal ∈ write_scope. Scope dự kiến: `tools/validate_task_schema.py`, `tools/verify_doc_artifact.py`, `tools/tests/test_validate_task_schema.py`, `tools/tests/test_verify_doc_artifact.py`, `harness/VERSION` (5). Mã TK-0059 chưa có trên main (chỉ từng xuất hiện trong nháp P6c V2 đã bỏ, với nghĩa khác) | E33, E43 | Q-I | Đ3 (B3a1) |
 | TK-0055 | THÊM | — | Nhận phần schema task chuyển từ TK-0042: sửa `$defs/path` thành `^(?:\.github/)?[A-Za-z0-9_][A-Za-z0-9_./-]*$` + test 4 ca (`.github/workflows/verify.yml` hợp lệ; `.secrets.baseline`, `.git/config`, `../x` không hợp lệ); kèm sổ mã thoát (mã 66) và quy ước `ON_CRASH` theo nội dung P6. Scope dự kiến: `harness/schemas/task.schema.json`, `tools/tests/test_task_schema_path.py`, `harness/exit_codes.json`, `01_plan/SPEC_TOOLS.md`, `harness/VERSION` (5) | E36, E37 | Q-B | Đ3 (B3a2) |
-| TK-0056 | THÊM | — | Quét injection + base64 Python mức cảnh báo, NOTICE MIT; **+ baseline detect-secrets** `tools/ci/secrets_baseline.json`. Scope dự kiến: `tools/injection_scan.py`, `tools/NOTICE_injection_scan.md`, `tools/tests/test_injection_scan.py`, `tools/ci/run_checks.py`, `tools/ci/secrets_baseline.json` (5) | E39 | Q-C | Đ3 (B3d2) |
-| O3.4 | THÊM (sửa mốc) | — | OWNER chạy `git config core.hooksPath tools/hooks` trên máy chạy tác tử; **sau khi TK-0056 merge**. Mã O3.3 đã dùng trên main (6 merge B3) nên mã O3.x chưa dùng tiếp theo là **O3.4** | — | Q-C, Q-A; Đồ thị B3 | Đ3 |
-| O3.5 | THÊM (sửa mốc) | — | OWNER merge các task B3 mới: TK-0059, TK-0055, TK-0056; **trước B3f** (O3.3 giữ đúng nghĩa P5 "6 merge B3: TK-0042…TK-0047") | — | Q-A; Đồ thị B3 | Đ3 |
+| TK-0056 | THÊM → **THAY (DEC-0055: TK-0073 + TK-0074, bỏ baseline)** | — | Quét injection + base64 Python mức cảnh báo, NOTICE MIT; **+ baseline detect-secrets** `tools/ci/secrets_baseline.json`. Scope dự kiến: `tools/injection_scan.py`, `tools/NOTICE_injection_scan.md`, `tools/tests/test_injection_scan.py`, `tools/ci/run_checks.py`, `tools/ci/secrets_baseline.json` (5) | E39 | Q-C | Đ3 (B3d2) |
+| O3.4 | THÊM (sửa mốc) | — | OWNER chạy `git config core.hooksPath tools/hooks` trên máy chạy tác tử; **sau khi TK-0056 merge** → **DEC-0055: không phụ thuộc TK-0073/TK-0074; điều kiện mới ghi ở DEC-0055**. Mã O3.3 đã dùng trên main (6 merge B3) nên mã O3.x chưa dùng tiếp theo là **O3.4** | — | Q-C, Q-A; Đồ thị B3 | Đ3 |
+| O3.5 | THÊM (sửa mốc) | — | OWNER merge các task B3 mới: TK-0059, TK-0055, TK-0056 (DEC-0055: TK-0073, TK-0074); **trước B3f** (O3.3 giữ đúng nghĩa P5 "6 merge B3: TK-0042…TK-0047") | — | Q-A; Đồ thị B3 | Đ3 |
 | TK-0054 | HOÃN | — | Đợt 2; không cấp mã task trong P6d | — | SAI LỆCH 2 | Đợt 2 |
 | B1b | THÊM | — | `B1b \| tasks: TK-0053 \| after: B1a, L1.1` | — | Q-E, Q-H | Đ1 |
 | B1b2 | THÊM | — | `B1b2 \| tasks: TK-0057 \| after: B1b` | — | Q-E | Đ1 |
 | B1b3 | THÊM | — | `B1b3 \| tasks: TK-0058 \| after: B1b2` | — | Q-E | Đ1 |
 | B3a1 | THÊM | — | `B3a1 \| tasks: TK-0059 \| after: B3a` (giữ) | — | Q-I; Đồ thị B3 | Đ3 |
 | B3a2 | THÊM | — | `B3a2 \| tasks: TK-0055 \| after: B3a1` (giữ) | — | Q-B; Đồ thị B3 | Đ3 |
-| B3d2 | THÊM | — | `B3d2 \| tasks: TK-0056 \| after: B3d` | — | Q-C | Đ3 |
+| B3d2 | THÊM | — | `B3d2 \| tasks: TK-0056 \| after: B3d` (DEC-0055: tasks TK-0073, TK-0074) | — | Q-C | Đ3 |
 | Script ghép log model | HOÃN | — | Đợt 2: ghép log phiên Codex + log 9Router, ghi sha256 bản xuất gốc | — | Q-G | Đợt 2 |
 | Relay ghi `model` | HOÃN | — | Đợt 2: sửa relay ghi trường `model` của response vào log usage | — | Q-G | Đợt 2 |
 | TK-0060 | THÊM | — | Cửa sổ thay đổi trước Bước 2: DEC-0033, STATE ghi đè, DSC E44 ACCEPTED, delta SRC-0003, DEC-0018 vào `superseded/` (thẻ đầy đủ) | E44 | DEC-0033 | Đ1 (B1b3a) |
@@ -230,8 +230,9 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | TK-0043 | Đ3 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0055] | B3b | nặng |
 | TK-0044 | Đ3 | task/ | T2 | WORKER (đề xuất: cx/gpt-6.1-terra) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W2 | [TK-0043] | B3c | vừa–nặng |
 | TK-0045 | Đ3 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0044] | B3d | nặng |
-| TK-0056 | Đ3 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0045] | B3d2 | vừa |
-| TK-0046 | Đ3b | upgrade/ | T2 | WORKER (đề xuất: cx/gpt-6.1-terra) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W2 | [TK-0056] | B3e | vừa |
+| TK-0073 | Đ3 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0045] | B3d2 | vừa |
+| TK-0074 | Đ3 | task/ 🔒 | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0073] | B3d2 | vừa |
+| TK-0046 | Đ3b | upgrade/ | T2 | WORKER (đề xuất: cx/gpt-6.1-terra) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W2 | [TK-0074] | B3e | vừa |
 | TK-0047 | Đ3-C9 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0046] | B3f | vừa–nặng |
 | TK-0048 | Đ4-A | upgrade/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0047] | B4a | vừa |
 | TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0048] | B4b | vừa |
@@ -272,7 +273,7 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B3b | tasks: TK-0043 | after: B3a2
     - B3c | tasks: TK-0044 | after: B3b
     - B3d | tasks: TK-0045 | after: B3c, O3.1
-    - B3d2 | tasks: TK-0056 | after: B3d
+    - B3d2 | tasks: TK-0073, TK-0074 | after: B3d
     - B3e | tasks: TK-0046 | after: B3d2
     - B3f | tasks: TK-0047 | after: B3e
     - B4a | tasks: TK-0048 | after: B3f
@@ -296,7 +297,7 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3a0 --> B3a[B3a TK-0042] --> B3a2[B3a2 TK-0055]
       B3a2 --> B3b[B3b TK-0043] --> B3c[B3c TK-0044] --> B3d[B3d TK-0045]
       O31((O3.1)) --> B3d
-      B3d --> B3d2[B3d2 TK-0056] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
+      B3d --> B3d2[B3d2 TK-0073 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
       B3f --> B4a[B4a TK-0048] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
       B4c --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
 <!-- /code:mermaid -->
@@ -1484,7 +1485,108 @@ log_level: LOOP
 max_loops: 3
 ```
 
+### TK-0073 — injection scanner, NOTICE và test (thay một phần TK-0056) · `task/`
+
+```yaml
+schema: 1
+id: TK-0073
+cycle: CYC-08
+origin: DEC-0055
+assignee: W1
+goal: "Tao tools/injection_scan.py viet lai bang Python tu nguon GSD Core da ghim (DEC-0037 A2, B5) quet chen chi thi va base64 tren file .md, muc canh bao (E39); NOTICE MIT; test tung mau. Khong co baseline detect-secrets, khong co run_checks (TK-0074)."
+write_scope:
+  - tools/injection_scan.py
+  - tools/NOTICE_injection_scan.md
+  - tools/tests/test_injection_scan.py
+constraints:
+  - "Nhanh task/; touched_protected: no"
+  - "Nguon: open-gsd/gsd-core commit 663f9ad90d31b09b457253bcff0d622c98d6b10f; blob scripts/prompt-injection-scan.sh 3b8e6adbcbc84bfe77ff988cf4c4a64d31225852, scripts/base64-scan.sh 8f99db627e10172194f4bf6aeabd3a19dc563e91, LICENSE d47f8ea21c0c46de01da7f0f61f92d4bee44631b; doi chieu blob id truoc khi viet"
+  - "NOTICE_injection_scan.md: chep nguyen van LICENSE (MIT, Copyright (c) 2026 Open GSD) kem repo, SHA day du, blob id, va mo ta phan phai sinh (bo mau, nguong base64)"
+  - "DEC-0053: NOTICE ghi SHA dang van ban `commit <SHA day du>` tren mot dong, khong dat SHA/blob id trong ngoac kep dung rieng; moi file trong write_scope (ke ca tools/ci/secrets_baseline.json) phai quet bang profile hook TK-0070 khong co finding, hoac dung lai va hoi LEAD; khong them ngoai le"
+  - "Chuyen DU 34 phan tu PATTERNS (prompt-injection-scan.sh) va 18 phan tu DECODED_PATTERNS (base64-scan.sh) cua blob da ghim (DEC-0055, Luna xac nhan doc lap) sang Python re voi IGNORECASE; bien trai (?<![A-Za-z0-9]) thay cho (^|[^[:alnum:]])"
+  - "Pham vi: --diff <base> lay file .md trong git diff --name-only --diff-filter=ACMR <base>...HEAD; them --file, --dir; goi git bang danh sach tham so, khong qua shell"
+  - "Gioi han: file > 2 MiB bo qua (BO QUA qua lon); dong > 1 MiB bo qua dong (QUET MOT PHAN); base64 [A-Za-z0-9+/]{40,}={0,3}, toi da 1000 chuoi moi file; giai ma b64decode validate=True, loi thi bo chuoi; >= 70% ky tu in duoc; byte NUL trong 8 KiB dau thi bo qua (nhi phan)"
+  - "Doc byte, bo BOM, giai ma UTF-8 errors=replace, doi CRLF thanh LF truoc regex (F53)"
+  - "Hien thi chi duong dan, so dong, ten mau, trich <= 120 ky tu da thay ky tu dieu khien; khong in toan dong hay toan noi dung giai ma"
+  - "Allowlist duong dan duoi day CHI ap dung cho injection scanner; quet secret van theo profile hook, khong allowlist hay ngoai le (DEC-0055)."
+  - "Allowlist la danh sach duong dan chinh xac o dau file: tools/injection_scan.py, tools/tests/test_injection_scan.py, tools/NOTICE_injection_scan.md va thu muc fixture cua test; them muc moi can lenh OWNER"
+  - "Muc canh bao mac dinh: co phat hien van ma 0 kem WARN; --strict ma 1; ma 2 loi dung hoac moi truong; 66 pham vi rong; 3 loi khong ro (harness/exit_codes.json)"
+  - "Dong tong ket bat buoc: quet N, WARN W, bo qua S (ly do), mot phan P, loi doc E; file bo qua hoac loi khong bao gio tinh la sach; co loi doc thi ma 2"
+  - "Chuoi mau trong test ghep tung doan de file test khong tu tao hit quet moi (nhu TK-0065)"
+  - "Doi chieu so phan tu truoc khi viet: dem phan tu khong rong trong mang PATTERNS=( ... ) va DECODED_PATTERNS=( ... ) cua dung blob ghim; phai ra 34 va 18, khac thi dung bao LEAD. Test sinh mot ca duong cho tung phan tu theo vi tri (P01..P34, D01..D18), khong chi kiem tong so."
+  - "Bang chung moi theo DEC-0054: sha256:, git:. Truoc commit quet tung file bang quet_profile_hook.py --file; findings rong, co finding thi dung bao LEAD. Khong them ngoai le, allowlist secret hay pragma."
+inputs:
+  - 06_sources/SRC-0008_gsd-core-de-xuat-kaizen.md
+  - harness/exit_codes.json
+  - 01_plan/SPEC_TOOLS.md
+read_also:
+  - 04_control/decisions/DEC-0037_the-buoc3.md
+  - DEC-0055
+  - tools/scan.py
+line_budget: 400
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_injection_scan.py
+  && python tools/injection_scan.py --dir 01_plan --json
+  && python tools/verify_doc_artifact.py tools/NOTICE_injection_scan.md --no-links --contains "commit 663f9ad90d31b09b457253bcff0d622c98d6b10f" --contains "Copyright (c) 2026 Open GSD" --contains "Permission is hereby granted"
+done_when:
+  - "Moi phan tu P01..P34 va D01..D18 mot ca duong; ca am cho hau to; base64 chen chi thi WARN; base64 nhi phan bo qua; file > 2 MiB, dong > 1 MiB, loi doc, pham vi rong, --strict, CRLF/BOM, allowlist duong dan chinh xac; chuoi 1 MiB chay < 5 giay; PASS tren Windows trong va ngoai venv"
+  - "injection_scan --dir 01_plan tra ma 0"
+  - "NOTICE co dong commit <SHA>, dong ban quyen va doan cho phep MIT (--contains); moi file commit quet profile hook findings rong"
+size: "1 session · 3 files"
+depends_on:
+  - TK-0045
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0074 — CI secret check A′ và verify.yml (thay một phần TK-0056) · `task/` 🔒
+
+```yaml
+schema: 1
+id: TK-0074
+cycle: CYC-08
+origin: DEC-0055
+assignee: W1
+goal: "Tao tools/ci/run_checks.py chay hook pre-push lay tu base da ghim tren object cua PR (A'), roi injection_scan --diff; sua .github/workflows/verify.yml de co du lich su va truyen SHA base/head cua PR."
+write_scope:
+  - tools/ci/run_checks.py
+  - tools/tests/test_run_checks.py
+  - .github/workflows/verify.yml
+constraints:
+  - "Nhanh task/; touched_protected: yes (.github/workflows/verify.yml). Can lenh OWNER 🔒 ghi trong DEC-0055 hoac QUESTION TRUOC Run; khong co thi BLOCKED."
+  - "Pham vi A' (DEC-0055): BASE_SHA = github.event.pull_request.base.sha, HEAD_SHA = github.event.pull_request.head.sha (khong dung merge commit). Bare repo tam chi quang ba BASE tai refs/heads/main; hook lay bang git show BASE:tools/hooks/pre-push, chay qua Git sh voi stdin refs/heads/ci HEAD refs/heads/task/ci <zero>. Tap quet bao trum tap push that; chenh lech chi BLOCK them."
+  - "Fail closed ma 2 kem chan doan khi: SHA khong day du; base hoac head khong co trong checkout; checkout shallow; base khong co hook; khong tao/nap duoc bare repo; bare quang ba sai; khong tim thay sh. Hook BLOCK thi ma 1. Sach thi 0."
+  - "Log ghi hook git:<OID> va sha256:<digest>, base git:<SHA>, head git:<SHA>; khong in gia tri finding."
+  - "Khong dung baseline detect-secrets, khong goi detect-secrets truc tiep, khong sua hook, profile, allowlist, ngoai le. Buoc injection_scan --diff BASE lay ban tools/injection_scan.py tu base; muc canh bao theo TK-0073."
+  - "verify.yml: actions/checkout fetch-depth: 0; truyen BASE_SHA/HEAD_SHA qua env tu su kien pull_request; giu buoc pytest hien co; khong doi trigger sang pull_request_target; permissions contents: read."
+  - "Gioi han ghi trong PR: CI chi chan loi vo y; PR van co the sua runner hoac workflow; thay doi .github/, tools/ci/, tools/hooks/ can review rieng."
+  - "Test fixture (Linux va Windows): PR sach 0; doi ten file co finding lich su 0; secret o commit trung gian roi xoa 1; PR sua hook thanh exit 0 + secret 1; blob trung o head khac 1; PR merge nhanh da co tren remote 1 (push that 0, ghi chenh lech); base khong co 2; base khong co hook 2; shallow 2."
+  - "Bang chung theo DEC-0054 (sha256:, git:); quet tung file commit bang quet_profile_hook.py --file, findings rong."
+inputs:
+  - tools/hooks/pre-push
+  - .github/workflows/verify.yml
+read_also:
+  - DEC-0055
+  - DEC-0051
+line_budget: 250
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_run_checks.py
+done_when:
+  - "9 ca fixture dung ma thoat va ly do tren Windows trong va ngoai venv."
+  - "PR thu tren GitHub (Windows runner): log ghi base/head thuc te, fetch-depth, hook git:/sha256:; ca commit trung gian, thieu ref va PR sua hook cho ket qua dung."
+  - "verify.yml chi doi checkout/env/buoc goi run_checks; diff duoc OWNER duyet 🔒."
+size: "1 session · 3 files"
+depends_on:
+  - TK-0073
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
 ### TK-0056 — B3d2 · `task/`
+
+> **DEC-0055: TK-0056 được thay bằng TK-0073 (scanner, NOTICE, test) và TK-0074 (CI A′, verify.yml); bỏ `tools/ci/secrets_baseline.json`. Không giao TK-0056.**
 
 ```yaml
 schema: 1
@@ -1589,7 +1691,7 @@ done_when:
   - "harness/VERSION = 1.0.5 va khop HARNESS.md (C12)"
 size: "1 session · 5 files"
 depends_on:
-  - TK-0056
+  - TK-0074
 fixes: ""
 log_level: LOOP
 max_loops: 2
