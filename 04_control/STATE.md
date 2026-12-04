@@ -20,13 +20,13 @@ PROFILE: SHORT
 - DEC-0045 | ACTIVE | TK-0044 L03: strict drift verify và đối chứng V2
 - DEC-0044 | ACTIVE | Cấp L06 để sửa E20 và C1 trong TK-0043 R2
 - DEC-0043 | ACTIVE | Soát thẻ: mỗi done_when có phép kiểm đối chiếu được trước khi giao
-- DEC-0042 | ACTIVE | TK-0043: nâng max_loops lên 3 để sửa E40 trong R2, không mở R3
+- DEC-0055 | ACTIVE | Tách TK-0056 thành TK-0073, TK-0074; CI A′; tách O3.4
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- Kế tiếp: P1 soát thẻ TK-0056, TK-0046 và TK-0047, rồi giao TK-0056. TK-0067 xử lý SAME_MODEL trước Đ5-C.
-- Trước O3.4: cài requirements đã ghim và kiểm scanner qua Git sh trên từng máy; OWNER phân loại finding C16 của blob lịch sử và xác nhận phạm vi quét thực tế.
+- Kế tiếp: giao TK-0073 (DEC-0055 thay TK-0056); TK-0074 sau TK-0073 merge và lệnh 🔒 cho verify.yml; soát TK-0046, TK-0047. TK-0067 xử lý SAME_MODEL trước Đ5-C.
+- O3.4 (DEC-0055, không phụ thuộc TK-0073/TK-0074): phân loại finding còn lại, xử lý finding chưa rõ hoặc rủi ro, kiểm scanner qua Git sh từng máy, rồi lệnh bật riêng của OWNER.
 - TK-0046 cần lệnh OWNER 🔒 trước khi mở PR sửa harness/.
-- Chuỗi Bước 3–5: TK-0055 → TK-0043 → TK-0044 → TK-0045 → TK-0056 → TK-0046 → TK-0047 → Bước 4, 5; đồ thị SRC-0003 mục 2
+- Chuỗi Bước 3–5: TK-0055 → TK-0043 → TK-0044 → TK-0045 → TK-0073 → TK-0074 → TK-0046 → TK-0047 → Bước 4, 5; đồ thị SRC-0003 mục 2
 - Câu mở DEC-0036 C1, C2: chờ OWNER
 - Gate chuẩn: tools/gate.py v5 từ checkout origin/main, với --run-verify --run-tools-tests
 ### 5. Never do
