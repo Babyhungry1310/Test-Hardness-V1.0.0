@@ -1,12 +1,14 @@
 TK-0074 R1 L01: Windows, Python 3.14.5, detect-secrets 1.5.0, PYTHONUTF8=1.
 base git:9b372ef8586b419ea547b2cfc8211ceb5fb0ec2e
 product git:89a19f42028c67a68b8fbb93f78b5069bc8316da
-Protected workflow: OWNER approval relayed by Sol in msg_c58eb32965a4; exact diff sha256:8bbba97ca3babbea178375bf9d6397638c5b619eccc40b643fda034322bdf88f; result blob git:998ecaba95083fab3aba692590c271b866578a6c.
+Protected workflow: OWNER approval relayed by Sol in msg_c58eb32965a4; package patch bytes sha256:8bbba97ca3babbea178375bf9d6397638c5b619eccc40b643fda034322bdf88f; result blob git:998ecaba95083fab3aba692590c271b866578a6c. Regenerated git diff base to previous head matched those patch bytes and digest.
 python -m pytest -q --tb=line tools/tests/test_run_checks.py: venv 18 passed, 2 skipped, exit 0, wall 68.612 s; outside venv 18 passed, 2 skipped, exit 0, wall 68.097 s.
 test_sh_absent_from_path_windows: 1 passed, exit 0, 7.07 s; exercises Git sh discovery when absent from PATH.
 Runner command tools/ci/run_checks.py --base BASE --head PRODUCT: exit 0, 10.750 s; checkout shallow=false; pre-push exit 0.
 Base hook git:0856733cec2e31610a2f9ce105cc694b695c57c3 sha256:e5e2daf81230e5ac5a5c1f62bb05afb7a2f44defddf035cbe4f90f8efdb7d996.
 Base scanner git:381be1dba08ec4582270a1c64df049a41cb4ac81 sha256:49612233f58cbfa4441e4fc02b809f95bd0737e48dbd949d9b8a9adb5d02be2f.
-Local missing-base simulation: runner exit 2, reports base absent from checkout.
-Gate and GitHub PR scenarios are tracked in external evidence against exact final SHA. Fork PR behavior remains unverified.
+Local missing-base simulation: runner exit 2, reports base absent from checkout. GitHub missing-ref case required by done_when 2 has not run; OWNER decision on this case is pending, per Sol msg_4c18149c2937.
+GitHub runs are same-repository PRs: product 158 Verify 47348370206 PASS at git:abd640f54918dd9f84197e400e6bfba3ce0ff697; fixture 160 Verify 47348654018 and fixture 159 Verify 47349553279 reached runner and returned exit 1 for the synthetic finding. Fixture 159 used base hook and head marker was absent. The earlier fixture 159 run failed before reaching runner.
+CI log metadata and digests: external scratch/TK-0074/CI_EVIDENCE.txt sha256:86b7c64449821640f69a5dd13c9c8d70f5af25499663d82e54db93d2c69b013c. Evidence refers to previous product-identical head; GitHub verification on the updated evidence head must run separately.
+Fork PR behavior is outside the card acceptance cases and has not been tested.
 CI uses runner and workflow from the PR; changes to workflow, CI runner and hooks require separate review.
