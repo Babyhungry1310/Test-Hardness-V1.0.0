@@ -181,7 +181,7 @@ models:
     capability_source: none
     price_source: none
     availability: confirmed
-    availability_evidence: "ROUTE_CHECKS"
+    availability_evidence: "04_control/MODEL_CATALOG.md#ROUTE_CHECKS"
     updated: "2026-11-24"
   - code: "gpt-6-luna"
     provider: codex
@@ -193,7 +193,7 @@ models:
     capability_source: none
     price_source: none
     availability: confirmed
-    availability_evidence: "ROUTE_CHECKS"
+    availability_evidence: "04_control/MODEL_CATALOG.md#ROUTE_CHECKS"
     updated: "2026-11-24"
   - code: "deepseek-v3"
     provider: deepseek
@@ -229,7 +229,7 @@ models:
     capability_source: none
     price_source: none
     availability: confirmed
-    availability_evidence: "ROUTE_CHECKS"
+    availability_evidence: "04_control/MODEL_CATALOG.md#ROUTE_CHECKS"
     updated: "2026-11-24"
   - code: "grok-build-0.1"
     provider: unverified
