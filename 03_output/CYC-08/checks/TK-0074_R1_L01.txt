@@ -1,0 +1,12 @@
+TK-0074 R1 L01: Windows, Python 3.14.5, detect-secrets 1.5.0, PYTHONUTF8=1.
+base git:9b372ef8586b419ea547b2cfc8211ceb5fb0ec2e
+product git:89a19f42028c67a68b8fbb93f78b5069bc8316da
+Protected workflow: OWNER approval relayed by Sol in msg_c58eb32965a4; exact diff sha256:8bbba97ca3babbea178375bf9d6397638c5b619eccc40b643fda034322bdf88f; result blob git:998ecaba95083fab3aba692590c271b866578a6c.
+python -m pytest -q --tb=line tools/tests/test_run_checks.py: venv 18 passed, 2 skipped, exit 0, wall 68.612 s; outside venv 18 passed, 2 skipped, exit 0, wall 68.097 s.
+test_sh_absent_from_path_windows: 1 passed, exit 0, 7.07 s; exercises Git sh discovery when absent from PATH.
+Runner command tools/ci/run_checks.py --base BASE --head PRODUCT: exit 0, 10.750 s; checkout shallow=false; pre-push exit 0.
+Base hook git:0856733cec2e31610a2f9ce105cc694b695c57c3 sha256:e5e2daf81230e5ac5a5c1f62bb05afb7a2f44defddf035cbe4f90f8efdb7d996.
+Base scanner git:381be1dba08ec4582270a1c64df049a41cb4ac81 sha256:49612233f58cbfa4441e4fc02b809f95bd0737e48dbd949d9b8a9adb5d02be2f.
+Local missing-base simulation: runner exit 2, reports base absent from checkout.
+Gate and GitHub PR scenarios are tracked in external evidence against exact final SHA. Fork PR behavior remains unverified.
+CI uses runner and workflow from the PR; changes to workflow, CI runner and hooks require separate review.
