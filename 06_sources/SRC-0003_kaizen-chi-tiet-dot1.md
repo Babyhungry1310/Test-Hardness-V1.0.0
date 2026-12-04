@@ -148,7 +148,7 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | B1b3 | THÊM | — | `B1b3 \| tasks: TK-0058 \| after: B1b2` | — | Q-E | Đ1 |
 | B3a1 | THÊM | — | `B3a1 \| tasks: TK-0059 \| after: B3a` (giữ) | — | Q-I; Đồ thị B3 | Đ3 |
 | B3a2 | THÊM | — | `B3a2 \| tasks: TK-0055 \| after: B3a1` (giữ) | — | Q-B; Đồ thị B3 | Đ3 |
-| B3d2 | THÊM | — | `B3d2 \| tasks: TK-0056 \| after: B3d` (DEC-0055: tasks TK-0073, TK-0074) | — | Q-C | Đ3 |
+| B3d2 | THÊM | — | `B3d2 \| tasks: TK-0056 \| after: B3d` (DEC-0055: B3d2 = TK-0073; thêm B3d3 = TK-0074 after B3d2; B3e after B3d3) | — | Q-C | Đ3 |
 | Script ghép log model | HOÃN | — | Đợt 2: ghép log phiên Codex + log 9Router, ghi sha256 bản xuất gốc | — | Q-G | Đợt 2 |
 | Relay ghi `model` | HOÃN | — | Đợt 2: sửa relay ghi trường `model` của response vào log usage | — | Q-G | Đợt 2 |
 | TK-0060 | THÊM | — | Cửa sổ thay đổi trước Bước 2: DEC-0033, STATE ghi đè, DSC E44 ACCEPTED, delta SRC-0003, DEC-0018 vào `superseded/` (thẻ đầy đủ) | E44 | DEC-0033 | Đ1 (B1b3a) |
@@ -231,7 +231,7 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | TK-0044 | Đ3 | task/ | T2 | WORKER (đề xuất: cx/gpt-6.1-terra) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W2 | [TK-0043] | B3c | vừa–nặng |
 | TK-0045 | Đ3 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0044] | B3d | nặng |
 | TK-0073 | Đ3 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0045] | B3d2 | vừa |
-| TK-0074 | Đ3 | task/ 🔒 | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0073] | B3d2 | vừa |
+| TK-0074 | Đ3 | task/ 🔒 | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0073] | B3d3 | vừa |
 | TK-0046 | Đ3b | upgrade/ | T2 | WORKER (đề xuất: cx/gpt-6.1-terra) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W2 | [TK-0074] | B3e | vừa |
 | TK-0047 | Đ3-C9 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0046] | B3f | vừa–nặng |
 | TK-0048 | Đ4-A | upgrade/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0047] | B4a | vừa |
@@ -273,8 +273,9 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B3b | tasks: TK-0043 | after: B3a2
     - B3c | tasks: TK-0044 | after: B3b
     - B3d | tasks: TK-0045 | after: B3c, O3.1
-    - B3d2 | tasks: TK-0073, TK-0074 | after: B3d
-    - B3e | tasks: TK-0046 | after: B3d2
+    - B3d2 | tasks: TK-0073 | after: B3d
+    - B3d3 | tasks: TK-0074 | after: B3d2
+    - B3e | tasks: TK-0046 | after: B3d3
     - B3f | tasks: TK-0047 | after: B3e
     - B4a | tasks: TK-0048 | after: B3f
     - B4b | tasks: TK-0049 | after: B4a
@@ -297,7 +298,7 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3a0 --> B3a[B3a TK-0042] --> B3a2[B3a2 TK-0055]
       B3a2 --> B3b[B3b TK-0043] --> B3c[B3c TK-0044] --> B3d[B3d TK-0045]
       O31((O3.1)) --> B3d
-      B3d --> B3d2[B3d2 TK-0073 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
+      B3d --> B3d2[B3d2 TK-0073] --> B3d3[B3d3 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
       B3f --> B4a[B4a TK-0048] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
       B4c --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
 <!-- /code:mermaid -->
