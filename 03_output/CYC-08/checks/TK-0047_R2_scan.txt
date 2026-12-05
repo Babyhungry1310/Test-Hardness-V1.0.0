@@ -1,0 +1,5 @@
+task=TK-0047 R2 L05
+head=git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+scanner=base scan-core-1
+validate=ALLOW; tests=ALLOW; readme=WARN inherited dangerous_git_push_describe
+test_drift_check.py=unchanged vs origin/main

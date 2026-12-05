@@ -1,0 +1,10 @@
+task=TK-0047 R2 L05
+check=done_when.4 pytest inside temporary venv
+venv=temp-venv-redacted
+python=temp-venv-python
+head=git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+command=venv pytest -q --tb=line --color=no test_validate_c9.py test_drift_check.py
+exit=0
+stdout_tail=.............................................                            [100%]
+45 passed in 127.05s (0:02:07)
+result=PASS

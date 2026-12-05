@@ -1,0 +1,6 @@
+task=TK-0047 R2 L05
+check=done_when.4 drift file unchanged vs origin/main
+head=git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+command=git diff --name-only origin/main -- tools/tests/test_drift_check.py
+stdout_empty=True
+result=PASS file identical to origin/main
