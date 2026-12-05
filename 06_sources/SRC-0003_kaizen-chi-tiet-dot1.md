@@ -1713,15 +1713,18 @@ write_scope:
   - tools/README.md
 constraints:
   - "Nhanh task/; touched_protected: no; cuoi Buoc 3 (Q13 YES, DEC-0036 B5); C9 PASS tren main la dieu kien vao TK-0048"
-  - "Task da dong = co dong outcome DONE hoac CANCELLED trong neo TASKS cua 02_work/cycles/CYC-nn.md tren base; ngay lap task = ngay commit dau tien them file 02_work/tasks/**/TK-nnnn.md, tra theo ma, khong dung --follow (--follow do ca ban chep)"
+  - "Task da dong = co dong outcome DONE hoac CANCELLED trong neo TASKS cua 02_work/cycles/CYC-nn.md tren base. Neo hop le: moi marker ANCHOR va END xuat hien dung mot lan, dung rieng mot dong, ANCHOR truoc END; ap dung cho cycle, DEC va PLAN (DEC-0056)"
+  - "Cycle lien quan (DEC-0056): cycle tren base hong neo la lien quan toi TK-X neu (a) chua duong dan TK-X tren base hoac (b) van ban tho co dong khop mau dong dong cua TK-X; khi do moi path cua TK-X la R5. File cycle cua task tren base bi thieu: R5. Ma chi nhac trong ghi chu: khong finding. Task moi chua co tren base: cham nhu task mo"
+  - "Ngay lap task = %cs cua commit them file 02_work/tasks/**/TK-nnnn.md, tra theo ma bang git log --full-history --diff-filter=A, chon commit them la to tien cua moi commit them khac; khong dung --follow (--follow do ca ban chep); xoa roi them lai khong dat lai ngay lap; khong co commit nhu vay thi R5. Ngay them file DEC dung cung quy tac. So ngay lich, khong xet mui gio (DEC-0056)"
   - "R1 task mo: origin va DEC trong constraints phai ACTIVE bay gio (PASS/FAIL)"
   - "R2 task da dong, PR khong dung: khong cham"
   - "R3 task da dong chi doi ten nguyen byte (blob khong doi): cham theo trang thai DEC tai ngay lap; khong ACTIVE luc do thi FAIL; file DEC duoc them sau ngay lap (lich su du) cung FAIL"
   - "R4 task da dong co bat ky thay doi noi dung: CAN KIEM TRA, liet ke truong doi; khong tu PASS"
-  - "R5 thu tu su kien khong xac dinh (dong Status cung ngay, thieu ngay lap, khong thay DEC o decisions/ va superseded/, file DEC co truoc ngay lap nhung chua co dong Status, clone nong): CAN KIEM TRA; rieng task mo khong thay DEC thi FAIL; clone nong khong anh huong task mo va PLAN"
+  - "R5 thu tu su kien khong xac dinh (dong Status cung ngay, thieu ngay lap, khong thay DEC o decisions/ va superseded/, file DEC co truoc ngay lap nhung chua co dong Status, clone nong, cycle lien quan hong neo hoac thieu, file them doc lap tren nhieu nhanh): CAN KIEM TRA; rieng task mo khong thay DEC thi FAIL; clone nong khong anh huong task mo va PLAN"
   - "R6 01_plan/PLAN.md based_on: moi DEC phai ACTIVE bay gio (LEAD luat 21); PLAN co front matter ma thieu hoac rong based_on thi FAIL; PLAN khong co front matter: gioi han da biet, khong cham"
   - "Pham vi: C9 trong TK-0047 kiem R1-R6 doi voi origin, DEC trong constraints va PLAN.md#based_on. C9 PASS chi xac nhan pham vi nay. Kiem cac con tro khac la viec rieng"
   - "Muc CAN KIEM TRA khong tinh la PASS trong ma thoat va dong tong ket (theo harness/exit_codes.json)"
+  - "DEC-0056: R1 (#164) BLOCKED vi gate L02 FAIL G11; Run R2 tren nhanh task/TK-0047-R2 tu main sau PR the; duoc dua lai noi dung R1; khong sua tools/tests/test_drift_check.py; line_budget tinh validate.py, README va test, khong tinh ho so run va evidence; vuot thi dung va bao OWNER"
   - "Test dung repo git tam trong tmp_path, khong dung du lieu that; HARNESS 8.4; khong goi mang"
 inputs:
   - tools/validate.py
@@ -1730,15 +1733,17 @@ inputs:
   - 02_work/cycles/CYC-03.md
 read_also:
   - 04_control/decisions/DEC-0036_ghi-nhan-cua-so-b3.md
+  - 04_control/decisions/DEC-0056_tk0047-c9-r2.md
   - harness/HARNESS.md
 line_budget: 400
 verify: >-
-  python -m pytest -q --tb=line tools/tests/test_validate_c9.py
+  python -m pytest -q --tb=line tools/tests/test_validate_c9.py tools/tests/test_drift_check.py
   && python tools/validate.py --base origin/main --json
 done_when:
-  - "Test T1-T13 cua dac ta C9 (task mo ACTIVE/RETIRED/SUPERSEDED; DONE va CANCELLED khong dung; doi ten nguyen byte truoc/sau ngay RETIRED; sua mot ky tu; doi ten kem sua; cung ngay; thieu lich su git; PLAN based_on RETIRED/ACTIVE; CAN KIEM TRA khong tinh PASS) va A1-A3 (DEC chua co Status tai ngay lap; file DEC them sau ngay lap; clone nong van cham task mo) PASS tren Windows"
+  - "Test T1-T13 cua dac ta C9 (task mo ACTIVE/RETIRED/SUPERSEDED; DONE va CANCELLED khong dung; doi ten nguyen byte truoc/sau ngay RETIRED; sua mot ky tu; doi ten kem sua; cung ngay; thieu lich su git; PLAN based_on RETIRED/ACTIVE; CAN KIEM TRA khong tinh PASS) va A1-A3 (DEC chua co Status tai ngay lap; file DEC them sau ngay lap; clone nong van cham task mo) va ca DEC-0056 (marker thieu, lap, dao, chung dong; cycle cua task hong hoac thieu; doi ten tu cycle hong; dong dong o cycle khac hong; ma chi trong ghi chu khong finding; cycle hong khong lien quan khong finding; xoa roi them lai; ngay khong don dieu; hai nhanh doc lap cung them ma task hoac file DEC) PASS tren Windows"
   - "validate.py --base origin/main tren main tra ma 0 va C9 PASS (L4.0)"
   - "tools/README.md cap nhat muc validate.py (C9)"
+  - "tools/tests/test_drift_check.py khong doi so voi base va PASS tren Windows co va khong venv"
 size: "1 session · 3 files"
 depends_on:
   - TK-0046
