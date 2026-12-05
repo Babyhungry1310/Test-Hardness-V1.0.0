@@ -1,0 +1,6 @@
+task=TK-0047 R1; scanner=base scan-core-1; profile=quet_profile_hook.py, detect-secrets 1.5.0, PYTHONUTF8=1.
+product_profile=all three files valid exit 0 findings empty.
+validate=sha256:1a50364a8959d95dfd63d4db58d65899292e764d1ac8d6b85db96a2be035f170; base scanner ALLOW.
+tests=sha256:df7ddee637e101304173465dade8374f14ec3342a9c8409cc76546dfa5779d07; base scanner ALLOW.
+readme=sha256:576330c8060d32972e23ec9dcbc3f876b9b8ed771f98452c41380fd85061e3eb; one WARN dangerous_git_push_describe present in base and head; gate G5 confirms delta.
+evidence=each run and evidence file scanned by base scanner and hook profile before commit.

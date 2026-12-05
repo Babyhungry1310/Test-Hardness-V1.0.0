@@ -1,0 +1,58 @@
+{
+  "summary": "GATE TK-0047 cc36823ee782..aa3c128fb7f9: KHÔNG ĐẠT · FAIL: G11 · WARN: -",
+  "gate_version": "v5",
+  "base": "cc36823ee7824e7252b503fa9713abadabc99bf6",
+  "head": "aa3c128fb7f940027db0b5b1cdfcfb1ae69536d2",
+  "items": [
+    {
+      "check": "G1",
+      "level": "PASS",
+      "msg": "3 path trong scope; 4 file run/bằng chứng"
+    },
+    {
+      "check": "G2",
+      "level": "PASS",
+      "msg": "4 commit đều của conchonomoconmeo-AIAIAI"
+    },
+    {
+      "check": "G3",
+      "level": "PASS",
+      "msg": "sổ chỉ thêm dòng; Status DEC đúng ngữ pháp"
+    },
+    {
+      "check": "G4",
+      "level": "PASS",
+      "msg": "UTF-8, không BOM, không CRLF, không NUL, không mã ANSI"
+    },
+    {
+      "check": "G5",
+      "level": "PASS",
+      "msg": "scan bằng tools/ của base: không có hit mới; kế thừa: tools/README.md: WARN, kế thừa 1, mới 0"
+    },
+    {
+      "check": "G7",
+      "level": "PASS",
+      "msg": "verify mã 0: ...............................                                          [100%] | 31 passed in 43.34s | {\"status\": \"PASS\", \"c9\": \"PASS\", \"issues\": []}"
+    },
+    {
+      "check": "G9",
+      "level": "PASS",
+      "msg": "run: ['02_work/runs/TK-0047_R1_DONE.md']"
+    },
+    {
+      "check": "G10",
+      "level": "PASS",
+      "msg": "1 file run qua run.schema.json"
+    },
+    {
+      "check": "G8",
+      "level": "PASS",
+      "msg": "nhánh task/TK-0047-R1"
+    },
+    {
+      "check": "G11",
+      "level": "FAIL",
+      "msg": "test hỏng mới 1: ['tools/tests/test_drift_check.py::test_validate_drift_and_readme'] | head: 1 failed, 604 passed, 2 skipped in 567.70s (0:09:27) | base: 574 passed, 2 skipped in 544.21s (0:09:04)"
+    }
+  ]
+}

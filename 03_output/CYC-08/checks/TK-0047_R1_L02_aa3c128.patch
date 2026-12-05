@@ -1,0 +1,57 @@
+commit aa3c128fb7f940027db0b5b1cdfcfb1ae69536d2
+subject TK-0047: record anchor regression evidence
+
+diff --git a/02_work/runs/TK-0047_R1_DONE.md b/02_work/runs/TK-0047_R1_DONE.md
+index b27fb5b..28c16bd 100644
+--- a/02_work/runs/TK-0047_R1_DONE.md
++++ b/02_work/runs/TK-0047_R1_DONE.md
+@@ -6,13 +6,13 @@ outcome: DONE
+ model: "UNKNOWN"
+ branch: task/TK-0047-R1
+ outputs: [tools/validate.py, tools/tests/test_validate_c9.py, tools/README.md]
+-evidence: ["03_output/CYC-08/checks/TK-0047_R1_L01.txt", "03_output/CYC-08/checks/TK-0047_R1_scan.txt"]
++evidence: ["03_output/CYC-08/checks/TK-0047_R1_L01.txt", "03_output/CYC-08/checks/TK-0047_R1_L02.txt", "03_output/CYC-08/checks/TK-0047_R1_scan.txt"]
+ done_check:
+-  - "1 → 03_output/CYC-08/checks/TK-0047_R1_L01.txt"
+-  - "2 → 03_output/CYC-08/checks/TK-0047_R1_L01.txt"
++  - "1 → 03_output/CYC-08/checks/TK-0047_R1_L02.txt"
++  - "2 → 03_output/CYC-08/checks/TK-0047_R1_L02.txt"
+   - "3 → 03_output/CYC-08/checks/TK-0047_R1_L01.txt"
+-loops: ["L01 | PASS | passed=21 failed=0 skipped=0"]
+-deviations: {assumptions: ["L4.0 must be confirmed again on merged main before TK-0048", "PLAN without front matter is outside the current C9 check"], differences: [], unverified: []}
++loops: ["L01 | PASS | passed=21 failed=0 skipped=0", "L02 | PASS | passed=31 failed=0 skipped=0"]
++deviations: {assumptions: ["L4.0 must be confirmed again on merged main before TK-0048", "PLAN without front matter is outside the current C9 check", "Nonmonotonic timestamps tested for linear history; independent multi-parent additions not assessed"], differences: [], unverified: []}
+ escalate: "no"
+ escalation: {spec: "", problem: "", proposal: ""}
+ touched_protected: "no"
+diff --git a/03_output/CYC-08/checks/TK-0047_R1_L02.txt b/03_output/CYC-08/checks/TK-0047_R1_L02.txt
+new file mode 100644
+index 0000000..1b60d7a
+--- /dev/null
++++ b/03_output/CYC-08/checks/TK-0047_R1_L02.txt
+@@ -0,0 +1,12 @@
++task=TK-0047 R1 L02; reviewer identified repeated or reversed C9 anchors.
++base=git:cc36823ee7824e7252b503fa9713abadabc99bf6
++product=git:be725bf440051cd108d1bf1ff9b937292b7e6e0e
++environment=Windows Python 3.14.5 PYTHONUTF8=1
++verify=python -m pytest -q --tb=line tools/tests/test_validate_c9.py; python tools/validate.py --base origin/main --json.
++venv=31 passed, pytest exit 0, validator exit 0, C9 PASS, total 62.071 s.
++outside_venv=31 passed, pytest exit 0, validator exit 0, C9 PASS, total 57.594 s.
++anchors=tests cover duplicate opening, duplicate closing and reversed markers in DEC, PLAN and cycle TASKS; invalid cycle reports R5 and does not classify closed tasks as open. Existing valid anchors and R3 regression pass.
++r3=isolated TK-0018 byte-identical rename: exit 1 with exactly one C9/R3; output sha256:4332eaf17ae32e5980fb8e1b795c460f812e45101055c7c6e987556386a0e200.
++timestamp=nonmonotonic timestamps in linear history were tested; multiple independent additions on merged branches and their chronological ambiguity were not assessed, so no general conclusion is claimed.
++scope=C9 R1-R6; PLAN without front matter remains outside implementation. L4.0 requires confirmation on merged main before TK-0048.
++gate=full gate on final evidence head recorded outside repository.
+diff --git a/03_output/CYC-08/checks/TK-0047_R1_scan.txt b/03_output/CYC-08/checks/TK-0047_R1_scan.txt
+index 5e19e76..d554744 100644
+--- a/03_output/CYC-08/checks/TK-0047_R1_scan.txt
++++ b/03_output/CYC-08/checks/TK-0047_R1_scan.txt
+@@ -1,6 +1,6 @@
+ task=TK-0047 R1; scanner=base scan-core-1; profile=quet_profile_hook.py, detect-secrets 1.5.0, PYTHONUTF8=1.
+ product_profile=all three files valid exit 0 findings empty.
+-validate=sha256:fe48c3003c1a3936a34235594def8991c693e074ef60f05fe3d14d0bade3fc74; base scanner ALLOW.
+-tests=sha256:c76fb751b201635310b142516e4f602d62e96990c05c753a1b2d35e295f8d2d1; base scanner ALLOW.
++validate=sha256:1a50364a8959d95dfd63d4db58d65899292e764d1ac8d6b85db96a2be035f170; base scanner ALLOW.
++tests=sha256:df7ddee637e101304173465dade8374f14ec3342a9c8409cc76546dfa5779d07; base scanner ALLOW.
+ readme=sha256:576330c8060d32972e23ec9dcbc3f876b9b8ed771f98452c41380fd85061e3eb; one WARN dangerous_git_push_describe present in base and head; gate G5 confirms delta.
+ evidence=each run and evidence file scanned by base scanner and hook profile before commit.
