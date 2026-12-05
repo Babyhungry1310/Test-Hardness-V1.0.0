@@ -1,0 +1,2 @@
+task=TK-0047 R2 L03 summary retained; product L05 head git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+note=L03 verify was 43 passed before L05; L05 verify is 45 passed. See L05 evidence files on this head.

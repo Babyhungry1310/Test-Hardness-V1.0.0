@@ -1,0 +1,9 @@
+task=TK-0047 R2 L05
+check=done_when.4 pytest outside project venv (system Python)
+python=system-python-3.14
+head=git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+command=python -m pytest -q --tb=line --color=no tools/tests/test_validate_c9.py tools/tests/test_drift_check.py
+exit=0
+stdout_tail=.............................................                            [100%]
+45 passed in 117.87s (0:01:57)
+result=PASS

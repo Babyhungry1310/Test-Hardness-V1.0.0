@@ -1,0 +1,13 @@
+task=TK-0047 R2 L05
+check=TK-0018 byte-identical rename yields exactly one C9/R3
+method=temp clone only; not committed to PR product tree
+base_for_validate=git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+probe_head=git:4a54d21a3e12 (commit tạm, không lưu)
+command=git mv 02_work/tasks/CYC-03/TK-0018.md 02_work/tasks/CYC-09/TK-0018.md; validate.py --base git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4 --json
+exit=1
+c9=FAIL
+status=FAIL
+r3_count=1
+r3_detail=R3 FAIL DEC-0029 file added on 2026-11-19, after creation day 2026-11-14
+r3_path=02_work/tasks/CYC-09/TK-0018.md
+result=PASS

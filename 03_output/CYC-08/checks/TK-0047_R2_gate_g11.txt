@@ -1,0 +1,7 @@
+task=TK-0047 R2 L05
+gate=PASS on head git:304f6752919391b50f0d75ad218924d96896a9a1 vs base git:59041f9a2613c6cb8010517de6d6b87a8862bc2b
+product_l05=git:f8ab929ad83b969b58028497cfd46ded2bf7f3f4
+command=tools/gate.py --base origin/main --head git:304f6752919391b50f0d75ad218924d96896a9a1 --branch task/TK-0047-R2 --task TK-0047 --limit 14 --run-verify --run-tools-tests --timeout 1800
+json_sha256=sha256:55e522f85fb499255d00492bf04f29cd20455f1f3e97a44dc340d356d1b84bbf
+summary=GATE TK-0047 59041f9a2613..304f67529193: ĐẠT · FAIL: - · WARN: -
+g11=[('G11', 'PASS', 'không có test hỏng mới | head: 16 failed, 600 passed, 2 skipped in 551.94s (0:09:11) | base: 16 failed, 558 passed, 2 sk')]
