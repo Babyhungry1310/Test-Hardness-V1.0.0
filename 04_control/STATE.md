@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0059 | ACTIVE | Cho phép khảo sát A/B hook pre-push song song TK-0048
 - DEC-0058 | ACTIVE | Ghi nhận TK-0047 R2, khép kế hoạch Avoid Blocked, chuyển việc còn mở
 - DEC-0057 | ACTIVE | TK-0047 R2: cấp L05 sửa luật R3 khi Status ghi lùi ngày
 - DEC-0056 | ACTIVE | TK-0047: quy tắc neo TASKS, cycle liên quan và ngày lập; R1 BLOCKED, mở R2
@@ -20,11 +21,11 @@ PROFILE: SHORT
 - DEC-0053 | ACTIVE | Task 2: xử lý finding Hex bằng sửa nội dung, chưa cấp ngoại lệ
 - DEC-0052 | ACTIVE | TK-0070 R1: trần 8 lượt và xác minh patch test ở L04
 - DEC-0051 | ACTIVE | TK-0070: toàn vẹn phép quét hook trước O3.4; C16 tách riêng
-- DEC-0050 | ACTIVE | Thẻ TK-0069 dạng khối cho gate; R1 BLOCKED, mở R2
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - TK-0048 (Bước 4); cổng C9 PASS trên main đã mở (DEC-0058 B1).
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
+- Khảo sát A/B hook pre-push chạy song song, không chặn TK-0048 (DEC-0059).
 - Gate: `tools/gate.py` v5 từ origin/main; WORKER chạy `run_checks.py` trước khi đẩy.
 ### 5. Never do
 - Không xuất PDF.
