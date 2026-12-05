@@ -1,0 +1,9 @@
+task=TK-0047 R1 L02
+base=git:cc36823ee7824e7252b503fa9713abadabc99bf6
+head=git:aa3c128fb7f940027db0b5b1cdfcfb1ae69536d2
+gate=FAIL G11; head 1 failed, 604 passed, 2 skipped; base 574 passed, 2 skipped.
+failed_test=tools/tests/test_drift_check.py::test_validate_drift_and_readme
+raw_json_sha256=sha256:04f9c047f1b0adf63e0e97b3670f85ae9af64eafa9f1d48a66adf157eef32a36
+raw_json_location=external scratch/TK-0047-R1/gate_l02.json; source PR 166 blob also matched digest.
+scan_context=raw JSON profile findings are two Hex at lines 4 and 5; those lines are the base and head identifiers, not disclosed as unverified values.
+result=R1 remains BLOCKED; this metadata does not convert the gate failure to PASS.
