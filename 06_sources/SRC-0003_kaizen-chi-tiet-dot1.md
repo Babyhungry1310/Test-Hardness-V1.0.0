@@ -1725,6 +1725,7 @@ constraints:
   - "Pham vi: C9 trong TK-0047 kiem R1-R6 doi voi origin, DEC trong constraints va PLAN.md#based_on. C9 PASS chi xac nhan pham vi nay. Kiem cac con tro khac la viec rieng"
   - "Muc CAN KIEM TRA khong tinh la PASS trong ma thoat va dong tong ket (theo harness/exit_codes.json)"
   - "DEC-0056: R1 (#164) BLOCKED vi gate L02 FAIL G11; Run R2 tren nhanh task/TK-0047-R2 tu main sau PR the; duoc dua lai noi dung R1; khong sua tools/tests/test_drift_check.py; line_budget tinh validate.py, README va test, khong tinh ho so run va evidence; vuot thi dung va bao OWNER"
+  - "DEC-0057: R2 them dung L05 (max_loops 3) chi de sua R3: khi co ngay lap, ngay them file DEC luon duoc xet truoc trang thai, ke ca khi dong Status ghi lui ngay; them sau ngay lap thi FAIL, khong suy ra duoc (them doc lap tren nhieu nhanh, thieu lich su) thi R5. Them test hoi quy ca Status ghi lui ngay. line_budget 400 giu nguyen. Noi dung L05 do Claude 2 soan, WORKER chep theo sha256"
   - "Test dung repo git tam trong tmp_path, khong dung du lieu that; HARNESS 8.4; khong goi mang"
 inputs:
   - tools/validate.py
@@ -1749,7 +1750,7 @@ depends_on:
   - TK-0046
 fixes: ""
 log_level: LOOP
-max_loops: 2
+max_loops: 3
 ```
 
 ### Bước 3–5 — không thẻ YAML trong P6d (Q-E)
