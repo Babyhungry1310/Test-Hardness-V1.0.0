@@ -1753,6 +1753,59 @@ log_level: LOOP
 max_loops: 3
 ```
 
+### TK-0075 — hook pre-push trả về trong hạn tổng khi lệnh con quá hạn (RSK-0007) · `task/` 🔒
+
+```yaml
+schema: 1
+id: TK-0075
+cycle: CYC-08
+origin: DEC-0062
+assignee: W1
+goal: "Hook pre-push: khi mot lenh con qua han, ke ca khi tien trinh chau con giu pipe tren Windows, hook thoat trong han tong 150 giay, BLOCKED: command timed out ma 1, khong de tien trinh mo coi va don thu muc tam."
+write_scope:
+  - tools/hooks/pre-push
+  - tools/tests/test_hooks_secret.py
+constraints:
+  - "Chi sua cach khoi chay, cho va ngat tien trinh con. Moi loi goi subprocess co han trong hook (run, scan_file, command -v, --version, git config) di qua cung mot ham xu ly qua han."
+  - "Giu nguyen: chan main/tag (vong read cua sh va kiem trong main), dong 'ON_CRASH=block', dong 'PLUGINS = \"...\"' va 'FILTERS = \"...\"' o dau dong, DISABLED, canary, co dong lenh cua scanner, normalize, cach tinh tap blob, quet TUAN TU tung blob. Khong them ngoai le, allowlist, pragma hay quet song song."
+  - "Giu nguyen ten, tham so va vai tro cac ham run, normalize, scan, scan_file. Chuoi python -c ' va def main(): moi chuoi xuat hien dung mot lan. Moi ham, hang so moi dat TRUOC def main():; phan truoc def main(): chi gom import, dinh nghia va gan hang (khung khao sat ngoai repo exec phan nay)."
+  - "Han: dong 'HOOK_TIMEOUT = 120' va 'HOOK_GRACE = 30', moi dong dung mot lan o dau dong; khong con chuoi timeout=120 hay so han viet thang o cho khac. Han tong: tu luc lenh con qua han bat dau den luc tien trinh hook thoat <= HOOK_TIMEOUT + HOOK_GRACE. Qua han lan dau thi hook ket thuc."
+  - "Khi qua han: ngat ca cay tien trinh, gom ca tien trinh chau da mat cha cua sh MSYS, BEN TRONG ham xu ly qua han, truoc khi exception roi ham; moi lan cho sau khi ngat deu co han trong HOOK_GRACE. Loi don thu muc tam hay loi ngat khong duoc che thong bao: stderr phai co 'BLOCKED: command timed out', ma 1, khong bao gio ALLOW."
+  - "Windows: neu gan Job Object (hoac co che tuong duong) that bai thi KHONG BLOCK o duong binh thuong; ghi mot dong canh bao stderr va dung cach ngat du phong. Cam CREATE_BREAKAWAY_FROM_JOB va co cho phep thoat job. Nen khac Windows: nhom tien trinh rieng, ngat ca nhom."
+  - "Chi dung thu vien chuan cua Python va cong cu co san cua Windows/Git. Khong dua vao ps.exe hay sleep.exe cua Git. Than Python nam trong python -c '...' nen khong duoc chua dau nhay don."
+  - "Khong them bien moi truong, git config hay tham so nao de doi han khi chay that. Test rut han bang ham short_hook tren BAN SAO hook trong tmp_path: HOOK_TIMEOUT 120->3, HOOK_GRACE 30->5, timeout=120->3; assert co it nhat mot cho thay han lenh con."
+  - "E20: duoc sua tools/tests/test_hooks_secret.py chi de THEM test, ham phu, va them tham so tuy chon hook=None vao hook_run (None giu nguyen duong dan ROOT/tools/hooks/pre-push). Khong doi assertion, ca hay fixture dang co. Khong sua .github/."
+  - "Lenh gia: detect-secrets gia tra loi --version la 1.5.0 va command -v binh thuong; khi quet thi tao ba tien trinh mang dau nhan dang rieng moi test trong dong lenh: (a) con truc tiep giu stdout va stderr; (b) tach roi qua subshell thoat ngay, giu stdout va stderr; (c) tach roi qua subshell thoat ngay, KHONG giu stdin, stdout, stderr, thu muc lam viec nam ngoai thu muc quet. (a), (b) tu thoat sau toi da 60 giay, (c) sau toi da 90 giay. Moi tien trinh ghi mot file dau khi khoi chay. Test ngat moi tien trinh mang dau trong finally. Khong chua chuoi giong bi mat."
+  - "Ba test moi chi chay tren Windows (os.name != 'nt' thi return, nhu test dang co); assert thoi gian hook <= 20 giay voi ban rut han; test 1 va 2 assert du ba file dau khoi chay (hook qua han truoc khi quet thi test FAIL) va stderr khong co 'WARNING: job object unavailable'; ghi thoi gian do duoc vao run."
+  - "done_when 1 → tools/tests/test_hooks_secret.py::test_pre_push_timeout_returns; doi chung tren hook base do REVIEWER chay (DEC-0062 B2)"
+  - "done_when 2 → tools/tests/test_hooks_secret.py::test_pre_push_timeout_cleans_up"
+  - "done_when 3 → tools/tests/test_hooks_secret.py::test_pre_push_after_timeout"
+  - "done_when 4 → verify (toan file test_hooks_secret.py) + gate G11 (tools/tests) + job Verify tren windows-latest"
+  - "Truoc commit, quet tung file doi bang quet_profile_hook.py voi --file; findings phai rong (DEC-0054). O3.4 giu tat."
+inputs:
+  - tools/hooks/pre-push
+  - tools/tests/test_hooks_secret.py
+read_also:
+  - DEC-0051
+  - DEC-0054
+  - DEC-0061
+  - DEC-0062
+  - RSK-0007
+line_budget: 450
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+done_when:
+  - "Voi ban hook rut han (3 + 5 giay) va lenh gia qua han co hai tien trinh giu pipe (con truc tiep va tach roi) va mot tien trinh tach roi khong giu pipe, hook tren Windows thoat ma 1 trong <= 20 giay, stderr co 'BLOCKED: command timed out'. Cung test chay voi hook base phai FAIL (doi chung do REVIEWER chay)."
+  - "Sau khi hook thoat: khong con tien trinh nao mang dau nhan dang cua lenh gia (liet ke bang Get-CimInstance Win32_Process); khong con thu muc pre-push-scan-* trong TEMP rieng cua test."
+  - "Ngay sau lan qua han, chay hook (ban goc, khong rut han) voi scanner gia binh thuong tren cung repo va TEMP cho ALLOW (ma 0)."
+  - "Moi test dang co trong tools/tests/test_hooks_secret.py giu ket qua nhu base; tools/tests khong co test hong moi (gate G11); job Verify tren windows-latest pass."
+size: "1 session · 2 files"
+depends_on: []
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
 ### Bước 3–5 — không thẻ YAML trong P6d (Q-E)
 
 Chỉ áp **Bảng delta** (và đồ thị batch). Thẻ YAML đủ trường cho TK-0042…TK-0052 / TK-0055/0056/0059 viết ở đầu mỗi Bước, PR `lead/` riêng, sau khi có số đo L1.1.
