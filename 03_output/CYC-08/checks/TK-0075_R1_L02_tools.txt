@@ -1,0 +1,4 @@
+step3: python -m pytest -q tools/tests (venv)
+FAILED tools/tests/test_injection_scan.py::test_diff_mode - AssertionError: a...
+1 failed, 618 passed, 2 skipped in 894.72s (0:14:54)
+FAILED test_injection_scan.py::test_diff_mode: inherited, also fails on origin/main 2e2def4 (outside write_scope).
