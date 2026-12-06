@@ -1,0 +1,14 @@
+head git:675552aee3d4f39ab7d7026241007521316d1d54 base git:86366e14fd12cf41be7c2fae5a9f591841768e7b (Linux)
+--- run_checks.py
+base git:86366e14fd12cf41be7c2fae5a9f591841768e7b head git:675552aee3d4f39ab7d7026241007521316d1d54
+checkout: shallow=false
+tools/hooks/pre-push: git:f278c17722ffd81cd4ad071d6655f5355719e49c sha256:53631ba7d81a06559ff2af9d4386fc09f2b1d8b26e961033ba37ed1fde0bf2ca (tu base)
+pre-push (base) exit 0
+tools/injection_scan.py: git:b3db949df9c916c403991d53326324b3793ee32c sha256:2838526a10b354f5c4bf6460967b488f80eb37d5ebdd125a79593117756f569c (tu base)
+injection_scan: quet 1, WARN 0, bo qua 0 (-), mot phan 0, loi doc 0
+RUN_CHECKS OK
+--- validate --strict --drift --json --branch task/TK-0067-R1 --open-lead 0 (truoc khi them file nay)
+{"status": "WARN", "c9": "PASS", "issues": [{"code": "C2", "path": "02_work/runs/TK-0067_R1_DONE.md", "detail": "missing evidence 03_output/CYC-08/checks/TK-0067_R1_L01_checks.txt"}, {"code": "E20", "path": "tools/tests/test_validate_core.py", "detail": "existing test change not declared in constraints"}]}
+
+--- gate
+GATE TK-0067 86366e14fd12..675552aee3d4: ĐẠT · FAIL: - · WARN: -

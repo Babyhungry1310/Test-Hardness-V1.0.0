@@ -1,0 +1,24 @@
+base: git:86366e14fd12cf41be7c2fae5a9f591841768e7b tools/validate.py (chua sua), tools/tests/test_validate_core.py co 2 test moi
+lenh: python -m pytest -q --tb=no -k rvw_only tools/tests/test_validate_core.py
+FFFFFFFFFFFFFFFF..FFF....                                                [100%]
+=========================== short test summary info ============================
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[MISSING-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[MISSING-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[]-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[]-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[null-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[null-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema["alpha"-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema["alpha"-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[7-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[7-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[""]-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[""]-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[alpha, alpha]-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[alpha, alpha]-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[7]-True-False]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema[[7]-True-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_model_unknown[MISSING-False-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_model_unknown[[]-False-True]
+FAILED tools/tests/test_validate_core.py::test_rvw_only_model_unknown[null-False-True]
+19 failed, 6 passed, 37 deselected in 7.40s

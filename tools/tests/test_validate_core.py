@@ -209,3 +209,27 @@ def test_cli_modes_and_bad_base(repo):
     assert default.returncode == 0 and json.loads(default.stdout)['status'] == 'WARN'
     assert strict.returncode == 1 and json.loads(strict.stdout)['status'] == 'WARN'
     assert error.returncode == 2 and json.loads(error.stdout)['status'] == 'ERROR'
+def rvw_only(repo, worker_models, b3):
+    if b3:
+        p = repo / '04_control/decisions/DEC-0039_quy-tac-van-hanh.md'
+        p.parent.mkdir(parents=True)
+        p.write_text('- 2026-11-28 | ACTIVE\n', encoding='utf-8')
+        (repo / '04_control/STATE.md').write_text('- CYC-08 | BUILD | Kaizen Đợt 1\n', encoding='utf-8')
+    make_run(repo, model='alpha')
+    commit_changes()
+    base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    review = repo / '03_output/CYC-08/checks/RVW-CYC-08.md'
+    review.parent.mkdir(parents=True)
+    body = 'reviewer_model: beta\n' + ('' if worker_models == 'MISSING' else 'worker_models: ' + worker_models + '\n')
+    review.write_text('---\n' + body + '---\n', encoding='utf-8')
+    commit_changes()
+    return [(i['code'], i['detail']) for i in validate.check(base)]
+@pytest.mark.parametrize('b3', [False, True])
+@pytest.mark.parametrize(('worker_models', 'invalid'), [('MISSING', True), ('[]', True), ('null', True), ('"alpha"', True), ('7', True), ('[""]', True), ('[alpha, alpha]', True), ('[7]', True), ('[alpha]', False)])
+def test_rvw_only_worker_models_schema(repo, worker_models, invalid, b3):
+    assert (('C1', 'invalid review record') in rvw_only(repo, worker_models, b3)) == invalid
+@pytest.mark.parametrize(('worker_models', 'b3', 'expected'), [('MISSING', False, True), ('[]', False, True), ('null', False, True), ('"alpha"', False, False), ('[alpha]', False, False), ('MISSING', True, False), ('[]', True, False)])
+def test_rvw_only_model_unknown(repo, worker_models, b3, expected):
+    found = rvw_only(repo, worker_models, b3)
+    assert (('MODEL_UNKNOWN', 'unknown model for worker_models') in found) == expected
+    assert 'SAME_MODEL' not in {code for code, _ in found}
