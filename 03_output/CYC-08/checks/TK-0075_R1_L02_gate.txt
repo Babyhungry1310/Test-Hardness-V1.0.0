@@ -1,0 +1,4 @@
+step4b (v5): python tools/gate.py --base 2e2def4 --head 488a44f --task TK-0075 --branch task/TK-0075-R1 --run-verify --run-tools-tests --timeout 1800
+step4a: run_checks.py --base 2e2def4 --head 488a44f: RUN_CHECKS OK
+GATE TK-0075 2e2def491291..488a44f5b0e3: KHÔNG ĐẠT · FAIL: G10 · WARN: -
+  G10 FAIL: 02_work/runs/TK-0075_R1_DONE.md: ["['Verify windows-latest tren PR #176 head moi chua chay', 'Doi chung B2 (hook base phai FAIL) do REV"]

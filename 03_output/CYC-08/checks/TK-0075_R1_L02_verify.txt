@@ -1,0 +1,4 @@
+step1 (venv): python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+test1 duration (separate run, --durations=0): 5.82s call     tools/tests/test_hooks_secret.py::test_pre_push_timeout_returns
+..........                                                               [100%]
+10 passed in 192.90s (0:03:12)

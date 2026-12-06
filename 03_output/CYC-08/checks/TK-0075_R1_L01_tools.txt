@@ -1,0 +1,5 @@
+step3: python -m pytest -q tools/tests (venv)
+=========================== short test summary info ===========================
+FAILED tools/tests/test_injection_scan.py::test_diff_mode - AssertionError: a...
+1 failed, 618 passed, 2 skipped in 734.89s (0:12:14)
+FAILED test_injection_scan.py::test_diff_mode: fails identically on origin/main 2e2def4 (checked via git archive copy in temp, not write_scope).
