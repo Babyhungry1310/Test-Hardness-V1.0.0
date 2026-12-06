@@ -1,0 +1,4 @@
+step1 (venv): python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+test1 call (separate run, --durations=0): 5.73s
+..........                                                               [100%]
+10 passed in 152.50s (0:02:32)

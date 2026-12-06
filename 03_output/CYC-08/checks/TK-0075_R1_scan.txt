@@ -1,7 +1,7 @@
-scan truoc commit L02 (quet_profile_hook --file: findings rong; tools/scan.py: ALLOW); chi ghi loai va so, khong ghi gia tri
+scan truoc commit L03 (quet_profile_hook --file: findings rong; tools/scan.py: ALLOW); chi ghi loai va so, khong ghi gia tri
 02_work/runs/TK-0075_R1_DONE.md | profile_findings_empty=True | tools/scan.py_ALLOW=True
-03_output/CYC-08/checks/TK-0075_R1_L02_verify.txt | profile_findings_empty=True | tools/scan.py_ALLOW=True
-03_output/CYC-08/checks/TK-0075_R1_L02_sysverify.txt | profile_findings_empty=True | tools/scan.py_ALLOW=True
-03_output/CYC-08/checks/TK-0075_R1_L02_tools.txt | profile_findings_empty=True | tools/scan.py_ALLOW=True
+03_output/CYC-08/checks/TK-0075_R1_L03_verify.txt | profile_findings_empty=True | tools/scan.py_ALLOW=True
+03_output/CYC-08/checks/TK-0075_R1_L03_sysverify.txt | profile_findings_empty=True | tools/scan.py_ALLOW=True
+03_output/CYC-08/checks/TK-0075_R1_L03_tools.txt | profile_findings_empty=True | tools/scan.py_ALLOW=True
 tools/hooks/pre-push | profile_findings_empty=True | tools/scan.py_ALLOW=True
 tools/tests/test_hooks_secret.py | profile_findings_empty=True | tools/scan.py_ALLOW=True
