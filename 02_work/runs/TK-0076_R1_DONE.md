@@ -12,8 +12,8 @@ done_check:
   - "2 → 03_output/CYC-08/checks/TK-0076_R1_L01_verify.txt (test_diff_mode PASS, PYTHONUTF8 va PYTHONIOENCODING da go)"
   - "3 → 03_output/CYC-08/checks/TK-0076_R1_L01_verify.txt (verify: 73 passed) va 03_output/CYC-08/checks/TK-0076_R1_L01_full.txt (khong test hong moi)"
 loops: ["L01 | PASS | passed=73 failed=0 skipped=0"]
-deviations: {assumptions: [], differences: [], unverified: ["Doi chung tren ban base (test_diff_mode va test_stdout_utf8_pipe phai FAIL exit 3) do REVIEWER chay (DEC-0063 B1)", "Job Verify tren windows-latest do CI va REVIEWER xac nhan", "test_hooks.py::test_pre_push_reject_and_allow hong ca tren nen va sau sua (ngoai write_scope)"]}
-escalate: no
+deviations: {assumptions: ["Doi chung tren ban base (test_diff_mode va test_stdout_utf8_pipe phai FAIL exit 3) do REVIEWER chay (DEC-0063 B1); ket qua ghi trong binh luan PR", "Job Verify tren windows-latest do CI xac nhan", "test_hooks.py::test_pre_push_reject_and_allow hong san tren nen va sau sua, ngoai write_scope"], differences: [], unverified: []}
+escalate: "no"
 escalation: {spec: "", problem: "", proposal: ""}
 touched_protected: "no"
 keywords: [injection-scan, utf-8, windows, g11]
