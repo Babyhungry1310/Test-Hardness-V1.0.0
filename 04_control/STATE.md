@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0063 | ACTIVE | Đưa thẻ TK-0076 (G11 Windows) và TK-0067 vào SRC-0003
 - DEC-0062 | ACTIVE | TK-0075: hook pre-push trả về trong hạn tổng khi lệnh con quá hạn (RSK-0007)
 - DEC-0061 | ACTIVE | Đóng khảo sát A/B hook pre-push ở CHƯA KẾT LUẬN, giữ baseline
 - DEC-0060 | ACTIVE | Mở vòng 2 khảo sát A/B hook pre-push bằng gói 2.3 có canh gác
@@ -20,7 +21,6 @@ PROFILE: SHORT
 - DEC-0057 | ACTIVE | TK-0047 R2: cấp L05 sửa luật R3 khi Status ghi lùi ngày
 - DEC-0056 | ACTIVE | TK-0047: quy tắc neo TASKS, cycle liên quan và ngày lập; R1 BLOCKED, mở R2
 - DEC-0055 | ACTIVE | Tách TK-0056 thành TK-0073 và TK-0074; CI A′ không baseline; tách O3.4
-- DEC-0054 | ACTIVE | TK-0072: fixture scan integrity and evidence conventions
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - TK-0048 (Bước 4); cổng C9 PASS trên main đã mở (DEC-0058 B1).
