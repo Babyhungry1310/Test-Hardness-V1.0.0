@@ -2,7 +2,7 @@ PHASE: EXECUTE
 CYCLE: CYC-08
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-06, base đã kiểm @ 8dc0fea)
+## Handover board (updated: 2026-12-06, base đã kiểm @ 92bf45b)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | EXECUTE | Kaizen Đợt 1 | Bước 1–3 DONE (#168); Avoid Blocked khép (DEC-0058)
@@ -11,7 +11,6 @@ PROFILE: SHORT
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
-- RSK-0007 | OPEN | MEDIUM | owner: OWNER | Hook pre-push trên Windows có thể không trả về khi lệnh con hết hạn
 ### 3. Recent decisions
 - DEC-0062 | ACTIVE | TK-0075: hook pre-push trả về trong hạn tổng khi lệnh con quá hạn (RSK-0007)
 - DEC-0061 | ACTIVE | Đóng khảo sát A/B hook pre-push ở CHƯA KẾT LUẬN, giữ baseline
@@ -26,8 +25,8 @@ PROFILE: SHORT
 ### 4. Next action
 - TK-0048 (Bước 4); cổng C9 PASS trên main đã mở (DEC-0058 B1).
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
-- Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline; RSK-0007 còn mở (DEC-0061).
-- TK-0075 (DEC-0062): chờ OWNER merge, ra lệnh 🔒 cho `tools/hooks/pre-push` và giao Run.
+- Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline (DEC-0061).
+- TK-0075 xong (PR #176): hook trả về trong hạn tổng 150 giây; RSK-0007 đóng (DEC-0062 B4). O3.4 vẫn tắt, còn các điều kiện của DEC-0055.
 - Gate: `tools/gate.py` v5 từ origin/main; WORKER chạy `run_checks.py` trước khi đẩy.
 ### 5. Never do
 - Không xuất PDF.
