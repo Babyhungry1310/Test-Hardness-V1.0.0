@@ -2,7 +2,7 @@ PHASE: EXECUTE
 CYCLE: CYC-08
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-06, base đã kiểm @ b69e982)
+## Handover board (updated: 2026-12-06, base đã kiểm @ 86d67c8)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | EXECUTE | Kaizen Đợt 1 | Bước 1–3 DONE (#168); Avoid Blocked khép (DEC-0058)
@@ -13,6 +13,7 @@ PROFILE: SHORT
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 - RSK-0007 | OPEN | MEDIUM | owner: OWNER | Hook pre-push trên Windows có thể không trả về khi lệnh con hết hạn
 ### 3. Recent decisions
+- DEC-0061 | ACTIVE | Đóng khảo sát A/B hook pre-push ở CHƯA KẾT LUẬN, giữ baseline
 - DEC-0060 | ACTIVE | Mở vòng 2 khảo sát A/B hook pre-push bằng gói 2.3 có canh gác
 - DEC-0059 | ACTIVE | Cho phép khảo sát A/B hook pre-push song song TK-0048
 - DEC-0058 | ACTIVE | Ghi nhận TK-0047 R2, khép kế hoạch Avoid Blocked, chuyển việc còn mở
@@ -21,12 +22,11 @@ PROFILE: SHORT
 - DEC-0055 | ACTIVE | Tách TK-0056 thành TK-0073 và TK-0074; CI A′ không baseline; tách O3.4
 - DEC-0054 | ACTIVE | TK-0072: fixture scan integrity and evidence conventions
 - DEC-0053 | ACTIVE | Task 2: xử lý finding Hex bằng sửa nội dung, chưa cấp ngoại lệ
-- DEC-0052 | ACTIVE | TK-0070 R1: trần 8 lượt và xác minh patch test ở L04
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - TK-0048 (Bước 4); cổng C9 PASS trên main đã mở (DEC-0058 B1).
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
-- Khảo sát A/B hook pre-push chạy song song, không chặn TK-0048 (DEC-0059, DEC-0060).
+- Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline; RSK-0007 còn mở (DEC-0061).
 - Gate: `tools/gate.py` v5 từ origin/main; WORKER chạy `run_checks.py` trước khi đẩy.
 ### 5. Never do
 - Không xuất PDF.
