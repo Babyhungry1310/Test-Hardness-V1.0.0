@@ -1,0 +1,3 @@
+step4b (v5): python tools/gate.py --base 2e2def4 --head 590575c --task TK-0075 --branch task/TK-0075-R1 --run-verify --run-tools-tests --timeout 1800
+step4a: run_checks.py --base 2e2def4 --head 75aa83a: RUN_CHECKS OK
+GATE TK-0075 2e2def491291..590575cfc238: ĐẠT · FAIL: - · WARN: -
