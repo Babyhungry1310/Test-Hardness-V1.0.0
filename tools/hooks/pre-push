@@ -15,15 +15,97 @@ do
   esac
 done || exit 1
 printf '%s' "$input" | python -c '
-import hashlib, json, os, pathlib, re, secrets, string, subprocess, sys, tempfile
+import ctypes, hashlib, json, os, pathlib, re, secrets, signal, string, subprocess, sys, tempfile
 os.environ["GIT_TERMINAL_PROMPT"] = "0"
 os.environ["GIT_NO_LAZY_FETCH"] = "1"
 os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
 PLUGINS = "ArtifactoryDetector AWSKeyDetector AzureStorageKeyDetector Base64HighEntropyString BasicAuthDetector CloudantDetector DiscordBotTokenDetector GitHubTokenDetector GitLabTokenDetector HexHighEntropyString IbmCloudIamDetector IbmCosHmacDetector IPPublicDetector JwtTokenDetector KeywordDetector MailchimpDetector NpmDetector OpenAIDetector PrivateKeyDetector PypiTokenDetector SendGridDetector SlackDetector SoftlayerDetector SquareOAuthDetector StripeDetector TelegramBotTokenDetector TwilioKeyDetector".split()
 FILTERS = "is_indirect_reference is_likely_id_string is_not_alphanumeric_string is_potential_uuid is_prefixed_with_dollar_sign is_sequential_string is_templated_secret".split()
 DISABLED = ["detect_secrets.filters.allowlist.is_line_allowlisted"] + ["detect_secrets.filters.heuristic." + name for name in ("is_non_text_file", "is_lock_file", "is_swagger_file")]
+HOOK_TIMEOUT = 120
+HOOK_GRACE = 30
+JOB_WARNED = []
+class BASIC_LIMIT(ctypes.Structure):
+    _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64), ("LimitFlags", ctypes.c_uint32), ("MinimumWorkingSetSize", ctypes.c_size_t), ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", ctypes.c_uint32), ("Affinity", ctypes.c_size_t), ("PriorityClass", ctypes.c_uint32), ("SchedulingClass", ctypes.c_uint32)]
+class IO_COUNTERS(ctypes.Structure):
+    _fields_ = [(name, ctypes.c_uint64) for name in ("ReadOperationCount", "WriteOperationCount", "OtherOperationCount", "ReadTransferCount", "WriteTransferCount", "OtherTransferCount")]
+class EXTENDED_LIMIT(ctypes.Structure):
+    _fields_ = [("BasicLimitInformation", BASIC_LIMIT), ("IoInfo", IO_COUNTERS), ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t), ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+def kernel32():
+    lib = ctypes.WinDLL("kernel32", use_last_error=True)
+    lib.CreateJobObjectW.restype = ctypes.c_void_p
+    lib.CreateJobObjectW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p]
+    lib.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    lib.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.TerminateJobObject.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+    lib.CloseHandle.argtypes = [ctypes.c_void_p]
+    return lib
+def assign_job(process):
+    try:
+        lib = kernel32()
+        job = lib.CreateJobObjectW(None, None)
+        if job:
+            info = EXTENDED_LIMIT()
+            info.BasicLimitInformation.LimitFlags = 0x2000
+            if lib.SetInformationJobObject(job, 9, ctypes.addressof(info), ctypes.sizeof(info)) and lib.AssignProcessToJobObject(job, process._handle):
+                return job
+            lib.CloseHandle(job)
+    except OSError:
+        pass
+    return None
+def job_failed():
+    if not JOB_WARNED:
+        JOB_WARNED.append(True)
+        sys.stderr.write("WARNING: job object unavailable\n")
+        sys.stderr.flush()
+def kill_tree(process, job):
+    if job:
+        kernel32().TerminateJobObject(job, 1)
+    elif os.name == "nt":
+        try:
+            subprocess.Popen(["taskkill", "/T", "/F", "/PID", str(process.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).wait(timeout=HOOK_GRACE)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except OSError:
+            pass
+    try:
+        process.kill()
+    except OSError:
+        pass
+def guarded(args, input=None, **options):
+    if input is not None:
+        options["stdin"] = subprocess.PIPE
+    if os.name != "nt":
+        options["start_new_session"] = True
+    process = subprocess.Popen(args, **options)
+    job = None
+    if os.name == "nt":
+        job = assign_job(process)
+        if job is None:
+            job_failed()
+    try:
+        out, err = process.communicate(input, timeout=HOOK_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        kill_tree(process, job)
+        try:
+            process.communicate(timeout=HOOK_GRACE)
+        except subprocess.TimeoutExpired:
+            pass
+        try:
+            process.wait(timeout=HOOK_GRACE)
+        except subprocess.TimeoutExpired:
+            pass
+        if job:
+            kernel32().CloseHandle(job)
+        raise
+    if job:
+        kernel32().CloseHandle(job)
+    return subprocess.CompletedProcess(args, process.returncode, out, err)
 def run(args, input_data=None):
-    result = subprocess.run(args, input=input_data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    result = guarded(args, input=input_data, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode:
         raise RuntimeError("command failed: " + args[1])
     return result.stdout
@@ -62,7 +144,7 @@ def scan(oid, folder):
     if findings: raise RuntimeError("secret detected")
 def scan_file(filename, folder):
     flags = [item for name in DISABLED for item in ("--disable-filter", name)]
-    result = subprocess.run(["sh", "-c", "exec detect-secrets -v scan --all-files --no-verify \"$@\"", "scanner", *flags, filename], cwd=folder, env=dict(os.environ, PYTHONUTF8="1"), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    result = guarded(["sh", "-c", "exec detect-secrets -v scan --all-files --no-verify \"$@\"", "scanner", *flags, filename], cwd=folder, env=dict(os.environ, PYTHONUTF8="1"), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode: raise RuntimeError("scanner exit " + str(result.returncode))
     messages = result.stderr.decode("utf-8", "replace").splitlines()
     if any(re.search(r"\b(?:WARNING|ERROR|CRITICAL)\b", item) for item in messages): raise RuntimeError("scanner read warning or error")
@@ -89,12 +171,12 @@ def main():
         if not all(re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", value) for value in (local_sha, remote_sha)): raise RuntimeError("invalid object id")
         if local_sha.strip("0"): refs.append(local_sha)
     if not seen: raise RuntimeError("no push refs; scope unknown")
-    if subprocess.run(["sh", "-c", "command -v detect-secrets"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120).returncode: raise RuntimeError("detect-secrets unavailable")
-    version = subprocess.run(["sh", "-c", "exec detect-secrets --version"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    if guarded(["sh", "-c", "command -v detect-secrets"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode: raise RuntimeError("detect-secrets unavailable")
+    version = guarded(["sh", "-c", "exec detect-secrets --version"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if version.returncode or version.stdout.strip() != b"1.5.0": raise RuntimeError("detect-secrets version mismatch")
     if run(["git", "rev-parse", "--is-shallow-repository"]).strip() != b"false": raise RuntimeError("shallow repository")
     if pathlib.Path(os.fsdecode(run(["git", "rev-parse", "--git-path", "info/grafts"]).strip())).exists(): raise RuntimeError("git grafts present")
-    config = subprocess.run(["git", "config", "--get-regexp", r"^(extensions\.partialclone|remote\..*\.promisor)$"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    config = guarded(["git", "config", "--get-regexp", r"^(extensions\.partialclone|remote\..*\.promisor)$"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     entries = [line.lower().split(None, 1) for line in config.stdout.splitlines()]
     if config.returncode not in (0, 1) or any(len(item) != 2 or item[0] == b"extensions.partialclone" or item[1] not in (b"false", b"no", b"0") for item in entries): raise RuntimeError("partial clone or config error")
     remote = run(["git", "ls-remote", "--heads", "--", sys.argv[2]]).decode("ascii").splitlines()

@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import sys
 import sysconfig
+import time
+import uuid
 from pathlib import Path
 from ruamel.yaml import YAML
 ROOT = Path(__file__).resolve().parents[2]
@@ -108,7 +110,7 @@ def missing_path_ok(sh, repo, env):
     if not shutil.which('python', path=env['PATH']) or shutil.which('detect-secrets', path=env['PATH']): return False
     p = subprocess.run([str(sh), '-c', 'python --version >/dev/null 2>&1 && ! command -v detect-secrets >/dev/null 2>&1'], cwd=repo, env=env, capture_output=True)
     return p.returncode == 0
-def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None, no_cat=False):
+def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None, no_cat=False, hook=None):
     sh = shell_path(); bin_dir = tmp_path / ('mini/usr/bin' if no_cat else 'bin'); bin_dir.mkdir(parents=True, exist_ok=True); (tmp_path / 'mini/tmp').mkdir(parents=True, exist_ok=True) if no_cat else None
     python_dir = Path(sys.executable).parent
     if mode == 'missing':
@@ -130,7 +132,7 @@ def hook_run(tmp_path, mode, repo, remote, refs, profile, temp=None, no_cat=Fals
         contaminated = dict(env, PATH=env['PATH'] + os.pathsep + sysconfig.get_path('scripts'))
         assert not missing_path_ok(sh, repo, contaminated)
         assert missing_path_ok(sh, repo, env)
-    return subprocess.run([str(sh), str(ROOT / 'tools/hooks/pre-push')] + ([] if remote is None else ['origin', str(remote)]), input=refs, text=True, capture_output=True, env=env, cwd=repo)
+    return subprocess.run([str(sh), str(hook or ROOT / 'tools/hooks/pre-push')] + ([] if remote is None else ['origin', str(remote)]), input=refs, text=True, capture_output=True, env=env, cwd=repo)
 def ref_line(local, remote, target='refs/heads/task/test'):
     return f'refs/heads/task/test {local} {target} {remote}\n'
 def test_pre_push_without_cat(tmp_path):
@@ -257,3 +259,95 @@ def test_requirements_and_readme():
     assert 'pin_missing' in requirements_errors(re.sub(r'(?m)^detect-secrets==[^\n]+$', 'detect-secrets', req), doc)
     assert 'instructions_missing' in requirements_errors(req, doc.replace('O3.4', ''))
     assert 'instructions_missing' in requirements_errors(req, '## O3.4\nTK-0056 core.hooksPath pip install -r tools/requirements.txt detect-secrets --version')
+def short_hook(tmp_path):
+    text = (ROOT / 'tools/hooks/pre-push').read_text(encoding='utf-8')
+    short = text.replace('HOOK_TIMEOUT = 120', 'HOOK_TIMEOUT = 3').replace('HOOK_GRACE = 30', 'HOOK_GRACE = 5').replace('timeout=120', 'timeout=3')
+    assert 'HOOK_TIMEOUT = 3' in short and 'HOOK_GRACE = 5' in short
+    path = tmp_path / 'pre-push-short'
+    path.write_text(short, encoding='utf-8', newline='\n')
+    return path
+def hang_driver(tmp_path):
+    path = tmp_path / 'hang_driver.py'
+    path.write_text('import pathlib, sys, time\npathlib.Path(sys.argv[1]).write_text("started", encoding="utf-8")\ntime.sleep(float(sys.argv[2]))\n', encoding='utf-8', newline='\n')
+    return path.as_posix()
+def hang_stub(tmp_path, token):
+    py = Path(sys.executable).as_posix()
+    driver = hang_driver(tmp_path)
+    outside = tmp_path / 'outside'
+    outside.mkdir(exist_ok=True)
+    mark = {name: (tmp_path / ('mark-' + name + '.txt')).as_posix() for name in 'abc'}
+    return ('#!/bin/sh\n'
+        'if [ "$1" = "--version" ]; then echo 1.5.0; exit 0; fi\n'
+        f'( cd "{outside.as_posix()}"; "{py}" "{driver}" "{mark["c"]}" 90 {token}-c <&- >/dev/null 2>&1 & )\n'
+        f'( "{py}" "{driver}" "{mark["b"]}" 60 {token}-b & )\n'
+        f'"{py}" "{driver}" "{mark["a"]}" 60 {token}-a\n')
+def hook_hang_run(tmp_path, token, repo, remote, refs, hook, temp):
+    sh = shell_path()
+    bin_dir = tmp_path / 'bin'
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    stub = bin_dir / 'detect-secrets'
+    stub.write_text(hang_stub(tmp_path, token), encoding='utf-8', newline='\n')
+    stub.chmod(0o755)
+    git_root = Path(shutil.which('git')).resolve().parent.parent
+    env = os.environ.copy()
+    env['PATH'] = os.pathsep.join([str(bin_dir), str(Path(sys.executable).parent), str(Path(shutil.which('git')).resolve().parent), str(sh.parent), str(git_root / 'usr/bin')])
+    env.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
+    return subprocess.run([str(sh), str(hook), 'origin', str(remote)], input=refs, text=True, capture_output=True, env=env, cwd=repo)
+def outgoing_repo(tmp_path):
+    repo = tmp_path / 'repo'; repo.mkdir(); remote = tmp_path / 'remote.git'; remote.mkdir()
+    git(repo, 'init', '-q'); git(repo, 'config', 'user.name', 'fixture'); git(repo, 'config', 'user.email', 'fixture@localhost'); git(remote, 'init', '--bare', '-q')
+    (repo / 'base.txt').write_text('base', encoding='utf-8'); git(repo, 'add', '--', 'base.txt'); git(repo, 'commit', '-qm', 'base'); git(repo, 'push', str(remote), 'HEAD:refs/heads/baseline')
+    (repo / 'new.txt').write_text('new safe content', encoding='utf-8'); git(repo, 'add', '--', 'new.txt'); git(repo, 'commit', '-qm', 'new')
+    return repo, remote, ref_line(git(repo, 'rev-parse', 'HEAD'), '0' * 40)
+def marked_pids(token):
+    script = 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:TK_TOKEN) } | ForEach-Object { $_.ProcessId }'
+    out = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', script], capture_output=True, text=True, env=dict(os.environ, TK_TOKEN=token)).stdout
+    return [int(item) for item in out.split()]
+def kill_marked(token):
+    for pid in marked_pids(token):
+        subprocess.run(['taskkill', '/F', '/T', '/PID', str(pid)], capture_output=True)
+def test_pre_push_timeout_returns(tmp_path):
+    if os.name != 'nt': return
+    token = 'tk0075' + uuid.uuid4().hex
+    repo, remote, refs = outgoing_repo(tmp_path)
+    temp = tmp_path / 'temp'; temp.mkdir()
+    try:
+        start = time.monotonic()
+        p = hook_hang_run(tmp_path, token, repo, remote, refs, short_hook(tmp_path), temp)
+        elapsed = time.monotonic() - start
+        assert elapsed <= 20
+        assert p.returncode == 1 and 'BLOCKED: command timed out' in p.stderr
+        assert 'WARNING: job object unavailable' not in p.stderr
+        assert all((tmp_path / ('mark-' + name + '.txt')).is_file() for name in 'abc')
+    finally:
+        kill_marked(token)
+def test_pre_push_timeout_cleans_up(tmp_path):
+    if os.name != 'nt': return
+    token = 'tk0075' + uuid.uuid4().hex
+    repo, remote, refs = outgoing_repo(tmp_path)
+    temp = tmp_path / 'temp'; temp.mkdir()
+    try:
+        p = hook_hang_run(tmp_path, token, repo, remote, refs, short_hook(tmp_path), temp)
+        assert p.returncode == 1 and 'BLOCKED: command timed out' in p.stderr
+        assert 'WARNING: job object unavailable' not in p.stderr
+        assert all((tmp_path / ('mark-' + name + '.txt')).is_file() for name in 'abc')
+        deadline = time.monotonic() + 10
+        while marked_pids(token) and time.monotonic() < deadline:
+            time.sleep(0.5)
+        assert marked_pids(token) == []
+        assert list(temp.glob('pre-push-scan-*')) == []
+    finally:
+        kill_marked(token)
+def test_pre_push_after_timeout(tmp_path):
+    if os.name != 'nt': return
+    token = 'tk0075' + uuid.uuid4().hex
+    repo, remote, refs = outgoing_repo(tmp_path)
+    temp = tmp_path / 'temp'; temp.mkdir()
+    try:
+        p = hook_hang_run(tmp_path, token, repo, remote, refs, short_hook(tmp_path), temp)
+        assert p.returncode == 1 and 'BLOCKED: command timed out' in p.stderr
+    finally:
+        kill_marked(token)
+    profile = scanner_profile(tmp_path)
+    after = hook_run(tmp_path / 'after', 'clean', repo, remote, refs, profile, temp=temp)
+    assert after.returncode == 0 and 'BLOCKED' not in after.stderr
