@@ -1,0 +1,6 @@
+TK-0076 R1 L01 toan bo tools/tests (sau sua)
+lenh: python -m pytest -q --tb=line tools/tests (PYTHONUTF8, PYTHONIOENCODING da go)
+dong cuoi: 1 failed, 619 passed, 2 skipped in 722.64s
+test hong:
+FAILED tools/tests/test_hooks.py::test_pre_push_reject_and_allow (cung tap hong voi nen; khong co test hong moi)
+test_diff_mode: khong hong nua

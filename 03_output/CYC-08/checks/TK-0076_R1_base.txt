@@ -1,0 +1,6 @@
+TK-0076 R1 do nen tren base 234eaae37ae4c5fd3233eace96ae3024553b6aab (truoc khi sua)
+lenh: python -m pytest -q --tb=line tools/tests (PYTHONUTF8, PYTHONIOENCODING da go)
+dong cuoi: 2 failed, 617 passed, 2 skipped in 723.51s
+test hong:
+FAILED tools/tests/test_hooks.py::test_pre_push_reject_and_allow
+FAILED tools/tests/test_injection_scan.py::test_diff_mode
