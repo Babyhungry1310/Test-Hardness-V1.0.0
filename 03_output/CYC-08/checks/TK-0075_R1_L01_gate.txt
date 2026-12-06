@@ -1,0 +1,3 @@
+step4b: python tools/gate.py --base 2e2def4 --head b9f5771 --task TK-0075 --branch task/TK-0075-R1 --run-tools-tests --timeout 1800
+GATE TK-0075 2e2def491291..b9f577144afd: KHÔNG ĐẠT · FAIL: G9 · WARN: -
+  G9 FAIL: nhánh task/ không có file run 02_work/runs/TK-0075_Rn_<OUTCOME>.md (WORKER luật 4, 10)

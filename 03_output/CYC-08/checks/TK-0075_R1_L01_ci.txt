@@ -1,0 +1,9 @@
+step4a: python tools/ci/run_checks.py --base 2e2def4 --head b9f5771 (venv, PATH Git usr/bin)
+base git:2e2def491291a6ade538203257468113eb5890ab head git:b9f577144afd4e130a9509c532272519a3d6e5c2
+checkout: shallow=false
+tools/hooks/pre-push: git:0856733cec2e31610a2f9ce105cc694b695c57c3 sha256:e5e2daf81230e5ac5a5c1f62bb05afb7a2f44defddf035cbe4f90f8efdb7d996 (tu base)
+pre-push (base) exit 0
+tools/injection_scan.py: git:381be1dba08ec4582270a1c64df049a41cb4ac81 sha256:49612233f58cbfa4441e4fc02b809f95bd0737e48dbd949d9b8a9adb5d02be2f (tu base)
+injection_scan: khong co file .md thay doi
+RUN_CHECKS OK
+exit=0
