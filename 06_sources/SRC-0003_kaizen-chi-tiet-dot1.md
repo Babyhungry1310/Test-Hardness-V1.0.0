@@ -1821,10 +1821,10 @@ write_scope:
 constraints:
   - "Chan doan da do tren Windows (Python 3.12.10, locale cp1252, stdout la pipe: sys.stdout.encoding cp1252, utf8_mode 0): test_diff_mode loi o dong 147 (json.loads dau ra rong) vi injection_scan.py thoat ma 3 voi stderr 'loi khong ro: UnicodeEncodeError' khi in ten tep 'tài liệu đã xét.md' bang json.dumps(ensure_ascii=False). Day la loi san pham; run_checks.py che loi nay bang PYTHONUTF8=1 va PYTHONIOENCODING=utf-8 trong injection_step."
   - "tools/injection_scan.py: duoc sua chi de them o dau def main(argv=None): hai lenh sys.stdout.reconfigure(encoding='utf-8') va sys.stderr.reconfigure(encoding='utf-8') (bo qua neu luong khong co reconfigure); khong doi RULES, DRULES, PATTERNS, ALLOWLIST, ma thoat, dinh dang dau ra va ensure_ascii."
-  - "tools/tests/test_injection_scan.py: duoc sua ham run() chi de them encoding='utf-8' vao subprocess.run va truyen env bo hai bien PYTHONUTF8 va PYTHONIOENCODING (copy os.environ roi pop); duoc them test moi; khong doi assertion, ca hay fixture dang co. Khong dat PYTHONUTF8 trong test."
-  - "Test moi test_stdout_utf8_pipe: tao tep co ten 'tài liệu đã xét.md' (viet bang ma Unicode trong Python) chua mot ca duong (dung POS['P30']), chay run(tmp_path, '--file', ten, '--json') va assert ma 0 va path trong JSON dung bang ten. Chay duoc tren moi he dieu hanh."
-  - "Khong sua tools/ci/run_checks.py va .github/ (viec go bo PYTHONUTF8 trong injection_step, neu can, thuoc the khac)."
-  - "Doi chung (DEC-0045): REVIEWER chay test_diff_mode va test_stdout_utf8_pipe tren Windows voi tools/injection_scan.py thay bang ban base; ca hai PHAI FAIL (exit 3); ghi ly do FAIL."
+  - "tools/tests/test_injection_scan.py: duoc sua ham run() chi de them encoding='utf-8' vao subprocess.run, them tham so tuy chon env=None, va khi env la None thi truyen ban sao os.environ da bo hai bien PYTHONUTF8 va PYTHONIOENCODING; duoc them test moi; khong doi assertion, ca hay fixture dang co. Khong dat PYTHONUTF8 trong test."
+  - "Test moi test_stdout_utf8_pipe: tao tep co ten 'tài liệu đã xét.md' (viet bang ma Unicode trong Python) chua mot ca duong (dung POS['P30']); goi run(tmp_path, '--file', ten, '--json', env=e) voi e la ban sao os.environ da bo PYTHONUTF8 va dat PYTHONIOENCODING=cp1252 (bat ky he dieu hanh nao, de ep luong cua tien trinh con ve cp1252); assert ma 0 va path trong JSON dung bang ten. Tren ban base tien trinh con thoat ma 3 o moi he dieu hanh."
+  - "Khong sua tools/ci/run_checks.py va .github/ (viec go bo PYTHONUTF8 trong injection_step, neu can, thuoc the khac). Ten tep khong phai UTF-8 hop le (os.fsdecode, Linux) nam ngoai pham vi the nay; reconfigure giu errors mac dinh."
+  - "Doi chung (DEC-0045): REVIEWER chay test_diff_mode va test_stdout_utf8_pipe tren Windows voi tools/injection_scan.py thay bang ban base; ca hai PHAI FAIL (exit 3); ghi ly do FAIL. Ngoai ra job Verify tren windows-latest phai pass (do REVIEWER va CI xac nhan, khong phai bang chung cua WORKER)."
   - "Truoc commit, quet tung file doi bang quet_profile_hook.py voi --file; findings phai rong (DEC-0054). O3.4 giu tat."
 inputs:
   - tools/injection_scan.py
@@ -1837,9 +1837,8 @@ verify: >-
   python -m pytest -q --tb=line tools/tests/test_injection_scan.py
 done_when:
   - "tools/tests/test_injection_scan.py::test_stdout_utf8_pipe"
-  - "tools/tests/test_injection_scan.py::test_diff_mode dat tren Windows khi PYTHONUTF8 va PYTHONIOENCODING khong dat trong moi truong chay pytest"
-  - "Doi chung: hai test tren FAIL voi tools/injection_scan.py base (do REVIEWER chay tren Windows); ghi vao run"
-  - "Moi test dang co trong tools/tests/test_injection_scan.py giu ket qua nhu base; gate G11 khong co test hong moi; job Verify tren windows-latest pass."
+  - "tools/tests/test_injection_scan.py::test_diff_mode dat khi PYTHONUTF8 va PYTHONIOENCODING khong dat trong moi truong chay pytest"
+  - "Moi test dang co trong tools/tests/test_injection_scan.py giu ket qua nhu base (lenh verify xanh)."
 size: "1 session · 2 files"
 depends_on: []
 fixes: ""
@@ -1855,17 +1854,17 @@ id: TK-0067
 cycle: CYC-08
 origin: DEC-0044
 assignee: W1
-goal: "tools/validate.py: voi PR chi co RVW (khong co run trong diff), RVW thieu hoac rong worker_models bao C1 'invalid review record'; ngoai ngoai le B3, danh sach worker_models thieu hoac rong bao MODEL_UNKNOWN du run worker nam o base."
+goal: "tools/validate.py: voi RVW co trong diff, worker_models thieu, rong, sai kieu hoac trung lap bao C1 'invalid review record' (ke ca trong ngoai le B3); ngoai ngoai le B3, worker_models thieu hoac rong con bao MODEL_UNKNOWN du run worker nam o base."
 write_scope:
   - tools/validate.py
   - tools/tests/test_validate_core.py
 constraints:
-  - "Doc dung doan tools/validate.py tu dong 'reviews = [' den het ham check (khoang dong 171 den 192 tai base git:25b11fbe) va cac test lien quan trong tools/tests/test_validate_core.py (test_dec0039_b3_model_unknown_is_not_a_failure, test_b3_not_applied_outside_scope_or_after_supersession, ham parametrize SAME_MODEL/MODEL_UNKNOWN). Khong doc toan file."
-  - "Hien tai MODEL_UNKNOWN chi duyet worker tu run trong diff va tu worker_models; khi RVW khong co worker_models thi danh sach worker rong va khong bao gi. Sua: neu worker_models cua RVW khong phai danh sach khong rong gom chuoi khong rong thi bao C1 'invalid review record' (theo harness/schemas/review.schema.json: worker_models la mang minItems 1, uniqueItems, phan tu chuoi khong rong); danh sach hop le thi khong bao ma nay."
-  - "Ngoai ngoai le B3 (bien exception hien co, DEC-0039 B3): RVW thieu hoac rong worker_models cung bao MODEL_UNKNOWN voi chi tiet 'unknown model for worker_models', ke ca khi run worker o base va khong co trong diff; RVW co worker_models hop le va reviewer_model hop le, khac nhau, thi KHONG bao MODEL_UNKNOWN. Trong ngoai le B3 giu nguyen hanh vi hien co (khong bao MODEL_UNKNOWN)."
+  - "Doc dung doan tools/validate.py tu dong 'reviews = [' den het ham check (khoang dong 171 den 192 tai base git:25b11fbe) cung ham record() (khoang dong 29 den 37) va model_codes() (khoang dong 60 den 67), va cac test lien quan trong tools/tests/test_validate_core.py (test_dec0039_b3_model_unknown_is_not_a_failure, test_b3_not_applied_outside_scope_or_after_supersession, ham parametrize SAME_MODEL/MODEL_UNKNOWN). Khong doc toan file."
+  - "Hien tai dong 181 duyet review.get('worker_models', []) khong kiem kieu: gia tri null hoac so lam validate thoat loi, chuoi duoc duyet tung ky tu, va khi thieu thi danh sach worker rong nen khong bao gi. Sua: KIEM KIEU TRUOC khi duyet. worker_models cua RVW khong phai danh sach khong rong, khong gom chuoi khong rong, hoac co phan tu trung nhau thi bao C1 'invalid review record' (theo harness/schemas/review.schema.json: minItems 1, uniqueItems, phan tu chuoi khong rong) va khong duyet danh sach do. Quy tac C1 nay ap dung o MOI truong hop, ke ca trong ngoai le B3 (task file TK-0067 done_when 1 khong dieu kien); danh sach hop le thi khong bao ma nay."
+  - "Ngoai ngoai le B3 (bien exception hien co, DEC-0039 B3): RVW thieu hoac rong worker_models cung bao MODEL_UNKNOWN voi chi tiet 'unknown model for worker_models', ke ca khi run worker o base va khong co trong diff; RVW co worker_models hop le va reviewer_model hop le, khac nhau, thi KHONG bao MODEL_UNKNOWN. Trong ngoai le B3 giu nguyen hanh vi MODEL_UNKNOWN hien co (khong bao MODEL_UNKNOWN); chi them C1 theo rule tren."
   - "Giu nguyen ma, thong diep va dieu kien hien co cua C1 (review limit exceeded), SAME_MODEL, MODEL_UNKNOWN cho cac truong hop khac; khong doi cach tinh limit ba RVW moi chu ky; khong them ma loi moi."
-  - "tools/tests/test_validate_core.py: duoc sua de them test moi; duoc sua helper cua test chi khi can them tham so tuy chon; khong doi assertion dang co."
-  - "Doi chung (DEC-0045): chay hai test moi tren tools/validate.py base, ca hai PHAI FAIL; ghi vao run."
+  - "tools/tests/test_validate_core.py: duoc sua de them test moi; duoc sua helper cua test chi khi can them tham so tuy chon; khong doi assertion dang co. Hai test moi phai neu ro cac ca: thieu, danh sach rong, null, chuoi, so, phan tu rong, phan tu trung, danh sach hop le, va ca trong ngoai le B3."
+  - "Doi chung (DEC-0045): chay hai test moi tren tools/validate.py base, ca hai PHAI FAIL; ghi vao run. Sau khi sua, chay them 'python tools/validate.py --strict --drift --json --branch <nhanh Run> --open-lead 0' va ghi ket qua vao run; khong co loi moi so voi base."
   - "Truoc commit, quet tung file doi bang quet_profile_hook.py voi --file; findings phai rong (DEC-0054). O3.4 giu tat."
 inputs:
   - harness/schemas/review.schema.json
@@ -1878,12 +1877,10 @@ read_also:
   - DEC-0063
 line_budget: 150
 verify: >-
-  python -m pytest -q --tb=line tools/tests/test_validate_core.py ; python tools/validate.py --strict --drift --json --branch task/TK-0067-R1 --open-lead 0
+  python -m pytest -q --tb=line tools/tests/test_validate_core.py
 done_when:
-  - "tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema (RVW thieu, rong hoac sai kieu worker_models bao C1 'invalid review record'; danh sach hop le khong bao)"
-  - "tools/tests/test_validate_core.py::test_rvw_only_model_unknown (ngoai B3: thieu hoac rong bao MODEL_UNKNOWN du run o base; hai model khac nhau da xac minh khong bao; trong B3 rieng khong bao)"
-  - "Doi chung: hai test tren FAIL voi tools/validate.py base; ghi vao run."
-  - "Moi test dang co trong tools/tests/test_validate_core.py giu ket qua nhu base; validate.py --strict --drift o head khong co loi moi."
+  - "tools/tests/test_validate_core.py::test_rvw_only_worker_models_schema (RVW thieu, rong, sai kieu, phan tu rong hoac trung worker_models bao C1 'invalid review record'; danh sach hop le khong bao)"
+  - "tools/tests/test_validate_core.py::test_rvw_only_model_unknown (ngoai B3: thieu hoac rong bao MODEL_UNKNOWN du run o base; hai model khac nhau da xac minh khong bao; trong B3 khong bao MODEL_UNKNOWN)"
 size: "1 session · 2 files"
 depends_on: [TK-0043]
 fixes: TK-0043
