@@ -26,7 +26,8 @@ keywords: [o3.4, pre-push, classification, windows, group-p, evidence-files]
 | A5 | Xác minh nhóm P (chỉ đọc, không mạng): chỉ mục 7060 digest từ 9 gốc cục bộ và 1220 blob của clone (mọi ref); 4 tệp lớn hơn 200 MB bỏ qua. Kết quả: 4 finding có nguồn cục bộ (SHA-256 khớp tệp ngoài repo); 12 digest có nhãn kiểu `sha256` mà tệp nguồn không còn; 7 OID 40 hex (trong đầu ra pytest của TK-0025 và JSON cổng của TK-0040, không có trong clone). Không mục nào có nhãn gợi ý token, key, secret hay password. LEAD đã đọc ngữ cảnh công khai của hai mục không nhãn: một phần tử của mảng `merged` và một giá trị trong dòng `At index 1 diff` của pytest, đều là OID của repo tạm của test. | `xac_minh_P.json` `sha256:dffeba08ea06d0a52e883be707cacd41c5437f4b0e07ca5702543e5721ae4e02`, `XAC_MINH_P.md` `sha256:174a3d204e8f3160f23ab9a0f9f943f0b2eaa710516fda7cbe1e2e77862ceedc`, script `sha256:1df748b490e064d655b067d939c655d6b84809e2ca8bda6fc739c0818024a762`, ngoài repo |
 | A6 | Phiếu máy B9 mới có một máy (Windows, nêu ở A3), kèm `pytest tools/tests/test_hooks_secret.py` 10 passed trong worktree sạch. Chưa có máy tác tử khác; chưa chạy Linux ở rev hiện tại. | Báo cáo A3 |
 | A7 | Danh sách 33 blob BLOCK (lớp, blob, đường dẫn, số finding) ở bảng A7 ngay dưới bảng này. | `phan_loai_o34_win.json` |
-| A8 | CI A′ (`tools/ci/run_checks.py`, hook lấy từ base) đã chặn trên PR trường hợp sửa một trong 33 tệp (blob mới vẫn chứa chuỗi hex). Bật O3.4 chỉ đưa việc chặn đó xuống máy cục bộ, không thêm trường hợp chặn mới. | Tư vấn Opus lượt 10; `tools/ci/run_checks.py` |
+| A8 | CI A′ (`tools/ci/run_checks.py`, hook lấy từ base) đã chặn trên PR trường hợp sửa một trong 33 tệp (blob mới vẫn chứa chuỗi hex). Bật O3.4 chỉ đưa việc chặn đó xuống máy cục bộ, không thêm trường hợp chặn mới. | `tools/ci/run_checks.py`; chưa thử trên PR thật |
+| A9 | Khuyến nghị chốt C1 (DEC-0036) trước khi bật O3.4: LEAD đề xuất như điều kiện bổ sung, chưa nằm trong DEC-0055 mục 5 hay DEC-0062 B5; OWNER quyết. | LEAD đề xuất |
 
 Bảng A7:
 
@@ -79,10 +80,10 @@ Bảng A7:
 | B1 | Ghi nhận kết quả A3 và A4: tập BLOCK trên Windows với hook TK-0075 bằng tập đã phân loại ở bản v2; không blob nào vào hoặc rời tập. | Ghi nhận |
 | B2 | Lớp X (19 blob) và TX (1 blob): dương tính giả đã xác minh, giữ nguyên theo DEC-0054 mục 3. | LEAD đề xuất; OWNER chốt khi merge PR này |
 | B3 | Nhóm P (13 blob, 23 finding) chấp nhận theo từng mục ở bảng B7 với đánh giá: 4 digest có nguồn truy được ngoài repo; 12 digest có nhãn kiểu `sha256` không truy được nguồn (tệp nguồn không còn); 7 OID repo tạm hoặc head cũ, đánh giá theo ngữ cảnh. Không tra GitHub. Mỗi mục có OID blob, đường dẫn, dòng, nhãn và đánh giá ở B7. Mục mới có nhãn gợi ý token, key, secret hay không khớp khuôn digest hex 64 hoặc OID hex 40 thì không được chấp nhận theo lô mà phải xác minh riêng. | LEAD đề xuất; OWNER chốt khi merge PR này |
-| B4 | Quy tắc sửa 33 tệp ở A7: bằng chứng đã merge không được sửa; riêng `tools/tests/data/freeze_manifest.json` (TX) khi buộc phải sửa thì xử lý theo DEC-0053 (thay giá trị bằng giá trị entropy thấp), không dùng allowlist, không dùng `--no-verify`. Tệp bằng chứng mới theo DEC-0054 (`sha256:` và `git:`, quét `--file` không có finding). | LEAD đề xuất; OWNER chốt khi merge PR này |
-| B5 | O3.4 vẫn tắt. DEC này không là lệnh bật. Điều kiện còn lại: (a) phiếu B9 của từng máy tác tử còn lại và, nếu OWNER yêu cầu, chạy Linux ở rev hiện tại; (b) lệnh bật riêng của OWNER; (c) khuyến nghị chốt C1 (DEC-0036) trước khi bật. | OWNER quyết |
-| B6 | Ngoại lệ luật một PR mở: PR này mở khi PR Run TK-0067 (nhánh `task/`) còn mở, theo yêu cầu của OWNER trong phiên 2026-12-06; chỉ áp cho hai PR này; merge sau PR Run TK-0067. PR `lead/` khác (đưa thẻ TK-0048 và TK-0077) chờ. | OWNER chốt 2026-12-06 |
-| B7 | Bảng 23 mục nhóm P (STT, blob, đường dẫn, dòng, nhãn đứng trước đã che, đánh giá) ở bảng B7 ngay dưới bảng này. | Ghi nhận; đánh giá theo B3 |
+| B4 | Quy tắc sửa 33 tệp ở A7: 33 tệp ở A7 không được sửa. Nếu buộc phải sửa bất kỳ tệp nào trong 33 (kể cả `tools/tests/data/freeze_manifest.json`, lớp TX) thì chỉ theo DEC-0053 và cần DEC hoặc lệnh OWNER (thay giá trị bằng giá trị entropy thấp), không dùng allowlist, không dùng `--no-verify`. Tệp bằng chứng mới theo DEC-0054 (`sha256:` và `git:`, quét `--file` không có finding). | LEAD đề xuất; OWNER chốt khi merge PR này |
+| B5 | O3.4 vẫn tắt. DEC này không là lệnh bật. Điều kiện còn lại: (a) phiếu B9 của từng máy tác tử còn lại và, nếu OWNER yêu cầu, chạy Linux ở rev hiện tại; (b) lệnh bật riêng của OWNER; (c) khuyến nghị chốt C1 (DEC-0036) trước khi bật (xem A9). Điều kiện giải quyết finding chưa rõ ở A2 được coi là đạt qua B3 khi PR này merge. | OWNER quyết |
+| B6 | Ngoại lệ luật một PR mở: PR này mở khi PR Run TK-0067 (nhánh `task/`) còn mở, theo yêu cầu của OWNER trong phiên 2026-12-06; chỉ áp cho hai PR này; merge sau PR Run TK-0067. PR `lead/` khác (đưa thẻ TK-0048 và TK-0077) chờ; PR đó dùng DEC-0065 và phải lấy lại STATE mục 3 sau khi PR này merge. | OWNER chốt 2026-12-06 |
+| B7 | Bảng 23 mục nhóm P (STT, blob, đường dẫn, dòng, nhãn đứng trước đã che, đánh giá) ở bảng B7 ngay dưới bảng này. B7 chỉ liệt kê finding `cho_xac_minh`; các finding còn lại của cùng blob đã đối chiếu được. | Ghi nhận; đánh giá theo B3 |
 
 Bảng B7:
 
@@ -96,7 +97,7 @@ Bảng B7:
 | 6 | `git:87d7d55eb37819acf7a4bb3ec8b3ff495a377ff3` | 03_output/CYC-08/checks/TK-0040_R1_L01_gate.json | 4 | head | oid_repo_tam_hoac_head_cu |
 | 7 | `git:8e953421241ffa7a58b7cdd1ba6345957848ab54` | 03_output/CYC-03/checks/TK-0027_R1_review.json | 73 | run_sha256_before | digest_nguon_khong_truy_duoc |
 | 8 | `git:8e953421241ffa7a58b7cdd1ba6345957848ab54` | 03_output/CYC-03/checks/TK-0027_R1_review.json | 75 | review_sha256_before | digest_nguon_khong_truy_duoc |
-| 9 | `git:c3012cd9017373b568b6a4d6f2dced317337babc` | 03_output/CYC-07/checks/TK-0025_R1_L01_verify.txt | 51 | one more item | oid_repo_tam_hoac_head_cu |
+| 9 | `git:c3012cd9017373b568b6a4d6f2dced317337babc` | 03_output/CYC-07/checks/TK-0025_R1_L01_verify.txt | 51 | one more item (văn bản pytest) | oid_repo_tam_hoac_head_cu |
 | 10 | `git:c3012cd9017373b568b6a4d6f2dced317337babc` | 03_output/CYC-07/checks/TK-0025_R1_L01_verify.txt | 95 | base | oid_repo_tam_hoac_head_cu |
 | 11 | `git:c3012cd9017373b568b6a4d6f2dced317337babc` | 03_output/CYC-07/checks/TK-0025_R1_L01_verify.txt | 99 | (khong_co_nhan) | oid_repo_tam_hoac_head_cu (ngữ cảnh: phần tử của mảng `merged` trong JSON in ra từ repo tạm của test) |
 | 12 | `git:c3012cd9017373b568b6a4d6f2dced317337babc` | 03_output/CYC-07/checks/TK-0025_R1_L01_verify.txt | 103 | tree | oid_repo_tam_hoac_head_cu |
@@ -107,14 +108,14 @@ Bảng B7:
 | 17 | `git:f06c6432548d5777079fb4600371c3a3f953c812` | 03_output/CYC-08/checks/TK-0040_R1_preflight.json | 7 | f43_usage_gemini.csv | digest_nguon_truy_duoc |
 | 18 | `git:f06c6432548d5777079fb4600371c3a3f953c812` | 03_output/CYC-08/checks/TK-0040_R1_preflight.json | 8 | l11_rerun_1A.csv | digest_nguon_truy_duoc |
 | 19 | `git:f06c6432548d5777079fb4600371c3a3f953c812` | 03_output/CYC-08/checks/TK-0040_R1_preflight.json | 9 | l11_rerun_1B.csv | digest_nguon_truy_duoc |
-| 20 | `git:f12d94d427470537e64012fb3e7320a39f1d075e` | 03_output/CYC-07/checks/TK-0025_R1_L02_verify.txt | 9 | At index diff | oid_repo_tam_hoac_head_cu |
+| 20 | `git:f12d94d427470537e64012fb3e7320a39f1d075e` | 03_output/CYC-07/checks/TK-0025_R1_L02_verify.txt | 9 | At index diff (văn bản pytest) | oid_repo_tam_hoac_head_cu |
 | 21 | `git:f12d94d427470537e64012fb3e7320a39f1d075e` | 03_output/CYC-07/checks/TK-0025_R1_L02_verify.txt | 9 | (khong_co_nhan) | oid_repo_tam_hoac_head_cu (ngữ cảnh: giá trị thứ hai trong dòng so sánh `At index 1 diff` của pytest, repo tạm của test) |
 | 22 | `git:f380bd795662d6198f046a0226f94866f8abe65f` | 03_output/CYC-08/checks/TK-0070_R1_audit_summary.txt | 2 | csv_sha256 | digest_nguon_khong_truy_duoc |
 | 23 | `git:f380bd795662d6198f046a0226f94866f8abe65f` | 03_output/CYC-08/checks/TK-0070_R1_audit_summary.txt | 3 | csv_sha256 | digest_nguon_khong_truy_duoc |
 <!-- END: RATIONALE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
-- Không đổi hook, profile, allowlist hay `core.hooksPath`. Không sửa bằng chứng đã merge.
+- Không đổi hook, profile, allowlist hay `core.hooksPath`. Không sửa 33 tệp ở A7 ngoài lối DEC-0053 (B4).
 - Sau khi merge: điều kiện còn lại của O3.4 là B5 (a), (b), (c). STATE giữ O3.4 là việc đang mở.
 - Nếu một blob BLOCK mới xuất hiện hoặc một mục nhóm P đổi nhãn khi chạy lại, mở DEC mới.
 <!-- END: CONSEQUENCES -->
