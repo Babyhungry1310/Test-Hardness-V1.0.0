@@ -1,0 +1,4 @@
+TK-0076 R1 L01 verify
+lenh: python -m pytest -q --tb=line tools/tests/test_injection_scan.py (PYTHONUTF8, PYTHONIOENCODING da go)
+dong cuoi: 73 passed in 12.70s
+PASSED test_stdout_utf8_pipe va test_diff_mode (chay rieng, 2 passed in 9.48s)

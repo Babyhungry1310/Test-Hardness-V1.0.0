@@ -1,0 +1,3 @@
+TK-0076 R1 quet truoc commit (findings rong, khong ghi gia tri)
+tools/injection_scan.py: quet_profile_hook findings=0 exit=0 profile_ok=true; scan.py level=ALLOW
+tools/tests/test_injection_scan.py: quet_profile_hook findings=0 exit=0 profile_ok=true; scan.py level=ALLOW

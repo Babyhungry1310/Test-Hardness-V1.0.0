@@ -111,6 +111,8 @@ def scan_file(path, res):
     if partial: res["partial"].append(rel)
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"): sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], epilog=__doc__.splitlines()[2])
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--file"); g.add_argument("--dir"); g.add_argument("--diff", metavar="BASE")

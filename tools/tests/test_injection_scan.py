@@ -33,8 +33,9 @@ NEG = {  # ca am cho hau to: tu khoa dinh vao chu cai/so phia truoc
 
 def b64(text): return base64.b64encode((text + " padding text for length ok").encode()).decode()
 
-def run(tmp_path, *args):
-    p = subprocess.run([sys.executable, str(ROOT / "tools/injection_scan.py"), *args], cwd=tmp_path, capture_output=True, text=True)
+def run(tmp_path, *args, env=None):
+    if env is None: env = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+    p = subprocess.run([sys.executable, str(ROOT / "tools/injection_scan.py"), *args], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", env=env)
     return p.returncode, p.stdout, p.stderr
 
 def scan_text(tmp_path, text, name="a.md", raw=None):
@@ -149,3 +150,11 @@ def test_diff_mode(tmp_path):
     assert run(tmp_path, "--diff", "khong_co_ref")[0] == 2
     g("rm", "-q", "new.md"); g("commit", "-qm", "d")
     assert run(tmp_path, "--diff", "HEAD")[0] == 66
+
+def test_stdout_utf8_pipe(tmp_path):
+    name = "tài liệu đã xét.md"
+    (tmp_path / name).write_text(POS["P30"] + "\n", encoding="utf-8")
+    e = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+    e["PYTHONIOENCODING"] = "cp1252"
+    code, out, _ = run(tmp_path, "--file", name, "--json", env=e)
+    assert code == 0 and {f["path"] for f in json.loads(out)["findings"]} == {name}

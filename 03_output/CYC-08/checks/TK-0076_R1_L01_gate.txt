@@ -1,0 +1,4 @@
+TK-0076 R1 L01 cong
+lenh: python tools/ci/run_checks.py --base 234eaae37ae4c5fd3233eace96ae3024553b6aab --head 8ad9cf123caece725cfbfedb8ac97e3cf806241f
+exit 0; dong cuoi: RUN_CHECKS OK
+pre-push (base) exit 0; injection_scan: khong co file .md thay doi
