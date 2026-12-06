@@ -178,11 +178,17 @@ def check(base):
             add('C1', path, 'review limit exceeded')
         reviewer = model_codes(review.get('reviewer_model'))
         workers = [(run_path, run.get('model')) for run_path, _, run in runs]
-        workers += [('worker_models', value) for value in review.get('worker_models', [])]
+        listed = review.get('worker_models')
+        valid = isinstance(listed, list) and bool(listed) and all(isinstance(v, str) and v.strip() for v in listed) and len(set(listed)) == len(listed)
+        if not valid:
+            add('C1', path, 'invalid review record')
+        workers += [('worker_models', value) for value in listed] if valid else []
         exception = blob(base, '04_control/decisions/DEC-0039_quy-tac-van-hanh.md')
         state = blob(base, '04_control/STATE.md') or ''
         latest = re.search(r'^- \d{4}-\d{2}-\d{2} \| (ACTIVE|RETIRED|SUPERSEDED_BY DEC-\d{4})$', exception or '', re.M)
         exception = bool(latest and latest.group(1) == 'ACTIVE' and re.search(r'^- ' + re.escape(cycle) + r' \|[^\n]*Đợt 1', state, re.M) and not re.search(r'Đ5-C[^\n]*DONE', state))
+        if not exception and listed in (None, []):
+            add('MODEL_UNKNOWN', path, 'unknown model for worker_models')
         for run_path, value in workers:
             worker = model_codes(value)
             if not exception and reviewer and worker and reviewer & worker:
