@@ -1,0 +1,15 @@
+python -m pytest -q --tb=line tools/tests (HEAD c1fe5cb, SHA 12, chay nen, 13:40 phut)
+7 failed, 640 passed, 2 skipped
+
+Tap test hong tren HEAD:
+- tools/tests/test_hooks.py::test_pre_push_reject_and_allow (hong san tren base: CHAP NHAN)
+- tools/tests/test_storage_freeze.py::test_head_blobs_match_manifest (MOI)
+- tools/tests/test_storage_freeze.py::test_mutation_reports_frozen_path[changed] (MOI)
+- tools/tests/test_storage_freeze.py::test_mutation_reports_frozen_path[deleted] (MOI)
+- tools/tests/test_storage_freeze.py::test_mutation_reports_frozen_path[renamed] (MOI)
+- tools/tests/test_storage_freeze.py::test_copied_manifest_blob_change_reports_path (MOI)
+- tools/tests/test_trace_open.py::test_log_and_pointer_grammar_blobs_match_manifest (MOI)
+
+Nguyen nhan (da kiem): tools/tests/data/freeze_manifest.json ghi blob cu cua harness/schemas/POINTER_GRAMMAR.md; R3 sua tep nay (them mot dong bang muc 3) nen blob doi, bai kiem frozen bao hong. Tep manifest nam ngoai write_scope cua TK-0048, khong sua.
+
+Tap test hong moi so voi base: 6 test (khong tinh test_hooks). Theo quy tac LEAD: co loi ngoai test_hooks thi BLOCKED.

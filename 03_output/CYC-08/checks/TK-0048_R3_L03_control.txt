@@ -1,0 +1,4 @@
+Doi chung DEC-0045 tren hai ban sao tam cua HEAD c1fe5cb (da xoa sau khi dung):
+- Ban A (xoa cap neo CONCEPTS khoi harness/RATIONALE.md): test_rationale_moved_verbatim FAIL; test_harness_anchors_resolve FAIL (con tro harness/RATIONALE.md#CONCEPTS trong SRC-0003 khong phan giai duoc). Ket qua: 2 failed.
+- Ban B (them mot ky tu vao dong dau khoi da chuyen): test_rationale_moved_verbatim FAIL; test_harness_anchors_resolve PASS. Ket qua: 1 failed, 1 passed.
+Ca hai ban deu FAIL it nhat mot test.

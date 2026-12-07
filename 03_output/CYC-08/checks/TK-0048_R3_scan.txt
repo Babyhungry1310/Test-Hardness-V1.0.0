@@ -1,0 +1,11 @@
+Quet truoc commit, HEAD c1fe5cb (chi muc va ma ly do, khong noi dung)
+
+scan.py (tep moi phai ALLOW; tep doi so voi base):
+- harness/RATIONALE.md (moi): ALLOW, reasons 0
+- tools/tests/test_harness_split.py (moi): ALLOW, reasons 0
+- harness/schemas/POINTER_GRAMMAR.md (doi): ALLOW, reasons 0
+- harness/VERSION (doi): ALLOW, reasons 0
+- harness/HARNESS.md (doi): QUARANTINE, ly do dangerous_automerge va impersonation_owner_approved, cung vi tri ky tu nhu base (ke thua, A3). Tap ly do HEAD = tap ly do base: KHONG co ly do moi. BLOCK: khong.
+  decoded_skipped: base 4, HEAD 3 (khong phai ly do quet)
+
+quet_profile_hook.py (findings rong): RATIONALE.md, test_harness_split.py, HARNESS.md, POINTER_GRAMMAR.md, VERSION: findings [] (5/5).
