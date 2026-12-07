@@ -1,0 +1,8 @@
+TK-0079 R1 L01 control (DEC-0045)
+Ban sao tam detached tu HEAD, ghi de 3 tep harness va test moi, roi xoa worktree tam.
+
+ctl_a: xoa cap neo CONCEPTS khoi harness/RATIONALE.md
+   pytest tools/tests/test_harness_split.py: 2 failed -> FAIL (dung ky vong)
+
+ctl_b: them mot ky tu vao khoi da chuyen trong harness/RATIONALE.md
+   pytest tools/tests/test_harness_split.py: 1 failed, 1 passed (test_rationale_moved_verbatim FAIL) -> FAIL (dung ky vong)

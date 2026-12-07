@@ -1,0 +1,12 @@
+TK-0079 R1 quet truoc commit (DEC-0066 B4)
+
+tep                                  scan.py          quet_profile_hook (findings)   ghi chu
+harness/HARNESS.md                   QUARANTINE       rong                           2 ly do (dangerous_automerge, impersonation_owner_approved) giong het base; vi tri trung base; ke thua, khong ly do moi
+harness/RATIONALE.md (moi)           ALLOW            rong                           dat
+harness/VERSION                      ALLOW            rong                           khong doi ly do so voi base
+tools/tests/test_harness_split.py    ALLOW            1 finding: Hex High Entropy String (dong 9)   CHAN: hook bao dong hang so digest; dung theo quy tac, chua commit
+02_work/runs/TK-0079_R1_BLOCKED.md   (xem commit)     (xem commit)
+03_output/CYC-08/checks/*            (xem commit)     (xem commit)
+
+Ket luan: co finding moi tu quet_profile_hook tren tools/tests/test_harness_split.py -> DUNG, khong commit tep nay, khong tu lach.
+Tep harness/HARNESS.md, RATIONALE.md, VERSION chua commit (cho LEAD quyet dinh).
