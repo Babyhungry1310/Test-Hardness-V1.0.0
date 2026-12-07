@@ -1,0 +1,3 @@
+lenh: python -X utf8 -m pytest -q tools/tests/test_storage_freeze.py tools/tests/test_trace_open.py
+exit: 0
+ket qua: 9 passed, 0 failed, 0 skipped

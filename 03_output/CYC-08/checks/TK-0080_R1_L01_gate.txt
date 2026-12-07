@@ -1,0 +1,4 @@
+lenh: python -X utf8 tools/ci/run_checks.py --base <SHA day du origin/main luc chay> --head <SHA day du HEAD commit cuc bo d9fed39>
+exit: 0
+ket qua: RUN_CHECKS OK
+dong chinh: pre-push (base) exit 0; injection_scan: quet 2, WARN 0, bo qua 0, loi doc 0
