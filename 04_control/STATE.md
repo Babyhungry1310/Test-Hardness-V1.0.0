@@ -2,7 +2,7 @@ PHASE: EXECUTE
 CYCLE: CYC-08
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-06, base đã kiểm @ 92bf45b)
+## Handover board (updated: 2026-12-07, base đã kiểm @ f2cb02c)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | EXECUTE | Kaizen Đợt 1 | Bước 1–3 DONE (#168); Avoid Blocked khép (DEC-0058)
@@ -23,7 +23,7 @@ PROFILE: SHORT
 - DEC-0062 | ACTIVE | TK-0075: hook pre-push trả về trong hạn tổng khi lệnh con quá hạn (RSK-0007)
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- Bước 4 theo DEC-0065 và DEC-0070: TK-0079 và TK-0077 xong (VERSION 1.1.3); tiếp TK-0080 → TK-0081 → TK-0082 → TK-0049 → TK-0050, mỗi Run cần lệnh 🔒 riêng do OWNER cấp khi Run bắt đầu. TK-0080..TK-0082 không nâng VERSION; TK-0049 nâng một mức gồm cả ba (DEC-0070 B3). LEAD chạy danh sách tự kiểm thẻ (DEC-0068 B5, DEC-0069 B4) và dán kết quả vào PR sửa thẻ trước khi giao.
+- Bước 4 theo DEC-0065 và DEC-0070: TK-0079 và TK-0077 xong (VERSION 1.1.3), TK-0080 (#202) và TK-0081 (#203) xong; tiếp TK-0082 → TK-0049 → TK-0050, mỗi Run cần lệnh 🔒 riêng do OWNER cấp khi Run bắt đầu. TK-0080..TK-0082 không nâng VERSION; TK-0049 nâng một mức gồm cả ba (DEC-0070 B3). LEAD chạy danh sách tự kiểm thẻ (DEC-0068 B5, DEC-0069 B4) và dán kết quả vào PR sửa thẻ trước khi giao.
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
 - Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline (DEC-0061).
 - TK-0075 xong (PR #176): hook trả về trong hạn tổng 150 giây; RSK-0007 đóng (DEC-0062 B4). O3.4 vẫn tắt, còn các điều kiện của DEC-0055.

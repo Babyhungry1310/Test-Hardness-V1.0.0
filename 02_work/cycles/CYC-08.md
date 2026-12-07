@@ -40,4 +40,17 @@ origin: "01_plan/PLAN.md#CYC_08"
 - TK-0046 | run: R1 | outcome: DONE | PR #162 @ 5f96465
 - TK-0047 | run: R1 | outcome: BLOCKED | PR #167 @ e5a9a5d
 - TK-0047 | run: R2 | outcome: DONE | PR #168 @ 10fd24d
+- TK-0075 | run: R1 | outcome: DONE | PR #176 @ 92bf45b
+- TK-0076 | run: R1 | outcome: DONE | PR #179 @ 86366e1
+- TK-0067 | run: R1 | outcome: DONE | PR #180 @ df0de94
+- TK-0048 | run: R1 | outcome: BLOCKED | PR #185 @ 7e326a5
+- TK-0048 | run: R2 | outcome: BLOCKED | PR #186 @ 350b12b
+- TK-0048 | run: R3 | outcome: BLOCKED | PR #189 @ 015d56c
+- TK-0079 | run: R1 | outcome: BLOCKED | PR #192 @ d54baf1
+- TK-0079 | run: R2 | outcome: DONE | PR #194 @ 27a9a64
+- TK-0077 | run: R1 | outcome: BLOCKED | PR #196 @ 9cd48ff
+- TK-0077 | run: R2 | outcome: DONE | PR #198 @ d39ed19
+- TK-0080 | run: R1 | outcome: BLOCKED | PR #201 @ dc2f887
+- TK-0080 | run: R2 | outcome: DONE | PR #202 @ 90f74a1
+- TK-0081 | run: R1 | outcome: DONE | PR #203 @ f2cb02c
 <!-- END: TASKS -->
