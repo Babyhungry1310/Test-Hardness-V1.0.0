@@ -48,7 +48,7 @@ evidence: <con trỏ hoặc đường dẫn; none nếu không có>
 
 <!-- ANCHOR: STORAGE_RULES -->
 1. Mỗi loại dữ liệu dùng định dạng và schema của chính nó: bản ghi là YAML đầu file theo `harness/schemas/`; sổ có dòng trạng thái theo `STATUS_GRAMMAR.md`; log theo `LOG_GRAMMAR.md`; dữ liệu dạng bảng dùng bảng.
-2. Không đưa vào file lưu trữ: lời chào, lời dẫn, tóm tắt kiểu chat, biểu tượng trang trí, định dạng chỉ để dễ nhìn trong chat. Quy tắc không ghi chú (`harness/HARNESS.md` mục 8.4) giữ nguyên.
+2. Không đưa vào file lưu trữ: lời chào, lời dẫn, tóm tắt kiểu chat, biểu tượng trang trí, định dạng chỉ để dễ nhìn trong chat. Quy tắc không ghi chú (`harness/DATA_CONTRACT.md` mục 8.4) giữ nguyên.
 3. Quy tắc của chat không phải lý do để viết lại một file đã có. Bản ghi, neo, tên file, mã và bằng chứng cũ giữ nguyên từng byte, trừ khi một task hoặc một `DEC` yêu cầu sửa đúng file đó.
 4. Neo đã dùng không đổi tên, không xóa. Thêm quy tắc mới thì thêm neo mới.
 5. Mô tả PR là storage: chứa tóm tắt nghiệm thu, danh sách file 🔒 và ✍, kết quả kiểm; không chứa log thô.

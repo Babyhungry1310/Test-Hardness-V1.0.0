@@ -1,0 +1,6 @@
+TK-0081 R1 L01 - buoc 5 (git diff --numstat, truoc commit)
+1	1	harness/CHAT_UX.md
+1	1	harness/GIT_CONVENTIONS.md
+2	2	harness/extensions/README.md
+2	2	harness/tools/BUILD_TASKS.md
+2	2	harness/tools/README.md

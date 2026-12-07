@@ -52,10 +52,10 @@ Mỗi thẻ ở mục 2 có đúng bảy dòng nội dung. Thẻ `context`, `sca
 - **Purpose:** Thay việc model tự soát định dạng bằng kiểm tra bằng máy: schema của YAML đầu file, ngữ pháp dòng trạng thái và dòng log, cùng C1–C14 trên một PR.
 - **Input / Output:** Một file, danh sách file, hoặc một PR (so với `main`) → kết quả `PASS` · `REJECT` · `AUTOFIX` cho từng file kèm danh sách trường lỗi; bảng C1–C14 cho PR.
 - **Called by / When:** AGENT: WORKER trước khi commit run; LEAD trước khi commit sổ, task và khi review PR. CI: `check.yml` trên mọi PR, với bộ kiểm tra lấy từ `main`.
-- **Does NOT:** Không đánh giá nội dung đúng sai; không sửa nội dung (chỉ `AUTOFIX` lỗi định dạng mục 8.2); không chạy code của PR; không merge.
+- **Does NOT:** Không đánh giá nội dung đúng sai; không sửa nội dung (chỉ `AUTOFIX` lỗi định dạng `harness/DATA_CONTRACT.md` mục 8.2); không chạy code của PR; không merge.
 - **Benefit:** Giảm lỗi và tiết kiệm đọc: LEAD hiện rà tay 14 mục cho mỗi PR, ước 10–20 phút; máy làm trong vài giây và không bỏ sót.
 - **Theory:** THY-24, THY-42, THY-35, THY-49, THY-41.
-- **Manual fallback:** LEAD rà tay danh sách ở `harness/HARNESS.md` mục 8.3 và ghi kết quả vào khối `MERGE`; WORKER tự soát run theo mẫu `harness/templates/run.md`.
+- **Manual fallback:** LEAD rà tay danh sách ở `harness/DATA_CONTRACT.md` mục 8.3 và ghi kết quả vào khối `MERGE`; WORKER tự soát run theo mẫu `harness/templates/run.md`.
 <!-- END: VALIDATE -->
 
 <!-- ANCHOR: GET -->

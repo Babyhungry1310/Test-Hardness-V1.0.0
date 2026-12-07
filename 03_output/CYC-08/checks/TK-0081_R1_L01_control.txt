@@ -1,0 +1,5 @@
+TK-0081 R1 L01 - buoc 6 doi chung DEC-0045
+Worktree tam detached tu HEAD cua nhanh task, chep 5 tep da sua, dua muc 8.3 cua harness/tools/README.md ve chuoi cu "danh sach o harness/HARNESS.md muc 8.3", chay chay_verify_TK0081.py REPO WORKTREE
+ket qua: verify exit 1 (khac 0, dat)
+kiem tra: tools/README.md dong 58 la loi duy nhat
+worktree tam da xoa (git worktree remove, prune, khong con trong list)

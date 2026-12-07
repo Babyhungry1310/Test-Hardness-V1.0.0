@@ -1,0 +1,4 @@
+TK-0081 R1 L01 - buoc 2, 3, 4 (chay_verify_TK0081.py, ap_thay_TK0081.py)
+buoc 2 (truoc khi thay): verify exit 1 - base chua sua, 8 vi tri cu bao gom CHAT_UX 51, GIT_CONVENTIONS 71, extensions/README 25 va 78, tools/README 55 va 58, tools/BUILD_TASKS 22 va 68
+buoc 3: DAT: 8 phep thay trong 5 tep
+buoc 4 (sau khi thay): verify exit 0

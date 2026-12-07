@@ -22,7 +22,7 @@ harness/extensions/<name>/
 └── <file khác>       Tùy chọn: script, dữ liệu cấu hình của chính phần mở rộng
 ```
 
-`<name>` trùng trường `name` của manifest. Code trong thư mục tuân mục 8.4 như code bàn giao; `README.md` là tài liệu, được viết văn xuôi.
+`<name>` trùng trường `name` của manifest. Code trong thư mục tuân `harness/DATA_CONTRACT.md` mục 8.4 như code bàn giao; `README.md` là tài liệu, được viết văn xuôi.
 
 ## 3. Đặc tả `manifest.yaml`
 
@@ -75,7 +75,7 @@ Thời điểm tính theo luồng phiên ở `harness/tools/INTEGRATION.md` mụ
 6. Gọi model từ script của phần mở rộng (`harness/HARNESS.md` mục 9).
 7. Đọc ngoài `reads`; đọc dữ liệu Zone 2, Zone 3; đọc log thô ngoài `.local/logs/` của task đang chạy; gửi dữ liệu ra khỏi máy.
 8. Đưa dữ liệu ngoài vào prompt mà không qua `scan` và phần bọc ở `harness/HARNESS.md` mục 10.2.
-9. Xuất khối chuẩn hay thông điệp cuối riêng; thêm ghi chú vào manifest, dữ liệu hay code của nó (mục 8.4).
+9. Xuất khối chuẩn hay thông điệp cuối riêng; thêm ghi chú vào manifest, dữ liệu hay code của nó (`harness/DATA_CONTRACT.md` mục 8.4).
 10. Dựa vào tính năng Orca hay 9Router chưa xác nhận ở `harness/tools/INTEGRATION.md#FEATURES`.
 <!-- END: FORBIDDEN -->
 

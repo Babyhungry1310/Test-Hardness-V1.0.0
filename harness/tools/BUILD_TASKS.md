@@ -19,7 +19,7 @@ Thứ tự theo `harness/tools/README.md#DEPENDENCIES` (Giai đoạn 3): thư vi
 - Dữ liệu thử: dự án ví dụ `harness/templates/examples/` (file hợp lệ và file `.invalid`, `INVALID_CASES.md`, `POINTER_TESTS.md`); dữ liệu tạm của test ghi vào thư mục tạm của hệ điều hành, không ghi vào repo.
 - Chạy được trên Windows: đường dẫn qua `pathlib`, chấp nhận khoảng trắng và `\`; gọi Git bằng danh sách tham số, không qua shell.
 - Mỗi script: tham số dòng lệnh, cờ `--json`, mã thoát `0` đạt · `1` không đạt · `2` lỗi dùng hoặc lỗi nội bộ (ghi `TOOL_ERROR`). Không script nào gọi model.
-- Code tuân mục 8.4: không dòng ghi chú, không docstring, không `TODO`.
+- Code tuân `harness/DATA_CONTRACT.md` mục 8.4: không dòng ghi chú, không docstring, không `TODO`.
 - Mỗi việc: một phiên, `write_scope` ≤ 5 file, ≤ khoảng 400 dòng thay đổi, `max_loops: 3`.
 
 ## 3. Danh sách việc
@@ -65,7 +65,7 @@ Thứ tự theo `harness/tools/README.md#DEPENDENCIES` (Giai đoạn 3): thư vi
 ### Nhóm 1. `validate`
 
 **#6. `validate` cho từng file**
-- goal: Lệnh `validate` kiểm một hay nhiều file, trả `PASS`, `REJECT` hoặc `AUTOFIX` theo mục 8.2
+- goal: Lệnh `validate` kiểm một hay nhiều file, trả `PASS`, `REJECT` hoặc `AUTOFIX` theo `harness/DATA_CONTRACT.md` mục 8.2
 - write_scope: `harness/tools/validate.py`, `harness/tools/lib/autofix.py`, `harness/tools/tests/test_validate_file.py`
 - verify: `python -m pytest -q harness/tools/tests/test_validate_file.py`
 - done_when: 10 file `.invalid` loại bản ghi bị `REJECT` · giá trị liệt kê viết thường và ngày sai dạng được `AUTOFIX` kèm báo đã sửa gì · không bao giờ đổi nội dung văn bản · mã thoát đúng · đạt mọi kiểm tra
