@@ -1915,11 +1915,13 @@ constraints:
   - "harness/schemas/POINTER_GRAMMAR.md: chi them dong bang muc 3 '| `harness/RATIONALE.md` | `CONCEPTS` · `THEORIES` |' ngay sau dong cua harness/HARNESS.md; khong doi dong nao khac."
   - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
   - "Khong sua file nao khac; khong sua con tro cu o README.md, GLOSSARY.md, extensions, LEAD.md, SPEC hay ban ghi lich su; khong them neo BATCH_RULES vao bang muc 3."
-  - "tools/tests/test_harness_split.py (file moi): doc file tai HEAD; bo qua dong nam trong khoi rao (dong mo va dong dong bang ba dau backtick) khi dem neo; kiem (a) moi cap ANCHOR/END khong trung trong moi file harness/HARNESS.md va harness/RATIONALE.md; (b) moi con tro dang 'harness/HARNESS.md#<ten neo>' va 'harness/RATIONALE.md#<ten neo>' (ten neo la chu hoa, so, gach duoi) trong file .md va .yaml cua repo (tru 03_output) tro toi neo co that; (c) noi dung RATIONALE.md sau dong tieu de bang dung khoi phu luc A-D cua HARNESS.md o commit base ghi trong test bang git show."
+  - "tools/tests/test_harness_split.py (file moi): doc file tai HEAD; bo qua dong nam trong khoi rao (dong mo va dong dong bang ba dau backtick) khi dem neo; kiem (a) moi cap ANCHOR/END khong trung trong moi file harness/HARNESS.md va harness/RATIONALE.md; (b) moi con tro dang 'harness/HARNESS.md#<ten neo>' va 'harness/RATIONALE.md#<ten neo>' (ten neo la chu hoa, so, gach duoi) trong file .md va .yaml cua repo (tru 03_output va 02_work/runs, vi ban ghi run la lich su khong sua) tro toi neo co that; (c) noi dung RATIONALE.md sau dong tieu de bang dung khoi phu luc A-D cua HARNESS.md o commit base ghi trong test bang git show; commit base ghi bang SHA 12 ky tu cua commit base luc giao, khong dung chuoi hex 40 ky tu."
   - "Doi chung (DEC-0045): chay test tren ban sao da xoa cap neo CONCEPTS khoi harness/RATIONALE.md, va tren ban sao co them mot ky tu vao khoi da chuyen; ca hai phai FAIL; ghi vao run."
   - "done_when 1 → tools/tests/test_harness_split.py::test_rationale_moved_verbatim"
   - "done_when 2 → tools/tests/test_harness_split.py::test_harness_anchors_resolve"
   - "done_when 3 → chay rieng, ghi vao run: python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; tep moi phai ALLOW; quet_profile_hook cho findings rong voi moi tep moi hoac doi. Co hit moi thi dung, bao LEAD."
+  - "SHA base trong test (DEC-0066): test tu kiem luc chay git rev-parse --verify <SHA 12 ky tu>^{commit} tra dung mot commit va commit do la base da ghi; khong lay base bang lenh Git dong nhu merge-base."
   - "Truoc khi day nhanh: python tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3); commit tam trong bang chung ghi SHA 12 ky tu. O3.4 giu tat."
 inputs:
   - harness/HARNESS.md
@@ -1963,10 +1965,12 @@ constraints:
   - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
   - "Khong sua harness/schemas/POINTER_GRAMMAR.md; khong sua cho nhac 'muc 8.x' o file khac."
   - "E20: duoc sua tools/tests/test_harness_split.py de them test; khong doi assertion dang co."
-  - "Test moi kiem: (a) DATA_CONTRACT.md chua bon tieu de 8.1-8.4; (b) noi dung 8.1-8.4 giong het khoi o commit base ghi trong test; (c) HARNESS.md con tieu de '## 8.' va dong chuyen huong, khong con noi dung 8.1-8.4."
+  - "Test moi kiem: (a) DATA_CONTRACT.md chua bon tieu de 8.1-8.4; (b) noi dung 8.1-8.4 giong het khoi o commit base ghi trong test (SHA 12 ky tu, khong dung chuoi hex 40 ky tu); (c) HARNESS.md con tieu de '## 8.' va dong chuyen huong, khong con noi dung 8.1-8.4."
   - "Doi chung (DEC-0045): chay test moi tren ban sao da xoa tieu de 8.3 khoi DATA_CONTRACT.md; phai FAIL; ghi vao run."
   - "done_when 1 → tools/tests/test_harness_split.py::test_data_contract_moved_verbatim"
   - "done_when 2 → chay rieng, ghi vao run: python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; tep moi phai ALLOW; quet_profile_hook cho findings rong voi moi tep moi hoac doi. Co hit moi thi dung, bao LEAD."
+  - "SHA base trong test (DEC-0066): test tu kiem luc chay git rev-parse --verify <SHA 12 ky tu>^{commit} tra dung mot commit va commit do la base da ghi; khong lay base bang lenh Git dong nhu merge-base."
   - "Truoc khi day nhanh: python tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3); commit tam trong bang chung ghi SHA 12 ky tu. O3.4 giu tat."
 inputs:
   - harness/HARNESS.md
