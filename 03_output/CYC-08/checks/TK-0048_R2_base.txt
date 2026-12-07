@@ -1,0 +1,9 @@
+Base do tren origin/main = git:50354b759528a448bd6d301e90d99cf65833c1c2 (worktree tam detached, da xoa sau khi do)
+
+1) python -m pytest -q --tb=line tools/tests (toan bo, chay nen)
+   Ket qua: 645 passed, 2 skipped in 853.06s
+   Tap test hong: khong co
+
+2) python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+   Exit: 1
+   Ket qua: status WARN, c9 PASS, issue BRANCH_UNKNOWN (detached HEAD: provide --branch). Day la hien tuong cua worktree tam detached, khong phai loi noi dung.

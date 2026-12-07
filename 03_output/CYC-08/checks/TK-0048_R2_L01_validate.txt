@@ -1,0 +1,3 @@
+Lenh: python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+Exit: 0
+Ket qua: status PASS (c9 PASS, issues 0)
