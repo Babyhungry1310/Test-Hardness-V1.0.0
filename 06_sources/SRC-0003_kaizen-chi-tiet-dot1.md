@@ -2025,12 +2025,12 @@ constraints:
   - "Quet bang chung (DEC-0068): truoc commit chay quet_profile_hook --file cho tung tep bang chung o 03_output va tung tep duoc commit; findings phai rong. HARNESS.md co hit ke thua (hai ly do QUARANTINE o base) la ke thua, khong phai loi."
   - "Commit khong BOM (DEC-0068): viet tin commit ra tep UTF-8 khong BOM roi git commit -F; truoc khi day kiem git log -1 --format=%B khong bat dau bang BOM."
   - "E20: duoc sua tools/tests/test_harness_split.py de them test; khong doi assertion dang co."
-  - "Test moi kiem: (a) DATA_CONTRACT.md chua bon tieu de 8.1-8.4; (b) noi dung 8.1-8.4 giong het khoi o commit base ghi trong test (SHA 12 ky tu, khong dung chuoi hex 40 ky tu); (c) HARNESS.md con tieu de '## 8.' va dong chuyen huong, khong con noi dung 8.1-8.4."
+  - "Test moi kiem: (a) DATA_CONTRACT.md chua bon tieu de 8.1-8.4; (b) noi dung 8.1-8.4 giong het khoi o commit so sanh cua test: dung hang so BASE_SHA da co trong tools/tests/test_harness_split.py (SHA 12 ky tu da duoc LEAD quet hook, khoi muc 8 giong het o commit do va o base luc giao; DEC-0069), khong them hang so SHA moi, khong dung chuoi hex 40 ky tu; (c) HARNESS.md con tieu de '## 8.' va dong chuyen huong, khong con noi dung 8.1-8.4."
   - "Doi chung (DEC-0045): chay test moi tren ban sao da xoa tieu de 8.3 khoi DATA_CONTRACT.md; phai FAIL; ghi vao run."
   - "done_when 1 → tools/tests/test_harness_split.py::test_data_contract_moved_verbatim"
   - "done_when 2 → chay rieng, ghi vao run: python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
   - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; tep moi phai ALLOW; quet_profile_hook cho findings rong voi moi tep moi hoac doi. Co hit moi thi dung, bao LEAD."
-  - "SHA base trong test (DEC-0066): test tu kiem luc chay git rev-parse --verify <SHA 12 ky tu>^{commit} tra dung mot commit va commit do la base da ghi; khong lay base bang lenh Git dong nhu merge-base."
+  - "SHA so sanh trong test (DEC-0066, DEC-0069): test dung lai BASE_SHA co san, tu kiem luc chay git rev-parse --verify BASE_SHA^{commit} tra dung mot commit; khong lay commit bang lenh Git dong nhu merge-base. Khong them hang so SHA hay hex nao khac vao tep commit: muc entropy cua hook phu thuoc tung gia tri (DEC-0069)."
   - "Truoc khi day nhanh: python tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3); commit tam trong bang chung ghi SHA 12 ky tu. O3.4 giu tat."
 inputs:
   - harness/HARNESS.md
