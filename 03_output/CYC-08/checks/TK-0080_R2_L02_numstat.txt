@@ -1,0 +1,10 @@
+lenh: git diff --numstat origin/main...HEAD (sau commit run record, trước commit bằng chứng L02 validate/control/numstat/gate)
+exit: 0
+dau ra nguyen van:
+21	0	02_work/runs/TK-0080_R2_DONE.md
+3	0	03_output/CYC-08/checks/TK-0080_R2_L02_freeze.txt
+3	0	03_output/CYC-08/checks/TK-0080_R2_L02_verify.txt
+5	0	03_output/CYC-08/checks/TK-0080_R2_base.txt
+3	0	03_output/CYC-08/checks/TK-0080_R2_scan.txt
+4	0	harness/rules/WORKER.md
+ghi chu: harness/rules/WORKER.md 4/0 (done_when 3); các tệp run và bằng chứng là tệp của Run này.
