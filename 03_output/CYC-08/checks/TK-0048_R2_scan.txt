@@ -1,0 +1,6 @@
+Quet truoc commit (5 tep write_scope; quet_profile_hook --hook tools/hooks/pre-push va tools/scan.py)
+- harness/HARNESS.md: profile_hook valid, findings 0; scan.py QUARANTINE, 2 loai: dangerous_automerge (1), impersonation_owner_approved (1). Vi tri ky tu giong het tren base origin/main (50354b7), nen co tu truoc run, khong do run them. CHUA xu ly: dung va bao LEAD.
+- harness/RATIONALE.md: profile_hook valid, findings 0; scan.py ALLOW
+- harness/VERSION: profile_hook valid, findings 0; scan.py ALLOW
+- harness/schemas/POINTER_GRAMMAR.md: profile_hook valid, findings 0; scan.py ALLOW
+- tools/tests/test_harness_split.py: profile_hook valid, findings 1 loai (Hex High Entropy String, so luong 6); scan.py ALLOW. Nghi do chuoi SHA base 40 ky tu trong test. CHUA xu ly (khong doi chuoi de qua quet): dung va bao LEAD.

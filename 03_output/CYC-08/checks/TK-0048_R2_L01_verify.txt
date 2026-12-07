@@ -1,0 +1,5 @@
+Lenh: python -m pytest -q --tb=line tools/tests/test_harness_split.py (verify)
+Exit: 0
+Ket qua: 2 passed in 1.56s
+- test_rationale_moved_verbatim: PASS
+- test_harness_anchors_resolve: PASS
