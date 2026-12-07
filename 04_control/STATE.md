@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0065 | ACTIVE | Tách HARNESS.md: TK-0048 (phụ lục A–D → RATIONALE.md) và TK-0077 (mục 8 → DATA_CONTRACT.md)
 - DEC-0064 | ACTIVE | Ghi nhận phân loại finding O3.4 chạy lại trên Windows và điều kiện bật; O3.4 vẫn tắt
 - DEC-0063 | ACTIVE | Đưa thẻ TK-0076 (G11 Windows) và TK-0067 vào SRC-0003
 - DEC-0062 | ACTIVE | TK-0075: hook pre-push trả về trong hạn tổng khi lệnh con quá hạn (RSK-0007)
@@ -20,10 +21,9 @@ PROFILE: SHORT
 - DEC-0059 | ACTIVE | Cho phép khảo sát A/B hook pre-push song song TK-0048
 - DEC-0058 | ACTIVE | Ghi nhận TK-0047 R2, khép kế hoạch Avoid Blocked, chuyển việc còn mở
 - DEC-0057 | ACTIVE | TK-0047 R2: cấp L05 sửa luật R3 khi Status ghi lùi ngày
-- DEC-0056 | ACTIVE | TK-0047: quy tắc neo TASKS, cycle liên quan và ngày lập; R1 BLOCKED, mở R2
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- TK-0048 (Bước 4); cổng C9 PASS trên main đã mở (DEC-0058 B1).
+- Bước 4 theo DEC-0065: TK-0048 (B4a) rồi TK-0077 (B4a2); mỗi Run cần lệnh 🔒 riêng.
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
 - Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline (DEC-0061).
 - TK-0075 xong (PR #176): hook trả về trong hạn tổng 150 giây; RSK-0007 đóng (DEC-0062 B4). O3.4 vẫn tắt, còn các điều kiện của DEC-0055.
