@@ -1,0 +1,4 @@
+python -m pytest -q --tb=line tools/tests tren worktree task/TK-0079-R2 (commit e68e50a980dd)
+Ket qua: 1 failed, 646 passed, 2 skipped (929.68s)
+Test hong: test_hooks.py::test_pre_push_reject_and_allow (trung nen base)
+Hong moi so voi nen: khong. Test moi (+2 passed): test_harness_split.py

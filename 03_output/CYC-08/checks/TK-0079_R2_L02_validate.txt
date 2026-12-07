@@ -1,0 +1,2 @@
+python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+exit 0; status PASS; c9 PASS; issues []

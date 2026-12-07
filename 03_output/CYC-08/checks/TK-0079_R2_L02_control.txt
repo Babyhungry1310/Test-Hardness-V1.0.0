@@ -1,0 +1,4 @@
+DEC-0045 doi chung (ban sao tu HEAD e68e50a980dd, tao bang git worktree tam detached):
+ban A (xoa cap neo CONCEPTS khoi harness/RATIONALE.md): FAIL (2 test: test_rationale_moved_verbatim, test_harness_anchors_resolve)
+ban B (them mot ky tu vao khoi da chuyen trong harness/RATIONALE.md): FAIL (1 test: test_rationale_moved_verbatim)
+Worktree tam da xoa.
