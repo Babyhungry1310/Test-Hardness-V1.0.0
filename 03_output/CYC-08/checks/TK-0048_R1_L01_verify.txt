@@ -1,0 +1,4 @@
+﻿TK-0048 R1 L01 verify: tools/tests/test_harness_split.py
+test_rationale_moved_verbatim PASS
+test_harness_anchors_resolve FAIL (SRC-0003 chua chuoi mau harness/HARNESS.md#X, 2 lan)
+1 failed, 1 passed
