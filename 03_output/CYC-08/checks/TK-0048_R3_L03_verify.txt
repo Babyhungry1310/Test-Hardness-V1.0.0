@@ -1,0 +1,5 @@
+python -m pytest -q --tb=line tools/tests/test_harness_split.py (HEAD c1fe5cb, SHA 12)
+2 passed in 0.27s
+- test_rationale_moved_verbatim: PASS
+- test_harness_anchors_resolve: PASS
+Digest khoi trong RATIONALE.md (sau tieu de va cau dan): sha256:fd87c424a3ea9aaafa963df8a9d0cbbfdf283bd53ab634db16f6ffa71ceb0542 (khop base)
