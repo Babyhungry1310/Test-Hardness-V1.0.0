@@ -1915,7 +1915,7 @@ constraints:
   - "harness/schemas/POINTER_GRAMMAR.md: chi them dong bang muc 3 '| `harness/RATIONALE.md` | `CONCEPTS` · `THEORIES` |' ngay sau dong cua harness/HARNESS.md; khong doi dong nao khac."
   - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
   - "Khong sua file nao khac; khong sua con tro cu o README.md, GLOSSARY.md, extensions, LEAD.md, SPEC hay ban ghi lich su; khong them neo BATCH_RULES vao bang muc 3."
-  - "tools/tests/test_harness_split.py (file moi): doc file tai HEAD; bo qua dong nam trong khoi rao (dong mo va dong dong bang ba dau backtick) khi dem neo; kiem (a) moi cap ANCHOR/END khong trung trong moi file harness/HARNESS.md va harness/RATIONALE.md; (b) moi con tro dang 'harness/HARNESS.md#X' va 'harness/RATIONALE.md#X' trong file .md va .yaml cua repo (tru 03_output) tro toi neo co that; (c) noi dung RATIONALE.md sau dong tieu de bang dung khoi phu luc A-D cua HARNESS.md o commit base ghi trong test bang git show."
+  - "tools/tests/test_harness_split.py (file moi): doc file tai HEAD; bo qua dong nam trong khoi rao (dong mo va dong dong bang ba dau backtick) khi dem neo; kiem (a) moi cap ANCHOR/END khong trung trong moi file harness/HARNESS.md va harness/RATIONALE.md; (b) moi con tro dang 'harness/HARNESS.md#<ten neo>' va 'harness/RATIONALE.md#<ten neo>' (ten neo la chu hoa, so, gach duoi) trong file .md va .yaml cua repo (tru 03_output) tro toi neo co that; (c) noi dung RATIONALE.md sau dong tieu de bang dung khoi phu luc A-D cua HARNESS.md o commit base ghi trong test bang git show."
   - "Doi chung (DEC-0045): chay test tren ban sao da xoa cap neo CONCEPTS khoi harness/RATIONALE.md, va tren ban sao co them mot ky tu vao khoi da chuyen; ca hai phai FAIL; ghi vao run."
   - "done_when 1 → tools/tests/test_harness_split.py::test_rationale_moved_verbatim"
   - "done_when 2 → tools/tests/test_harness_split.py::test_harness_anchors_resolve"
@@ -1932,7 +1932,7 @@ verify: >-
   python -m pytest -q --tb=line tools/tests/test_harness_split.py
 done_when:
   - "harness/RATIONALE.md chua nguyen van phu luc A-D cua HARNESS.md o base; HARNESS.md khong con noi dung do."
-  - "Moi neo trong HARNESS.md va RATIONALE.md (ngoai khoi rao) khong trung; moi con tro HARNESS.md#X va RATIONALE.md#X trong repo phan giai duoc."
+  - "Moi neo trong HARNESS.md va RATIONALE.md (ngoai khoi rao) khong trung; moi con tro HARNESS.md#<ten neo> va RATIONALE.md#<ten neo> trong repo phan giai duoc."
   - "validate.py --strict --drift khong co loi moi so voi base; VERSION tang mot muc PATCH."
 size: "1 session · 5 files"
 depends_on: [TK-0047]
