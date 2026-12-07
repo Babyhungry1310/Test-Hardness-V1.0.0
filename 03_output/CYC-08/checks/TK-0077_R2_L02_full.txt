@@ -1,0 +1,1 @@
+HEAD (12 ky tu): dfacfae67fb5. tools/tests toan bo: 1 failed, 647 passed, 2 skipped; hong: test_hooks.py::test_pre_push_reject_and_allow (trung nen base, khong test hong moi).

@@ -1,0 +1,2 @@
+Base origin/main 9eb9a5bea9b0 (12 ky tu); khoi 8.1-8.4 giong het o BASE_SHA 05c392643320 (test). Digest khoi 8.1-8.4 tai base (dong 603-658, moi dong co xuong dong cuoi): sha256:f966bd77ba2c1f90472b21107b46887eb0058aa664aefcebe31d515263b06e83
+Nen toan bo tools/tests tai base: 1 failed, 646 passed, 2 skipped; hong: test_hooks.py::test_pre_push_reject_and_allow

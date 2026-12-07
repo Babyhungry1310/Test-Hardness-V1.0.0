@@ -1,0 +1,5 @@
+L02 verify: python -m pytest -q --tb=line tools/tests/test_harness_split.py
+3 passed in 1.64s (exit 0; gom test_rationale_moved_verbatim, test_harness_anchors_resolve, test_data_contract_moved_verbatim)
+freeze: python -m pytest -q tools/tests/test_storage_freeze.py tools/tests/test_trace_open.py
+9 passed in 12.21s (exit 0)
+head (12 ky tu): dfacfae67fb5
