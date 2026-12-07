@@ -1,0 +1,4 @@
+Doi chung DEC-0045 (ban sao tu head dfacfae67fb5, worktree tam da go):
+ctl_a: xoa tieu de 8.3 khoi DATA_CONTRACT.md -> FAILED test_data_contract_moved_verbatim; 1 failed, 2 passed; exit 1
+ctl_b: them 1 ky tu vao cau 8.4 trong DATA_CONTRACT.md -> FAILED test_data_contract_moved_verbatim; 1 failed, 2 passed; exit 1
+Ket qua: ca hai FAIL (dung ky vong).

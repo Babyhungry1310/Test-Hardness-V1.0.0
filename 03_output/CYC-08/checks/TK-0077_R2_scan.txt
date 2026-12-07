@@ -1,0 +1,2 @@
+scan.py: harness/HARNESS.md QUARANTINE, hai ly do (dangerous_automerge, impersonation_owner_approved) y het base 9eb9a5bea9b0 (ke thua, chap nhan). harness/DATA_CONTRACT.md ALLOW. harness/VERSION ALLOW. tools/tests/test_harness_split.py ALLOW.
+quet_profile_hook --hook tools/hooks/pre-push: findings rong cho 4 tep commit.
