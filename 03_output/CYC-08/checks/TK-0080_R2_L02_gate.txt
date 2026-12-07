@@ -1,0 +1,4 @@
+lenh: python -X utf8 tools/ci/run_checks.py --base <SHA đầy đủ của origin/main lúc giao> --head <SHA đầy đủ của HEAD>
+exit: 0
+dong cuoi: RUN_CHECKS OK
+tom tat: pre-push (base) exit 0; injection_scan: quet 2, WARN 0, bo qua 0, mot phan 0, loi doc 0

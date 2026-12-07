@@ -1,0 +1,3 @@
+lenh: verify (biểu thức nguyên văn trong tệp .py ngoài repo) chạy trên bản sao tạm detached của commit A, sau khi đổi → thành -> ở luật 18 (chỉ bản sao, worktree tạm đã xóa)
+exit: 1 (AssertionError) → FAIL như kỳ vọng DEC-0045
+đối chứng: verify trên commit A (chưa đổi) cho exit 0 (xem TK-0080_R2_L02_verify.txt)

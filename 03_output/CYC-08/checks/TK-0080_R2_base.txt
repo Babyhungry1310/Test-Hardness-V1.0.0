@@ -1,0 +1,5 @@
+Nen (origin/main lúc giao, worktree tạm detached, --branch main)
+lenh: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+exit: 0
+dau ra nguyen van:
+{"status": "PASS", "c9": "PASS", "issues": []}
