@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0067 | ACTIVE | TK-0048: ghi nhận R3 BLOCKED, hủy TK-0048, lập thẻ TK-0079 không sửa tệp đóng băng, TK-0077 đổi depends_on
 - DEC-0066 | ACTIVE | TK-0048: ghi nhận R1 và R2 BLOCKED, sửa thẻ TK-0048 và TK-0077, cho phép R3 là lượt cuối
 - DEC-0065 | ACTIVE | Tách HARNESS.md: TK-0048 (phụ lục A–D → RATIONALE.md) và TK-0077 (mục 8 → DATA_CONTRACT.md)
 - DEC-0064 | ACTIVE | Ghi nhận phân loại finding O3.4 chạy lại trên Windows và điều kiện bật; O3.4 vẫn tắt
@@ -20,10 +21,9 @@ PROFILE: SHORT
 - DEC-0061 | ACTIVE | Đóng khảo sát A/B hook pre-push ở CHƯA KẾT LUẬN, giữ baseline
 - DEC-0060 | ACTIVE | Mở vòng 2 khảo sát A/B hook pre-push bằng gói 2.3 có canh gác
 - DEC-0059 | ACTIVE | Cho phép khảo sát A/B hook pre-push song song TK-0048
-- DEC-0058 | ACTIVE | Ghi nhận TK-0047 R2, khép kế hoạch Avoid Blocked, chuyển việc còn mở
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- Bước 4 theo DEC-0065 và DEC-0066: TK-0048 R3 (lượt cuối; lệnh 🔒 OWNER cấp khi Run bắt đầu) rồi TK-0077 (B4a2); mỗi Run cần lệnh 🔒 riêng.
+- Bước 4 theo DEC-0065, DEC-0066 và DEC-0067: TK-0079 (thay TK-0048 đã hủy; không sửa tệp đóng băng) rồi TK-0077 (B4a2); mỗi Run cần lệnh 🔒 riêng do OWNER cấp khi Run bắt đầu. LEAD rà `write_scope` với `freeze_manifest.json` và A7 của DEC-0064 trước khi giao thẻ (DEC-0067 B6).
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
 - Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline (DEC-0061).
 - TK-0075 xong (PR #176): hook trả về trong hạn tổng 150 giây; RSK-0007 đóng (DEC-0062 B4). O3.4 vẫn tắt, còn các điều kiện của DEC-0055.
