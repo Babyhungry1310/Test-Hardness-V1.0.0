@@ -1,0 +1,5 @@
+Quet quet_profile_hook.py --hook tools/hooks/pre-push (findings rong) va tools/scan.py:
+harness/HARNESS.md: profile findings rong; scan.py QUARANTINE, hai ly do dangerous_automerge va impersonation_owner_approved, y het ban base (ke thua, chap nhan)
+harness/RATIONALE.md: profile findings rong; scan.py ALLOW (tep moi)
+harness/VERSION: profile findings rong; scan.py ALLOW
+tools/tests/test_harness_split.py: profile findings rong; scan.py ALLOW (tep moi)

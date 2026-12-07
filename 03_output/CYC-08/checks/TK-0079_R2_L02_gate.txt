@@ -1,0 +1,4 @@
+python tools/ci/run_checks.py --base <SHA origin/main, lay luc chay> --head <HEAD commit lam xong>
+Commit lam xong: e68e50a980dd (12 ky tu: e68e50a980dd)
+Base: 05c392643320
+RUN_CHECKS OK (exit 0)
