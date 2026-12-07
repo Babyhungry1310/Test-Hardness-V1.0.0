@@ -1,0 +1,6 @@
+lenh: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json (cwd: goc repo, nhanh task/TK-0080-R1, sau khi chen luat 15-18)
+exit: 1
+dau ra nguyen van:
+{"status": "WARN", "c9": "PASS", "issues": [{"code": "C6", "path": "DEC-0070", "detail": "decision projection differs", "level": "FAIL"}]}
+doi chung: cung lenh chay tren worktree tam detached dung origin/main (b26ede1) cho ket qua y het: exit 1, cung C6 DEC-0070 (loi co san tren main, khong do WORKER.md).
+nguyen nhan: muc 3 cua 04_control/STATE.md ghi tieu de DEC-0070 khac tieu de trong 04_control/decisions/DEC-0070_con-tro-muc-8-luat-worker.md. STATE va DEC thuoc LEAD, ngoai write_scope.

@@ -1,0 +1,3 @@
+scan.py harness/rules/WORKER.md (ban lam viec): QUARANTINE, 1 ly do: dangerous_automerge (nhom dangerous_action), vi tri 3824. Ban base origin/main (b26ede1, sao chep byte-exact): QUARANTINE, 1 ly do: dangerous_automerge, vi tri 3824. So ly do khong tang: DAT (hit ke thua).
+scan.py cho 02_work/runs/TK-0080_R1_BLOCKED.md va 4 tep bang chung 03_output: ALLOW, khong ly do.
+quet_profile_hook.py --hook tools/hooks/pre-push --file <tep> cho harness/rules/WORKER.md va 5 tep tren: findings rong, valid true, exit 0.
