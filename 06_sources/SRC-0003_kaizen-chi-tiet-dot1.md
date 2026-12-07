@@ -65,7 +65,10 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0048 | TK | Tach phu luc A-D sang RATIONALE.md; neo chuyen huong; POINTER_GRAMMAR; VERSION — Đ4-A · task/ · T2 · depends_on [TK-0047] · batch B4a · HUY (DEC-0067) |
 | TK-0079 | TK | Thay TK-0048: tach phu luc A-D sang RATIONALE.md; neo chuyen huong; VERSION; khong sua POINTER_GRAMMAR (tep dong bang) — Đ4-A · task/ · T2 · depends_on [TK-0047] · batch B4a |
 | TK-0077 | TK | Tach muc 8 sang DATA_CONTRACT.md; tieu de chuyen huong; VERSION — Đ4-A · task/ · T2 · depends_on [TK-0079] · batch B4a2 |
-| TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; VERSION — Đ4-B · upgrade/ · T1 · depends_on [TK-0079, TK-0077] · batch B4b |
+| TK-0080 | TK | Them luat 15-18 vao WORKER.md (-X utf8, validate --strict --drift, quet ke thua, mui ten done_check) — Đ4-A · task/ · T2 · depends_on [TK-0077] · batch B4a3 |
+| TK-0081 | TK | Con tro muc 8.x trong 5 tep harness/ tro sang DATA_CONTRACT.md — Đ4-A · task/ · T2 · depends_on [TK-0080] · batch B4a4 |
+| TK-0082 | TK | Con tro muc 8.x trong schemas/EVOLUTION, STATUS_GRAMMAR, SPEC_ORCA_PROMPT, SPEC_TOOLS — Đ4-A · task/ · T2 · depends_on [TK-0081] · batch B4a5 |
+| TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; con tro muc 8.x trong LEAD.md va HARNESS.md; luat tu kiem the; VERSION gom TK-0080..TK-0082 — Đ4-B · upgrade/ · T1 · depends_on [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] · batch B4b |
 | TK-0050 | TK | Them C5 C7 C12 C13 vao validate/CI; nen output H3-7 (ban du+hash; context tom tat+path) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
 | TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050] · batch B5a |
 | TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
@@ -119,7 +122,10 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | B3f | batch | `B3f \| tasks: TK-0047 \| after: B3e` |
 | B4a | batch | `B4a \| tasks: TK-0079 \| after: B3f` |
 | B4a2 | batch | `B4a2 \| tasks: TK-0077 \| after: B4a` |
-| B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a2` |
+| B4a3 | batch | `B4a3 \| tasks: TK-0080 \| after: B4a2` |
+| B4a4 | batch | `B4a4 \| tasks: TK-0081 \| after: B4a3` |
+| B4a5 | batch | `B4a5 \| tasks: TK-0082 \| after: B4a4` |
+| B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a5` |
 | B4c | batch | `B4c \| tasks: TK-0050 \| after: B4b` |
 | B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c` |
 | B5b | batch | `B5b \| tasks: TK-0052 \| after: B5a` |
@@ -240,7 +246,10 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | TK-0048 | Đ4-A | task/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0047] | B4a | vừa (hủy, DEC-0067) |
 | TK-0079 | Đ4-A | task/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0047] | B4a | vừa |
 | TK-0077 | Đ4-A | task/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0079] | B4a2 | vừa |
-| TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0079, TK-0077] | B4b | vừa |
+| TK-0080 | Đ4-A | task/ 🔒 | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0077] | B4a3 | nhẹ |
+| TK-0081 | Đ4-A | task/ 🔒 | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0080] | B4a4 | nhẹ |
+| TK-0082 | Đ4-A | task/ 🔒 | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0081] | B4a5 | nhẹ |
+| TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] | B4b | vừa |
 | TK-0050 | Đ4-C | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0049] | B4c | nặng |
 | TK-0051 | Đ5-A | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W2 | [TK-0050] | B5a | nhẹ |
 | TK-0052 | Đ5-B | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W1 | [TK-0051] | B5b | nhẹ–vừa |
@@ -284,7 +293,10 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B3f | tasks: TK-0047 | after: B3e
     - B4a | tasks: TK-0079 | after: B3f
     - B4a2 | tasks: TK-0077 | after: B4a
-    - B4b | tasks: TK-0049 | after: B4a2
+    - B4a3 | tasks: TK-0080 | after: B4a2
+    - B4a4 | tasks: TK-0081 | after: B4a3
+    - B4a5 | tasks: TK-0082 | after: B4a4
+    - B4b | tasks: TK-0049 | after: B4a5
     - B4c | tasks: TK-0050 | after: B4b
     - B5a | tasks: TK-0051 | after: B4c
     - B5b | tasks: TK-0052 | after: B5a
@@ -305,7 +317,8 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3a2 --> B3b[B3b TK-0043] --> B3c[B3c TK-0044] --> B3d[B3d TK-0045]
       O31((O3.1)) --> B3d
       B3d --> B3d2[B3d2 TK-0073] --> B3d3[B3d3 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
-      B3f --> B4a[B4a TK-0079] --> B4a2[B4a2 TK-0077] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
+      B3f --> B4a[B4a TK-0079] --> B4a2[B4a2 TK-0077] --> B4a3[B4a3 TK-0080] --> B4a4[B4a4 TK-0081]
+      B4a4 --> B4a5[B4a5 TK-0082] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
       B4c --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
 <!-- /code:mermaid -->
 
@@ -2050,6 +2063,198 @@ fixes: ""
 log_level: LOOP
 max_loops: 3
 ```
+
+### TK-0080 — B4a3 · `task/` 🔒 (luật WORKER 15–18, DEC-0070)
+
+```yaml
+schema: 1
+id: TK-0080
+cycle: CYC-08
+origin: DEC-0070
+assignee: W1
+goal: "Them 4 luat 15-18 vao harness/rules/WORKER.md: -X utf8, validate --strict --drift, quet ke thua, mui ten trong done_check; khong doi luat 1-14."
+write_scope:
+  - harness/rules/WORKER.md
+constraints:
+  - "Chen dung 4 dong duoi day, nguyen van tung byte, ngay sau dong bat dau bang '14. Gọi script đúng lúc' (luat 14); khong doi dong nao khac. Khong danh so lai."
+  - "Hit ke thua (DEC-0068 B5 muc 4): harness/rules/WORKER.md o base da la QUARANTINE theo scan.py; so ly do theo tung quy tac khong tang la dat, khong phai loi."
+  - "Dong 15: 15. Mọi lệnh Python chạy với `-X utf8` (bắt buộc trên Windows), ví dụ `python -X utf8 tools/validate.py …`. Tệp văn bản đọc và ghi bằng UTF-8, xuống dòng `\\n`, không BOM; tin commit cũng không BOM."
+  - "Dong 16: 16. `validate` luôn chạy với `--strict --drift`, cùng các đối số task ghi (thường là `python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json`); phải mã 0 và `PASS`. Ghi đúng lệnh đã chạy vào bằng chứng."
+  - "Dong 17: 17. Quét kế thừa trước commit: chạy `scan` cho mọi tệp mới hoặc đổi. Tệp đổi không được có lý do mới so với cùng tệp ở base (lý do đã có ở base là kế thừa, chấm như G5); tệp mới phải `ALLOW`; `BLOCK` luôn dừng. Có lý do mới thì dừng, nộp `BLOCKED` với `escalate: yes`."
+  - "Dong 18: 18. Mỗi dòng `done_check` có dạng `n → <đường dẫn>`: mũi tên `→` (U+2192), không dùng `->`; đường dẫn phải có trong `evidence` và tồn tại (`validate` kiểm)."
+  - "Moi lenh Python chay voi -X utf8. Sua bang script Python doc va ghi UTF-8, giu nguyen kieu xuong dong cua base, khong BOM."
+  - "Tep dong bang (DEC-0064 B4, DEC-0067): khong sua tools/tests/data/freeze_manifest.json, tep nao trong 33 tep A7 cua DEC-0064, harness/schemas/POINTER_GRAMMAR.md, harness/schemas/LOG_GRAMMAR.md. Khong sua DEC, DSC, SRC (ban ghi lich su)."
+  - "Khong nang harness/VERSION va khong sua harness/HARNESS.md trong the nay; lan nang PATCH gop vao TK-0049 (DEC-0070 B3)."
+  - "Khong hang so hex dai (DEC-0068): khong ghi chuoi hex dai vao tep nao duoc commit ngoai 03_output. Bang chung o 03_output ghi digest dang sha256:<hex> viet lien trong cau."
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; quet_profile_hook --file cho findings rong voi moi tep doi va moi tep bang chung. Co hit moi thi dung, bao LEAD."
+  - "Commit khong BOM (DEC-0068): viet tin commit ra tep UTF-8 khong BOM roi git commit -F; truoc khi day kiem git log -1 --format=%B khong bat dau bang BOM."
+  - "Truoc khi day nhanh: python -X utf8 tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3). O3.4 giu tat."
+  - "Doi chung (DEC-0045): chay verify tren ban sao da doi '→' thanh '->' o luat 18; phai FAIL; ghi vao run."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao run: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "done_when 3 → chay rieng, ghi vao run: git diff --numstat origin/main...HEAD"
+inputs:
+  - harness/rules/WORKER.md
+read_also:
+  - DEC-0070
+line_budget: 10
+verify: >-
+  python -X utf8 -c "import pathlib,re;L=pathlib.Path('harness/rules/WORKER.md').read_text(encoding='utf-8').splitlines();N=[int(m.group(1)) for m in (re.match(r'(\d+)[.] ',l) for l in L) if m];assert N==list(range(1,19)),N;T={n:l for n,l in ((int(l.split('.')[0]),l) for l in L if re.match(r'\d+[.] ',l))};assert '-X utf8' in T[15] and '--strict --drift' in T[16] and 'k\u1ebf th\u1eeba' in T[17] and '\u2192' in T[18] and '->' in T[18]"
+done_when:
+  - "WORKER.md co luat 15-18 dung nguyen van the; luat 1-14 va mau giu nguyen."
+  - "validate.py --strict --drift PASS; git diff --numstat chi co harness/rules/WORKER.md 4/0."
+size: "1 session · 1 file"
+depends_on: [TK-0077]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0081 — B4a4 · `task/` 🔒 (con trỏ mục 8.x trong 5 tệp `harness/`, DEC-0070)
+
+```yaml
+schema: 1
+id: TK-0081
+cycle: CYC-08
+origin: DEC-0070
+assignee: W1
+goal: "Cap nhat cho nhac 'muc 8.x' trong 5 tep harness/ tro sang tep DATA_CONTRACT cua mục 8 (sau TK-0077); khong doi noi dung khac."
+write_scope:
+  - harness/CHAT_UX.md
+  - harness/GIT_CONVENTIONS.md
+  - harness/extensions/README.md
+  - harness/tools/README.md
+  - harness/tools/BUILD_TASKS.md
+constraints:
+  - "Chi thay dung cac chuoi duoi day; moi chuoi xuat hien dung mot lan o base luc giao (kiem truoc khi sua, khac thi dung, bao LEAD). Khong doi dong nao khac."
+  - "Hit ke thua (DEC-0068 B5 muc 4): harness/GIT_CONVENTIONS.md, harness/extensions/README.md, harness/tools/README.md o base da la QUARANTINE theo scan.py; so ly do theo tung quy tac khong tang la dat, khong phai loi."
+  - "Thay trong harness/CHAT_UX.md: '(`harness/HARNESS.md` mục 8.4)' → '(`harness/DATA_CONTRACT.md` mục 8.4)'"
+  - "Thay trong harness/GIT_CONVENTIONS.md: 'Cấm (`harness/HARNESS.md` mục 8.4)' → 'Cấm (`harness/DATA_CONTRACT.md` mục 8.4)'"
+  - "Thay trong harness/extensions/README.md: 'tuân mục 8.4 như code bàn giao' → 'tuân `harness/DATA_CONTRACT.md` mục 8.4 như code bàn giao'"
+  - "Thay trong harness/extensions/README.md: 'của nó (mục 8.4).' → 'của nó (`harness/DATA_CONTRACT.md` mục 8.4).'"
+  - "Thay trong harness/tools/README.md: 'lỗi định dạng mục 8.2)' → 'lỗi định dạng `harness/DATA_CONTRACT.md` mục 8.2)'"
+  - "Thay trong harness/tools/README.md: 'danh sách ở `harness/HARNESS.md` mục 8.3' → 'danh sách ở `harness/DATA_CONTRACT.md` mục 8.3'"
+  - "Thay trong harness/tools/BUILD_TASKS.md: 'Code tuân mục 8.4:' → 'Code tuân `harness/DATA_CONTRACT.md` mục 8.4:'"
+  - "Thay trong harness/tools/BUILD_TASKS.md: '`AUTOFIX` theo mục 8.2' → '`AUTOFIX` theo `harness/DATA_CONTRACT.md` mục 8.2'"
+  - "Moi lenh Python chay voi -X utf8. Sua bang script Python doc va ghi UTF-8, giu nguyen kieu xuong dong cua base, khong BOM."
+  - "Tep dong bang (DEC-0064 B4, DEC-0067): khong sua tools/tests/data/freeze_manifest.json, tep nao trong 33 tep A7 cua DEC-0064, harness/schemas/POINTER_GRAMMAR.md, harness/schemas/LOG_GRAMMAR.md. Khong sua DEC, DSC, SRC (ban ghi lich su)."
+  - "Khong nang harness/VERSION va khong sua harness/HARNESS.md trong the nay; lan nang PATCH gop vao TK-0049 (DEC-0070 B3)."
+  - "Khong hang so hex dai (DEC-0068): khong ghi chuoi hex dai vao tep nao duoc commit ngoai 03_output. Bang chung o 03_output ghi digest dang sha256:<hex> viet lien trong cau."
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; quet_profile_hook --file cho findings rong voi moi tep doi va moi tep bang chung. Co hit moi thi dung, bao LEAD."
+  - "Commit khong BOM (DEC-0068): viet tin commit ra tep UTF-8 khong BOM roi git commit -F; truoc khi day kiem git log -1 --format=%B khong bat dau bang BOM."
+  - "Truoc khi day nhanh: python -X utf8 tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3). O3.4 giu tat."
+  - "Doi chung (DEC-0045): tra lai cho thay muc 8.3 trong harness/tools/README.md ve ban cu tren ban sao; verify phai FAIL; ghi vao run."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao run: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "done_when 3 → chay rieng, ghi vao run: git diff --numstat origin/main...HEAD"
+inputs:
+  - harness/CHAT_UX.md
+  - harness/GIT_CONVENTIONS.md
+  - harness/extensions/README.md
+  - harness/tools/README.md
+  - harness/tools/BUILD_TASKS.md
+  - harness/DATA_CONTRACT.md
+read_also:
+  - DEC-0070
+line_budget: 20
+verify: >-
+  python -X utf8 -c "import pathlib,re;E={'harness/CHAT_UX.md': 1, 'harness/GIT_CONVENTIONS.md': 1, 'harness/extensions/README.md': 2, 'harness/tools/README.md': 2, 'harness/tools/BUILD_TASKS.md': 2};B=[(f,n) for f in E for n,l in enumerate(pathlib.Path(f).read_text(encoding='utf-8').splitlines(),1) if re.search(r'm\u1ee5c 8[.][1-4]',l) and 'DATA_CONTRACT.md' not in l];C={f:len(re.findall(r'DATA_CONTRACT[.]md.? m\u1ee5c 8[.][1-4]',pathlib.Path(f).read_text(encoding='utf-8'))) for f in E};assert not B,B;assert C==E,C"
+done_when:
+  - "Moi cho nhac muc 8.1-8.4 trong 5 tep tro toi harness/DATA_CONTRACT.md; dem dung so cho thay."
+  - "validate.py --strict --drift PASS; git diff --numstat dung: harness/CHAT_UX.md 1/1, harness/GIT_CONVENTIONS.md 1/1, harness/extensions/README.md 2/2, harness/tools/README.md 2/2, harness/tools/BUILD_TASKS.md 2/2."
+size: "1 session · 5 files"
+depends_on: [TK-0080]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0082 — B4a5 · `task/` 🔒 (con trỏ mục 8.x trong `schemas/` và `01_plan/`, DEC-0070)
+
+```yaml
+schema: 1
+id: TK-0082
+cycle: CYC-08
+origin: DEC-0070
+assignee: W1
+goal: "Cap nhat cho nhac 'muc 8.x' trong 2 tep harness/schemas/ va 2 tep 01_plan/ tro sang tep DATA_CONTRACT cua mục 8; khong doi noi dung khac."
+write_scope:
+  - harness/schemas/EVOLUTION.md
+  - harness/schemas/STATUS_GRAMMAR.md
+  - 01_plan/SPEC_ORCA_PROMPT.md
+  - 01_plan/SPEC_TOOLS.md
+constraints:
+  - "Chi thay dung cac chuoi duoi day; moi chuoi xuat hien dung mot lan o base luc giao (kiem truoc khi sua, khac thi dung, bao LEAD). Khong doi dong nao khac. EVOLUTION.md: muc 11 van o harness/HARNESS.md."
+  - "Hit ke thua (DEC-0068 B5 muc 4): 01_plan/SPEC_ORCA_PROMPT.md o base da la QUARANTINE theo scan.py; so ly do theo tung quy tac khong tang la dat, khong phai loi."
+  - "Thay trong harness/schemas/EVOLUTION.md: 'Theo `harness/HARNESS.md` mục 8.1 và 11.' → 'Theo `harness/DATA_CONTRACT.md` mục 8.1 và `harness/HARNESS.md` mục 11.'"
+  - "Thay trong harness/schemas/STATUS_GRAMMAR.md: 'là `REJECT` (mục 8.2).' → 'là `REJECT` (`harness/DATA_CONTRACT.md` mục 8.2).'"
+  - "Thay trong 01_plan/SPEC_ORCA_PROMPT.md: 'C14 của harness/HARNESS.md mục 8.3;' → 'C14 của harness/DATA_CONTRACT.md mục 8.3;'"
+  - "Thay trong 01_plan/SPEC_TOOLS.md: 'Code tuân `harness/HARNESS.md` mục 8.4:' → 'Code tuân `harness/DATA_CONTRACT.md` mục 8.4:'"
+  - "Moi lenh Python chay voi -X utf8. Sua bang script Python doc va ghi UTF-8, giu nguyen kieu xuong dong cua base, khong BOM."
+  - "Tep dong bang (DEC-0064 B4, DEC-0067): khong sua tools/tests/data/freeze_manifest.json, tep nao trong 33 tep A7 cua DEC-0064, harness/schemas/POINTER_GRAMMAR.md, harness/schemas/LOG_GRAMMAR.md. Khong sua DEC, DSC, SRC (ban ghi lich su)."
+  - "Khong nang harness/VERSION va khong sua harness/HARNESS.md trong the nay; lan nang PATCH gop vao TK-0049 (DEC-0070 B3)."
+  - "Khong hang so hex dai (DEC-0068): khong ghi chuoi hex dai vao tep nao duoc commit ngoai 03_output. Bang chung o 03_output ghi digest dang sha256:<hex> viet lien trong cau."
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; quet_profile_hook --file cho findings rong voi moi tep doi va moi tep bang chung. Co hit moi thi dung, bao LEAD."
+  - "Commit khong BOM (DEC-0068): viet tin commit ra tep UTF-8 khong BOM roi git commit -F; truoc khi day kiem git log -1 --format=%B khong bat dau bang BOM."
+  - "Truoc khi day nhanh: python -X utf8 tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3). O3.4 giu tat."
+  - "Doi chung (DEC-0045): tra lai cho thay trong harness/schemas/STATUS_GRAMMAR.md ve ban cu tren ban sao; verify phai FAIL; ghi vao run."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao run: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "done_when 3 → chay rieng, ghi vao run: git diff --numstat origin/main...HEAD"
+inputs:
+  - harness/schemas/EVOLUTION.md
+  - harness/schemas/STATUS_GRAMMAR.md
+  - 01_plan/SPEC_ORCA_PROMPT.md
+  - 01_plan/SPEC_TOOLS.md
+  - harness/DATA_CONTRACT.md
+read_also:
+  - DEC-0070
+line_budget: 20
+verify: >-
+  python -X utf8 -c "import pathlib,re;E={'harness/schemas/EVOLUTION.md': 1, 'harness/schemas/STATUS_GRAMMAR.md': 1, '01_plan/SPEC_ORCA_PROMPT.md': 1, '01_plan/SPEC_TOOLS.md': 1};B=[(f,n) for f in E for n,l in enumerate(pathlib.Path(f).read_text(encoding='utf-8').splitlines(),1) if re.search(r'm\u1ee5c 8[.][1-4]',l) and 'DATA_CONTRACT.md' not in l];C={f:len(re.findall(r'DATA_CONTRACT[.]md.? m\u1ee5c 8[.][1-4]',pathlib.Path(f).read_text(encoding='utf-8'))) for f in E};assert not B,B;assert C==E,C"
+done_when:
+  - "Moi cho nhac muc 8.1-8.4 trong 4 tep tro toi harness/DATA_CONTRACT.md; dem dung so cho thay."
+  - "validate.py --strict --drift PASS; git diff --numstat dung: harness/schemas/EVOLUTION.md 1/1, harness/schemas/STATUS_GRAMMAR.md 1/1, 01_plan/SPEC_ORCA_PROMPT.md 1/1, 01_plan/SPEC_TOOLS.md 1/1."
+size: "1 session · 4 files"
+depends_on: [TK-0081]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0049 — bổ sung ràng buộc (DEC-0070 B2), chép vào thẻ khi viết đầu Bước 4
+
+Lý do: TK-0049 viết lại `harness/rules/LEAD.md` (ở `d39ed19` có 1982 từ, đếm bằng `split()`), và `write_scope` của nó đã có `harness/VERSION` và `harness/HARNESS.md`. Mọi sửa `LEAD.md` trước TK-0049 sẽ bị viết đè. Vì vậy con trỏ mục 8.x trong `LEAD.md`, `HARNESS.md` và luật tự kiểm của LEAD được đưa vào TK-0049, không mở thẻ riêng.
+
+`write_scope` giữ 3 mục: `harness/rules/LEAD.md`, `harness/VERSION`, `harness/HARNESS.md`.
+
+#### Thêm vào `depends_on`
+`[TK-0079, TK-0077, TK-0080, TK-0081, TK-0082]`
+
+#### Ràng buộc thêm (LEAD chép vào thẻ khi viết thẻ đầu Bước 4)
+
+1. `LEAD.md` mới có một luật tự kiểm thẻ, nội dung tối thiểu như dưới (khoảng 90 từ, tính trong ngân sách 1300 từ). Số luật do bản viết lại quyết định.
+
+   > NN. Trước khi giao thẻ, LEAD tự kiểm và dán kết quả vào PR sửa thẻ: (1) `write_scope` ≤ 5 mục, không có tệp trong `tools/tests/data/freeze_manifest.json` hay bảng A7 của DEC-0064; (2) không ràng buộc nào bắt ghi hằng số hex dài vào tệp commit; (3) tệp mẫu hoặc bản nháp có thể sinh hằng số đã qua `quet_profile_hook --file`, `findings` rỗng; (4) thẻ ghi rõ tệp có hit kế thừa; (5) mọi SHA hay hex sẽ vào tệp commit, kể cả SHA 12 ký tự, đã quét trước trên một dòng mẫu, `findings` rỗng (DEC-0068 B5, DEC-0069 B4).
+
+2. Mọi chỗ nhắc mục 8.1–8.4 trong `LEAD.md` mới trỏ tới `harness/DATA_CONTRACT.md`. Ở `d39ed19` có hai chỗ (luật 27 và 42); bản viết lại giữ nghĩa, chỉ đổi tệp đích.
+3. `HARNESS.md`: thay đúng bốn chuỗi `HARNESS.md` dưới (mỗi chuỗi xuất hiện một lần ở `d39ed19`), cùng dòng `Phiên bản` khớp `harness/VERSION` (C12). Không đổi dòng nào khác.
+
+Danh sách thay (gồm cả hai chỗ trong `LEAD.md` ở `d39ed19`, để đối chiếu):
+
+   - `harness/rules/LEAD.md`: chuỗi cũ `` rà tay theo `harness/HARNESS.md` mục 8.3) `` → chuỗi mới `` rà tay theo `harness/DATA_CONTRACT.md` mục 8.3) ``
+   - `harness/rules/LEAD.md`: chuỗi cũ `` rà tay `harness/HARNESS.md` mục 8.3; `` → chuỗi mới `` rà tay `harness/DATA_CONTRACT.md` mục 8.3; ``
+   - `harness/HARNESS.md`: chuỗi cũ `` theo danh sách kiểm ở mục 8.3 | `` → chuỗi mới `` theo danh sách kiểm ở `harness/DATA_CONTRACT.md` mục 8.3 | ``
+   - `harness/HARNESS.md`: chuỗi cũ `` | Cấm (mục 8.4) | `` → chuỗi mới `` | Cấm (`harness/DATA_CONTRACT.md` mục 8.4) | ``
+   - `harness/HARNESS.md`: chuỗi cũ `` ba kết quả mục 8.2; `` → chuỗi mới `` ba kết quả `harness/DATA_CONTRACT.md` mục 8.2; ``
+   - `harness/HARNESS.md`: chuỗi cũ `` và phải tuân mục 8.4. `` → chuỗi mới `` và phải tuân `harness/DATA_CONTRACT.md` mục 8.4. ``
+
+4. `harness/VERSION`: nâng một mức so với base lúc giao. Lần nâng này gồm cả thay đổi của TK-0080, TK-0081, TK-0082 (DEC-0070 B3). Ghi rõ trong tin commit.
+5. `HARNESS.md` có hit kế thừa (QUARANTINE ở base); `LEAD.md` cũng vậy. So lý do theo từng quy tắc không tăng là đạt.
+6. Các ràng buộc chung giống TK-0081: `-X utf8`, tệp đóng băng, không hằng số hex, quét kế thừa, commit không BOM, `run_checks`, `validate --strict --drift --open-lead 0`.
+7. Đếm từ: dùng `-X utf8` khi chạy lệnh `verify` của TK-0049 trên Windows.
+
+Không đổi: mục tiêu ≤ 1300 từ, thứ tự prefix H3-2, "không sửa WORKER.md trong task này" (WORKER.md đã sửa ở TK-0080).
 
 ### Bước 3–5 — không thẻ YAML trong P6d (Q-E)
 
