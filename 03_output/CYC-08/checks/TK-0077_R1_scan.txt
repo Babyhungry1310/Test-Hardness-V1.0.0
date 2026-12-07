@@ -1,0 +1,5 @@
+Quet quet_profile_hook.py --hook tools/hooks/pre-push (tren tep tai goc repo) va tools/scan.py:
+harness/HARNESS.md: scan.py QUARANTINE, hai ly do dangerous_automerge va impersonation_owner_approved, giong het ban base (ke thua, chap nhan); profile findings rong.
+harness/DATA_CONTRACT.md: scan.py ALLOW (tep moi); profile findings rong.
+harness/VERSION: scan.py ALLOW; profile findings rong.
+tools/tests/test_harness_split.py: scan.py ALLOW; profile co 1 finding loai "Hex High Entropy String" tai dong 16 (khai bao hang so SHA base 12 ky tu cua test moi). Ban base cua tep nay khong co finding. DUNG: BLOCKED, khong lach.
