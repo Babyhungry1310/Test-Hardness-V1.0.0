@@ -1,1 +1,5 @@
-cho ket qua validate (se ghi sau khi chay)
+lenh: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+chay sau commit run record va commit bang chung (HEAD B, cwd la goc repo, nhanh task/TK-0080-R2)
+exit: 0
+dau ra nguyen van:
+{"status": "PASS", "c9": "PASS", "issues": []}
