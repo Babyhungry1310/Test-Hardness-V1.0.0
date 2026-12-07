@@ -1961,7 +1961,7 @@ write_scope:
   - tools/tests/test_harness_split.py
 constraints:
   - "Doc lai dai dong o base luc giao: tu dong '## PHỤ LỤC A' den het file (tai 3c93761 la dong 730 den 1104). Chi doc dong dau, dong cuoi va cac dong ANCHOR, END, tieu de ## trong dai; chi tinh dong tu viet vao line_budget."
-  - "Chuyen bang script Python doc va ghi UTF-8, newline \\n; khoi chuyen giong het ban goc tung byte; khong viet lai, khong sua chinh ta, khong them rao (mau phu luc D da nam trong khoi rao yaml co san). Digest khoi (moi dong co xuong dong cuoi) phai bang sha256:fd87c424a3ea9aaafa963df8a9d0cbbfdf283bd53ab634db16f6ffa71ceb0542 (DEC-0066 A7); lech thi dung, bao LEAD."
+  - "Chuyen bang script Python doc va ghi UTF-8, newline \\n; khoi chuyen giong het ban goc tung byte; khong viet lai, khong sua chinh ta, khong them rao (mau phu luc D da nam trong khoi rao yaml co san). Digest khoi (moi dong co xuong dong cuoi) chi kiem bang script mot lan luc lam: tinh sha256 khoi o base, so voi gia tri o 03_output/CYC-08/checks/TK-0048_R3_base.txt (dong digest khoi phu luc A-D); lech thi dung, bao LEAD; khop thi ghi ket qua vao bang chung o 03_output (DEC-0068)."
   - "harness/RATIONALE.md: dong dau la tieu de '# RATIONALE — Phu luc cua HARNESS'; cau noi sau do noi day la phu luc A-D chuyen tu harness/HARNESS.md va neu dang con tro 'harness/RATIONALE.md#<ten neo>' cho hai neo CONCEPTS va THEORIES; sau do la khoi da chuyen."
   - "harness/HARNESS.md: thay khoi da chuyen bang tieu de '## PHỤ LỤC A–D' va bon dong: cap neo CONCEPTS bao mot cau 'Da chuyen sang harness/RATIONALE.md#CONCEPTS'; cap neo THEORIES bao mot cau tuong tu; mot cau noi phu luc C va D o harness/RATIONALE.md. Khong doi dong nao khac cua HARNESS.md, tru dong 'Phiên bản' (dong 10) doi cung so voi harness/VERSION (C12, DEC-0065 B10)."
   - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
@@ -1975,6 +1975,9 @@ constraints:
   - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong duoc co ly do moi so voi ban cung tep o base (cach G5 cham, hit co san la ke thua); BLOCK luon dung; tep moi phai ALLOW; quet_profile_hook cho findings rong voi moi tep moi hoac doi. Co hit moi thi dung, bao LEAD."
   - "SHA base trong test (DEC-0066): test tu kiem luc chay git rev-parse --verify <SHA 12 ky tu>^{commit} tra dung mot commit va commit do la base da ghi; khong lay base bang lenh Git dong nhu merge-base."
   - "Kiem tep dong bang (DEC-0067): truoc khi day nhanh chay python -m pytest -q tools/tests/test_storage_freeze.py tools/tests/test_trace_open.py phai xanh; tools/tests day du chay nen phai khong co hong moi so voi do nen o base."
+  - "Khong hang so hex dai (DEC-0068): khong ghi chuoi hex dai (SHA day du, digest sha256) vao tep nao duoc commit ngoai 03_output, ke ca tools/tests/test_harness_split.py va ban ghi run; test (c) chi so khoi voi base bang git show, khong dung hang so digest. Bang chung o 03_output ghi digest dang sha256:<hex> viet lien trong cau, khong dat trong ngoac kep, khong viet thanh dong key: hex rieng."
+  - "Quet bang chung (DEC-0068): truoc commit chay quet_profile_hook --file cho tung tep bang chung o 03_output va tung tep duoc commit; findings phai rong; scan.py moi tep theo quy tac DEC-0066. HARNESS.md co hit ke thua (hai ly do QUARANTINE o base) la ke thua, khong phai loi."
+  - "Commit khong BOM (DEC-0068): viet tin commit ra tep UTF-8 khong BOM roi git commit -F; truoc khi day kiem git log -1 --format=%B khong bat dau bang BOM."
   - "Truoc khi day nhanh: python tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3); commit tam trong bang chung ghi SHA 12 ky tu. O3.4 giu tat."
 inputs:
   - harness/HARNESS.md
@@ -2018,6 +2021,9 @@ constraints:
   - "harness/HARNESS.md: giu dong '## 8. Hợp đồng dữ liệu'; thay noi dung 8.1-8.4 bang mot cau 'Da chuyen sang harness/DATA_CONTRACT.md' va bon dong liet ke 8.1 Schema, 8.2 Ba ket qua kiem tra, 8.3 Cac kiem tra tren moi PR, 8.4 Quy tac khong ghi chu. Khong doi dong nao khac, tru dong 'Phiên bản' (dong 10) doi cung so voi harness/VERSION (C12, DEC-0065 B10)."
   - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
   - "Tep dong bang (DEC-0064 B4, DEC-0067): khong sua harness/schemas/POINTER_GRAMMAR.md, tools/tests/data/freeze_manifest.json hay tep nao trong 33 tep A7 cua DEC-0064; khong sua cho nhac 'muc 8.x' o file khac. Truoc khi day nhanh chay python -m pytest -q tools/tests/test_storage_freeze.py tools/tests/test_trace_open.py phai xanh."
+  - "Khong hang so hex dai (DEC-0068): khong ghi chuoi hex dai (SHA day du, digest sha256) vao tep nao duoc commit ngoai 03_output, ke ca tools/tests/test_harness_split.py va ban ghi run; test chi so khoi voi base bang git show. Bang chung o 03_output ghi digest dang sha256:<hex> viet lien trong cau, khong dat trong ngoac kep, khong viet thanh dong key: hex rieng."
+  - "Quet bang chung (DEC-0068): truoc commit chay quet_profile_hook --file cho tung tep bang chung o 03_output va tung tep duoc commit; findings phai rong. HARNESS.md co hit ke thua (hai ly do QUARANTINE o base) la ke thua, khong phai loi."
+  - "Commit khong BOM (DEC-0068): viet tin commit ra tep UTF-8 khong BOM roi git commit -F; truoc khi day kiem git log -1 --format=%B khong bat dau bang BOM."
   - "E20: duoc sua tools/tests/test_harness_split.py de them test; khong doi assertion dang co."
   - "Test moi kiem: (a) DATA_CONTRACT.md chua bon tieu de 8.1-8.4; (b) noi dung 8.1-8.4 giong het khoi o commit base ghi trong test (SHA 12 ky tu, khong dung chuoi hex 40 ky tu); (c) HARNESS.md con tieu de '## 8.' va dong chuyen huong, khong con noi dung 8.1-8.4."
   - "Doi chung (DEC-0045): chay test moi tren ban sao da xoa tieu de 8.3 khoi DATA_CONTRACT.md; phai FAIL; ghi vao run."
