@@ -62,8 +62,9 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0045 | TK | CI verify windows-latest tren PR; pre-push detect-secrets; chan exit 3; permissions contents read — Đ3 · task/ · T2 · depends_on [TK-0044] · batch B3d |
 | TK-0046 | TK | Template diem dung E4; cach ly verify E6; LF/raw E9/E22; binary allowlist E24; VERSION — Đ3b · upgrade/ · T2 · depends_on [TK-0045] · batch B3e |
 | TK-0047 | TK | Implement va bat kiem C9 (con tro/origin DEC ACTIVE) trong validate; merge truoc moi tach file Buoc 4 — Đ3-C9 · task/ · T2 · depends_on [TK-0046] · batch B3f |
-| TK-0048 | TK | Tach phu luc A-D sang RATIONALE.md; tach muc 8 sang DATA_CONTRACT.md; cap nhat neo/con tro; VERSION — Đ4-A · upgrade/ · T2 · depends_on [TK-0047] · batch B4a |
-| TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; VERSION — Đ4-B · upgrade/ · T1 · depends_on [TK-0048] · batch B4b |
+| TK-0048 | TK | Tach phu luc A-D sang RATIONALE.md; neo chuyen huong; POINTER_GRAMMAR; VERSION — Đ4-A · task/ · T2 · depends_on [TK-0047] · batch B4a |
+| TK-0077 | TK | Tach muc 8 sang DATA_CONTRACT.md; tieu de chuyen huong; VERSION — Đ4-A · task/ · T2 · depends_on [TK-0048] · batch B4a2 |
+| TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; VERSION — Đ4-B · upgrade/ · T1 · depends_on [TK-0048, TK-0077] · batch B4b |
 | TK-0050 | TK | Them C5 C7 C12 C13 vao validate/CI; nen output H3-7 (ban du+hash; context tom tat+path) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
 | TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050] · batch B5a |
 | TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
@@ -87,7 +88,7 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | O3.2 | O | OWNER: Chốt mẫu warn&gt;20% (Q7); chấp nhận C9 cuối B3 (Q13) — đầu ra: Số PR mẫu; YES C9 — cổng: Trước đóng B3 |
 | O3.3 | O | OWNER: 6 merge B3: TK-0042…TK-0047 — đầu ra: C9 trên main — cổng: Trước B4 |
 | L4.0 | L | LEAD: Xác nhận C9 PASS trên main sau TK-0047 — đầu ra: Ghi nhận — cổng: Trước giao TK-0048 |
-| O4.1 | O | OWNER: 3 merge TK-0048…0050 — đầu ra: B4 xong — cổng: — |
+| O4.1 | O | OWNER: 4 merge TK-0048, TK-0077, TK-0049, TK-0050 — đầu ra: B4 xong — cổng: — |
 | L5.1 | L | LEAD: Chạy lại 3×2 phiên chuẩn; artifact local — đầu ra: Artifact local remasure — cổng: TK-0050 merged |
 | O5.1 | O | OWNER: Xác nhận bảng đối chứng so được — đầu ra: YES/NO — cổng: — |
 | O5.2–O5.3 | O | OWNER: Đ5-C: duyệt Kaizen 2; nhóm E về mẹ; CI required; điểm dừng &lt;15% token LEAD — đầu ra: Đóng Đợt 1 — cổng: — |
@@ -116,7 +117,8 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | B3c | batch | `B3c \| tasks: TK-0044 \| after: B3b` |
 | B3f | batch | `B3f \| tasks: TK-0047 \| after: B3e` |
 | B4a | batch | `B4a \| tasks: TK-0048 \| after: B3f` |
-| B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a` |
+| B4a2 | batch | `B4a2 \| tasks: TK-0077 \| after: B4a` |
+| B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a2` |
 | B4c | batch | `B4c \| tasks: TK-0050 \| after: B4b` |
 | B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c` |
 | B5b | batch | `B5b \| tasks: TK-0052 \| after: B5a` |
@@ -185,7 +187,7 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | Mã | Nghĩa rút gọn | Trạng thái P6d | Task / ghi chú | Bước đích |
 | --- | --- | --- | --- | --- |
 | E27 | Vai con ghi file + 1 dòng | ACCEPTED — gán khi viết thẻ đầu Bước | TK-0049 (khi viết thẻ B4) | Bước 4 |
-| E28 | Độ sâu đọc frontmatter | ACCEPTED — gán khi viết thẻ đầu Bước | TK-0048, TK-0049 | Bước 4 |
+| E28 | Độ sâu đọc frontmatter | ACCEPTED — gán khi viết thẻ đầu Bước | TK-0049 (DEC-0065 B6) | Bước 4 |
 | E29 | Vùng AUTO + state validate (không sync ghi) | ACCEPTED — gán khi viết thẻ đầu Bước | Thẻ Bước 3 (cùng state validate); marker AUTO không kiểm ở TK-0040 | Bước 3 |
 | E30 | Template checkpoint + đo CS4 (không script 50/70) | ACCEPTED — gán khi viết thẻ đầu Bước | TK-0038 (CS4), TK-0049 | Bước 4 |
 | E31 | Ba lý do tách việc (không ngưỡng free) | ACCEPTED — gán khi viết thẻ đầu Bước | TK-0049 | Bước 4 |
@@ -234,8 +236,9 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | TK-0074 | Đ3 | task/ 🔒 | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0073] | B3d3 | vừa |
 | TK-0046 | Đ3b | upgrade/ | T2 | WORKER (đề xuất: cx/gpt-6.1-terra) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W2 | [TK-0074] | B3e | vừa |
 | TK-0047 | Đ3-C9 | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0046] | B3f | vừa–nặng |
-| TK-0048 | Đ4-A | upgrade/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0047] | B4a | vừa |
-| TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0048] | B4b | vừa |
+| TK-0048 | Đ4-A | task/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0047] | B4a | vừa |
+| TK-0077 | Đ4-A | task/ | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0048] | B4a2 | vừa |
+| TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0048, TK-0077] | B4b | vừa |
 | TK-0050 | Đ4-C | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0049] | B4c | nặng |
 | TK-0051 | Đ5-A | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W2 | [TK-0050] | B5a | nhẹ |
 | TK-0052 | Đ5-B | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W1 | [TK-0051] | B5b | nhẹ–vừa |
@@ -278,7 +281,8 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B3e | tasks: TK-0046 | after: B3d3
     - B3f | tasks: TK-0047 | after: B3e
     - B4a | tasks: TK-0048 | after: B3f
-    - B4b | tasks: TK-0049 | after: B4a
+    - B4a2 | tasks: TK-0077 | after: B4a
+    - B4b | tasks: TK-0049 | after: B4a2
     - B4c | tasks: TK-0050 | after: B4b
     - B5a | tasks: TK-0051 | after: B4c
     - B5b | tasks: TK-0052 | after: B5a
@@ -299,7 +303,7 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3a2 --> B3b[B3b TK-0043] --> B3c[B3c TK-0044] --> B3d[B3d TK-0045]
       O31((O3.1)) --> B3d
       B3d --> B3d2[B3d2 TK-0073] --> B3d3[B3d3 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
-      B3f --> B4a[B4a TK-0048] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
+      B3f --> B4a[B4a TK-0048] --> B4a2[B4a2 TK-0077] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
       B4c --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
 <!-- /code:mermaid -->
 
@@ -330,7 +334,7 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
 | O3.2 | OWNER | Chốt mẫu warn&gt;20% (Q7); chấp nhận C9 cuối B3 (Q13) | — | Số PR mẫu; YES C9 | Trước đóng B3 |
 | O3.3 | OWNER | 6 merge B3: TK-0042…TK-0047 | PR | C9 trên main | Trước B4 |
 | L4.0 | LEAD | Xác nhận C9 PASS trên main sau TK-0047 | CI/validate | Ghi nhận | Trước giao TK-0048 |
-| O4.1 | OWNER | 3 merge TK-0048…0050 | PR | B4 xong | — |
+| O4.1 | OWNER | 4 merge TK-0048, TK-0077, TK-0049, TK-0050 | PR | B4 xong | — |
 | L5.1 | LEAD | Đo theo cặp (DEC-0033 mục B): 3×2 trên khung @ `7ad7aa6` và 3×2 trên khung sau TK-0050, cùng cặp model; artifact local | `baseline_session_spec.md`; điểm đo B1 | Artifact local remasure | TK-0050 merged |
 | O5.1 | OWNER | Xác nhận bảng đối chứng so được | Sau TK-0051 | YES/NO | — |
 | O5.2–O5.3 | OWNER | Đ5-C: duyệt Kaizen 2; nhóm E về mẹ; CI required; điểm dừng &lt;15% token LEAD | TK-0052 outputs | Đóng Đợt 1 | — |
@@ -1888,10 +1892,106 @@ log_level: LOOP
 max_loops: 3
 ```
 
+### TK-0048 — B4a · `task/` 🔒 (phụ lục A–D → RATIONALE.md, DEC-0065)
+
+```yaml
+schema: 1
+id: TK-0048
+cycle: CYC-08
+origin: DEC-0065
+assignee: W1
+goal: "Chuyen nguyen van phu luc A-D cua harness/HARNESS.md sang harness/RATIONALE.md; giu neo CONCEPTS va THEORIES chuyen huong trong HARNESS.md; them dong RATIONALE.md vao bang neo POINTER_GRAMMAR; nang VERSION mot muc PATCH."
+write_scope:
+  - harness/HARNESS.md
+  - harness/RATIONALE.md
+  - harness/VERSION
+  - harness/schemas/POINTER_GRAMMAR.md
+  - tools/tests/test_harness_split.py
+constraints:
+  - "Doc lai dai dong o base luc giao: tu dong '## PHỤ LỤC A' den het file (tai 3c93761 la dong 730 den 1104). Chi doc dong dau, dong cuoi va cac dong ANCHOR, END, tieu de ## trong dai; chi tinh dong tu viet vao line_budget."
+  - "Chuyen bang script Python doc va ghi UTF-8, newline \\n; khoi chuyen giong het ban goc tung byte; khong viet lai, khong sua chinh ta, khong them rao (mau phu luc D da nam trong khoi rao yaml co san)."
+  - "harness/RATIONALE.md: dong dau la tieu de '# RATIONALE — Phu luc cua HARNESS' va mot cau noi day la phu luc A-D chuyen tu harness/HARNESS.md; sau do la khoi da chuyen."
+  - "harness/HARNESS.md: thay khoi da chuyen bang tieu de '## PHỤ LỤC A–D' va bon dong: cap neo CONCEPTS bao mot cau 'Da chuyen sang harness/RATIONALE.md#CONCEPTS'; cap neo THEORIES bao mot cau tuong tu; mot cau noi phu luc C va D o harness/RATIONALE.md. Khong doi dong nao khac cua HARNESS.md, tru dong 'Phiên bản' (dong 10) doi cung so voi harness/VERSION (C12, DEC-0065 B10)."
+  - "harness/schemas/POINTER_GRAMMAR.md: chi them dong bang muc 3 '| `harness/RATIONALE.md` | `CONCEPTS` · `THEORIES` |' ngay sau dong cua harness/HARNESS.md; khong doi dong nao khac."
+  - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
+  - "Khong sua file nao khac; khong sua con tro cu o README.md, GLOSSARY.md, extensions, LEAD.md, SPEC hay ban ghi lich su; khong them neo BATCH_RULES vao bang muc 3."
+  - "tools/tests/test_harness_split.py (file moi): doc file tai HEAD; bo qua dong nam trong khoi rao (dong mo va dong dong bang ba dau backtick) khi dem neo; kiem (a) moi cap ANCHOR/END khong trung trong moi file harness/HARNESS.md va harness/RATIONALE.md; (b) moi con tro dang 'harness/HARNESS.md#X' va 'harness/RATIONALE.md#X' trong file .md va .yaml cua repo (tru 03_output) tro toi neo co that; (c) noi dung RATIONALE.md sau dong tieu de bang dung khoi phu luc A-D cua HARNESS.md o commit base ghi trong test bang git show."
+  - "Doi chung (DEC-0045): chay test tren ban sao da xoa cap neo CONCEPTS khoi harness/RATIONALE.md, va tren ban sao co them mot ky tu vao khoi da chuyen; ca hai phai FAIL; ghi vao run."
+  - "done_when 1 → tools/tests/test_harness_split.py::test_rationale_moved_verbatim"
+  - "done_when 2 → tools/tests/test_harness_split.py::test_harness_anchors_resolve"
+  - "done_when 3 → chay rieng, ghi vao run: python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "Truoc khi day nhanh: python tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3); commit tam trong bang chung ghi SHA 12 ky tu. O3.4 giu tat."
+inputs:
+  - harness/HARNESS.md
+  - harness/schemas/POINTER_GRAMMAR.md
+  - harness/VERSION
+read_also:
+  - DEC-0065
+line_budget: 250
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_harness_split.py
+done_when:
+  - "harness/RATIONALE.md chua nguyen van phu luc A-D cua HARNESS.md o base; HARNESS.md khong con noi dung do."
+  - "Moi neo trong HARNESS.md va RATIONALE.md (ngoai khoi rao) khong trung; moi con tro HARNESS.md#X va RATIONALE.md#X trong repo phan giai duoc."
+  - "validate.py --strict --drift khong co loi moi so voi base; VERSION tang mot muc PATCH."
+size: "1 session · 5 files"
+depends_on: [TK-0047]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0077 — B4a2 · `task/` 🔒 (mục 8 → DATA_CONTRACT.md, DEC-0065)
+
+```yaml
+schema: 1
+id: TK-0077
+cycle: CYC-08
+origin: DEC-0065
+assignee: W1
+goal: "Chuyen nguyen van muc 8 (Hop dong du lieu, 8.1-8.4) cua harness/HARNESS.md sang harness/DATA_CONTRACT.md; giu tieu de ## 8 chuyen huong trong HARNESS.md; nang VERSION mot muc PATCH."
+write_scope:
+  - harness/HARNESS.md
+  - harness/DATA_CONTRACT.md
+  - harness/VERSION
+  - tools/tests/test_harness_split.py
+constraints:
+  - "Doc lai dai dong o base luc giao: tu dong '## 8. Hợp đồng dữ liệu' den truoc dong '## 9.' (tai 3c93761 la dong 601 den 659). Chi tinh dong tu viet vao line_budget."
+  - "Chuyen bang script Python doc va ghi UTF-8, newline \\n; cac dong '### 8.1' den '### 8.4' va noi dung cua chung giong het ban goc tung byte, giu nguyen danh so."
+  - "harness/DATA_CONTRACT.md: dong dau '# DATA_CONTRACT — Muc 8 cua HARNESS' va mot cau noi nguon; sau do la cac muc 8.1-8.4 da chuyen. Khong them neo."
+  - "harness/HARNESS.md: giu dong '## 8. Hợp đồng dữ liệu'; thay noi dung 8.1-8.4 bang mot cau 'Da chuyen sang harness/DATA_CONTRACT.md' va bon dong liet ke 8.1 Schema, 8.2 Ba ket qua kiem tra, 8.3 Cac kiem tra tren moi PR, 8.4 Quy tac khong ghi chu. Khong doi dong nao khac, tru dong 'Phiên bản' (dong 10) doi cung so voi harness/VERSION (C12, DEC-0065 B10)."
+  - "harness/VERSION: nang mot muc PATCH so voi VERSION o base luc giao."
+  - "Khong sua harness/schemas/POINTER_GRAMMAR.md; khong sua cho nhac 'muc 8.x' o file khac."
+  - "E20: duoc sua tools/tests/test_harness_split.py de them test; khong doi assertion dang co."
+  - "Test moi kiem: (a) DATA_CONTRACT.md chua bon tieu de 8.1-8.4; (b) noi dung 8.1-8.4 giong het khoi o commit base ghi trong test; (c) HARNESS.md con tieu de '## 8.' va dong chuyen huong, khong con noi dung 8.1-8.4."
+  - "Doi chung (DEC-0045): chay test moi tren ban sao da xoa tieu de 8.3 khoi DATA_CONTRACT.md; phai FAIL; ghi vao run."
+  - "done_when 1 → tools/tests/test_harness_split.py::test_data_contract_moved_verbatim"
+  - "done_when 2 → chay rieng, ghi vao run: python tools/validate.py --base origin/main --strict --drift --open-lead 0 --json phai ma 0 va status PASS"
+  - "Truoc khi day nhanh: python tools/ci/run_checks.py --base <SHA base> --head <HEAD> phai ra RUN_CHECKS OK (DEC-0058 B3); commit tam trong bang chung ghi SHA 12 ky tu. O3.4 giu tat."
+inputs:
+  - harness/HARNESS.md
+  - harness/VERSION
+  - tools/tests/test_harness_split.py
+read_also:
+  - DEC-0065
+line_budget: 200
+verify: >-
+  python -m pytest -q --tb=line tools/tests/test_harness_split.py
+done_when:
+  - "harness/DATA_CONTRACT.md chua nguyen van muc 8.1-8.4 cua HARNESS.md o base, giu danh so; HARNESS.md giu tieu de ## 8 va dong chuyen huong."
+  - "validate.py --strict --drift khong co loi moi so voi base; VERSION tang mot muc PATCH."
+size: "1 session · 4 files"
+depends_on: [TK-0048]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
 ### Bước 3–5 — không thẻ YAML trong P6d (Q-E)
 
 Chỉ áp **Bảng delta** (và đồ thị batch). Thẻ YAML đủ trường cho TK-0042…TK-0052 / TK-0055/0056/0059 viết ở đầu mỗi Bước, PR `lead/` riêng, sau khi có số đo L1.1.
 Thẻ P5 của TK-0043, 0044, 0046, 0049 **không sửa nghĩa** trong P6d (SAI LỆCH 3).
+
 Thẻ YAML P5 của TK-0042…TK-0052: bản gốc ở `06_sources/SRC-0003_kaizen-chi-tiet-dot1.md` @ `7ad7aa6`; thẻ đầu Bước lấy bản đó làm gốc và chỉ áp Bảng delta (DEC-0033).
 
 ---
