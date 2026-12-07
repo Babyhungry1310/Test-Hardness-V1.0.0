@@ -48,6 +48,7 @@ Biểu thức đầy đủ (giống `$defs.pointer` trong các schema):
 | `CYC-nn_PASS.md` | `ACCEPTANCE` · `QUESTIONS` |
 | `SPEC_<MODULE>.md` | Do LEAD đặt theo đặc tả |
 | `harness/HARNESS.md` | `CONCEPTS` · `THEORIES` |
+| `harness/RATIONALE.md` | `CONCEPTS` · `THEORIES` |
 | Tài liệu khác của khung trong `harness/tools/`, `harness/extensions/` | Do LEAD đặt theo tài liệu, đổi qua PR như mọi file 🔒 của `harness/` |
 | Task, run, `RVW` | Không có neo; thuần YAML |
 
