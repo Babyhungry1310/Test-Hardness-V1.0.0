@@ -1,0 +1,5 @@
+TK-0079 R1 do nen (base origin/main 597159e059fa, worktree tam detached, da xoa sau do)
+
+python -m pytest -q --tb=line tools/tests
+1 failed, 644 passed, 2 skipped (743 s)
+Test hong (nen): tools/tests/test_hooks.py::test_pre_push_reject_and_allow (moi truong Windows, da biet)

@@ -1,0 +1,17 @@
+TK-0079 R1 L01 verify
+base: 597159e059fa (origin/main)
+worktree: task/TK-0079-R1 (chua commit tep harness/ va test moi, xem TK-0079_R1_scan.txt)
+
+1. python -m pytest -q --tb=line tools/tests/test_harness_split.py
+   2 passed (test_rationale_moved_verbatim, test_harness_anchors_resolve)
+
+2. python -m pytest -q tools/tests/test_storage_freeze.py tools/tests/test_trace_open.py
+   9 passed
+
+3. Doi chieu khoi phu luc A-D (worker, truoc khi ghi):
+   khoi tu "## PHU LUC A" den het file o base: 375 dong, khop digest DEC-0066 A7 (fd87c424...)
+   RATIONALE.md: dong 1 tieu de, dong 2 cau dan, dong 3 trong, tu dong 4 la khoi, khop tung byte voi base.
+
+4. Tep dong bang: harness/schemas/POINTER_GRAMMAR.md va tools/tests/data/freeze_manifest.json KHONG bi sua (git status).
+
+5. validate.py --base origin/main --strict --drift --open-lead 0 --json: CHUA CHAY (dung o cong quet, xem TK-0079_R1_scan.txt).
