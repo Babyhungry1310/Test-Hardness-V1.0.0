@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0069 | ACTIVE | TK-0077: ghi nhận R1 BLOCKED (hằng số SHA bị hook báo), sửa thẻ TK-0077, R2 là lượt cuối
 - DEC-0068 | ACTIVE | TK-0079: ghi nhận R1 BLOCKED, sửa thẻ TK-0079 và TK-0077 (không hằng số hex dài), R2 là lượt cuối
 - DEC-0067 | ACTIVE | TK-0048: ghi nhận R3 BLOCKED, hủy TK-0048, lập thẻ TK-0079 không sửa tệp đóng băng, TK-0077 đổi depends_on
 - DEC-0066 | ACTIVE | TK-0048: ghi nhận R1 và R2 BLOCKED, sửa thẻ TK-0048 và TK-0077, cho phép R3 là lượt cuối
@@ -20,10 +21,9 @@ PROFILE: SHORT
 - DEC-0063 | ACTIVE | Đưa thẻ TK-0076 (G11 Windows) và TK-0067 vào SRC-0003
 - DEC-0062 | ACTIVE | TK-0075: hook pre-push trả về trong hạn tổng khi lệnh con quá hạn (RSK-0007)
 - DEC-0061 | ACTIVE | Đóng khảo sát A/B hook pre-push ở CHƯA KẾT LUẬN, giữ baseline
-- DEC-0060 | ACTIVE | Mở vòng 2 khảo sát A/B hook pre-push bằng gói 2.3 có canh gác
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- Bước 4 theo DEC-0065, DEC-0067 và DEC-0068: TK-0079 R2 (lượt cuối; thay TK-0048 đã hủy; không sửa tệp đóng băng) rồi TK-0077 (B4a2); mỗi Run cần lệnh 🔒 riêng do OWNER cấp khi Run bắt đầu. LEAD chạy danh sách tự kiểm thẻ (DEC-0068 B5) và dán kết quả vào PR sửa thẻ trước khi giao.
+- Bước 4 theo DEC-0065, DEC-0068 và DEC-0069: TK-0079 xong (VERSION 1.1.2); TK-0077 R2 (lượt cuối, B4a2) cần lệnh 🔒 riêng do OWNER cấp khi Run bắt đầu. LEAD chạy danh sách tự kiểm thẻ (DEC-0068 B5, DEC-0069 B4) và dán kết quả vào PR sửa thẻ trước khi giao.
 - Việc riêng (DEC-0058 B4): TK-0067 trước Đ5-C; O3.4 kèm kiểm máy B9; G11 Windows.
 - Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline (DEC-0061).
 - TK-0075 xong (PR #176): hook trả về trong hạn tổng 150 giây; RSK-0007 đóng (DEC-0062 B4). O3.4 vẫn tắt, còn các điều kiện của DEC-0055.
