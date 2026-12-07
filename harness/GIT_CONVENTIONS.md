@@ -68,7 +68,7 @@ Dữ liệu tạm và log nằm ở `<project>.local\`, ngoài mọi worktree, n
 | Thẻ phát hành | `v<MAJOR>.<MINOR>.<PATCH>` cho sản phẩm, độc lập với `harness/VERSION` |
 | Nhánh release | `release/<x.y>`, chỉ tạo khi phải bảo trì một bản đã phát hành |
 | Không commit | Sản phẩm build, thư mục gói tải về, file môi trường. Chỉ commit file mẫu môi trường không chứa giá trị thật |
-| Ghi chú trong code | Cấm (`harness/HARNESS.md` mục 8.4) |
+| Ghi chú trong code | Cấm (`harness/DATA_CONTRACT.md` mục 8.4) |
 
 ## 7. Nhánh kiểm định
 

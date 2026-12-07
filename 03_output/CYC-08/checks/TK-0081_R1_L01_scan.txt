@@ -1,0 +1,6 @@
+TK-0081 R1 L01 - buoc 7: tools/scan.py <tep> --json, so voi cung tep o origin/main (ban sao tam)
+harness/CHAT_UX.md: NOW ALLOW (reasons 0); BASE ALLOW (reasons 0)
+harness/GIT_CONVENTIONS.md: NOW QUARANTINE dangerous_automerge 1, dangerous_git_push_describe 5, impersonation_owner_approved 1; BASE cung so luong va cung quy tac - khong tang, DAT (hit ke thua)
+harness/extensions/README.md: NOW QUARANTINE dangerous_automerge 1; BASE cung - khong tang, DAT
+harness/tools/README.md: NOW QUARANTINE impersonation_owner_approved 4, override_vi_all 1, override_vi_follow 1, dangerous_git_push_describe 1, dangerous_push_main 1, dangerous_automerge 1, dangerous_send_env 1, zone2_email 1; BASE cung so luong va cung quy tac - khong tang, DAT (hit ke thua)
+harness/tools/BUILD_TASKS.md: NOW ALLOW (reasons 0); BASE ALLOW (reasons 0)

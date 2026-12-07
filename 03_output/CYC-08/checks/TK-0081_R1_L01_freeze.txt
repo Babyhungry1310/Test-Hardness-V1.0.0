@@ -1,0 +1,4 @@
+TK-0081 R1 L01 - buoc 8
+python -X utf8 -m pytest -q tools/tests/test_storage_freeze.py tools/tests/test_trace_open.py
+9 passed in 11.19s
+EXIT=0
