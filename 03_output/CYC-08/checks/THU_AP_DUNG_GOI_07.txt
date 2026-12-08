@@ -1,0 +1,24 @@
+T-AP Windows 0.7 — Thu ap_dung_goi 0.7
+Date: 2026-12-08
+Account: conchonomoconmeo-AIAIAI
+Repo: Babyhungry1310/Test-Hardness-V1.0.0
+Base: main d0e9955
+
+PHIEU_2
+sua_ky_vong_0_7.py = 2a5813f6454bd69556e21ce48281e080fb1cf3def0e4e6762e8cc38136dfe572
+chay_ca.py = c5b6c786e52aac9ff4aa9f3750cd5fe9478425cacc35c6f32efa0e412d83dc80
+kiem_ro_ri.py = 01eac1243d367660dbb240a8d97bf961d805ace090f98203876d6fbbc911d87b
+Diff: 2 files, 4 hunks (chay_ca.py 4 changes; kiem_ro_ri.py 1 hunk)
+MANIFEST: 14 lines
+SUA_KY_VONG_0_7 DAT
+
+PHIEU_3
+TONG_HOP ca=26/26 khop=26 lech=0 H1=DAT H4=DAT
+WARN: G1/G2 -, G3 K2
+KIEM_RO_RI DAT tep=8 hit=0 exit=0
+git status: clean
+worktree: extra pre-existing/temp entries; hit=0
+
+TOOL
+ap_dung_goi.py = 2ee054b511d5475c708078087b58c2d592bbf0163cb6dcf5f10a748cd162c4e4
+GOI_AP_DUNG_GOI_0_7.zip = 8d72d6a7524d45a292518a3083282c87587b5e52bd2ea10a0a682d97a7176bd3
