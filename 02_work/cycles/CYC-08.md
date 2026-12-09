@@ -54,4 +54,5 @@ origin: "01_plan/PLAN.md#CYC_08"
 - TK-0080 | run: R2 | outcome: DONE | PR #202 @ 90f74a1
 - TK-0081 | run: R1 | outcome: DONE | PR #203 @ f2cb02c
 - TK-0083 | run: none | outcome: DONE | PR #207 @ bf0b17f
+- TK-0084 | run: R1 | outcome: DONE | PR #210 @ ad2f586
 <!-- END: TASKS -->
