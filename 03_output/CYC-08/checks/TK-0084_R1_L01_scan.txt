@@ -1,0 +1,4 @@
+TK-0084 R1 L01 - tools/scan.py <tep>, so voi cung tep o origin/main (ban sao tam)
+02_work/cycles/CYC-08.md: NOW ALLOW (reasons 0); BASE ALLOW (reasons 0)
+tools/README.md: NOW WARN dangerous_git_push_describe 1; BASE WARN dangerous_git_push_describe 1 - ke thua, khong tang, DAT
+quet_profile_hook --file: ca 2 tep findings rong, profile_ok true

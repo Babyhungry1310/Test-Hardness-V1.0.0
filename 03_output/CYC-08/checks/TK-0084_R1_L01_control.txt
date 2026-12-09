@@ -1,0 +1,5 @@
+TK-0084 R1 L01 - doi chung DEC-0045 (sau commit e767323)
+buoc 1: git checkout origin/main -- tools/README.md
+ket qua: verify exit 1, AssertionError (dat)
+buoc 2: git checkout HEAD -- tools/README.md
+ket qua: verify exit 0; git status --porcelain khong con tools/README.md

@@ -1,0 +1,10 @@
+TK-0084 R1 L01 - run_checks va gate (head e767323; chay lai sau commit tep run o cuoi tep)
+lenh: python -X utf8 tools/ci/run_checks.py --base origin/main --head e767323
+exit: 0
+dong cuoi: RUN_CHECKS OK
+lenh: python -X utf8 tools/gate.py --base origin/main --head e767323 --scope 02_work/cycles/CYC-08.md tools/README.md --run-tools-tests --timeout 1800
+exit: 0
+dong cuoi: GATE - d2fb2ca..e767323: DAT - FAIL: - - WARN: -
+moi truong: PYTHONPATH tam bo trong cua so chay; batch_check khong -I: PASS
+thoi gian tools/tests: gate khong in, khong do
+sau commit tep run (head 220a466): run_checks exit 0 RUN_CHECKS OK; gate exit 0 DAT - FAIL: - - WARN: -
