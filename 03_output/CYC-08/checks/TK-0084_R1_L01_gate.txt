@@ -7,4 +7,4 @@ exit: 0
 dong cuoi: GATE - d2fb2ca..e767323: DAT - FAIL: - - WARN: -
 moi truong: PYTHONPATH tam bo trong cua so chay; batch_check khong -I: PASS
 thoi gian tools/tests: gate khong in, khong do
-sau commit tep run (head <7 KY TU>): run_checks exit 0 RUN_CHECKS OK; gate exit 0 DAT - FAIL: - - WARN: -
+sau commit tep run (head 220a466): run_checks exit 0 RUN_CHECKS OK; gate exit 0 DAT - FAIL: - - WARN: -
