@@ -13,6 +13,7 @@ PROFILE: SHORT
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
 - DEC-0070 | ACTIVE | Cập nhật con trỏ mục 8.x sau TK-0077 và luật WORKER: ba thẻ TK-0080..TK-0082, phần LEAD.md gộp vào TK-0049
+- DEC-0071 | ACTIVE | Nhập ap_dung_goi 0.7 vào tools/ (TK-0083), Phiếu 2/3 DAT, PR ready
 - DEC-0069 | ACTIVE | TK-0077: ghi nhận R1 BLOCKED (hằng số SHA bị hook báo), sửa thẻ TK-0077, R2 là lượt cuối
 - DEC-0068 | ACTIVE | TK-0079: ghi nhận R1 BLOCKED, sửa thẻ TK-0079 và TK-0077 (không hằng số hex dài), R2 là lượt cuối
 - DEC-0067 | ACTIVE | TK-0048: ghi nhận R3 BLOCKED, hủy TK-0048, lập thẻ TK-0079 không sửa tệp đóng băng, TK-0077 đổi depends_on
