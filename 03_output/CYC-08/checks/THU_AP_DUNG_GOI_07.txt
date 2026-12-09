@@ -1,6 +1,5 @@
 T-AP Windows 0.7 — Thu ap_dung_goi 0.7
 Date: 2026-12-08
-Account: conchonomoconmeo-AIAIAI
 Repo: Babyhungry1310/Test-Hardness-V1.0.0
 Base: main d0e9955
 

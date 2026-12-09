@@ -15,7 +15,7 @@ affects:
   - tools/ap_dung_goi.py
   - 04_control/STATE.md
   - 03_output/CYC-08/checks/THU_AP_DUNG_GOI_07.txt
-keywords: [ap-dung-goi, 0.7, tools, nhap, phi-2, phi-3]
+keywords: [ap-dung-goi, 0.7, tools, nhap, phieu-2, phieu-3]
 ---
 ## Status (newest first)
 - 2026-12-08 | ACTIVE
