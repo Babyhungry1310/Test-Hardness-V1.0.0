@@ -1,0 +1,4 @@
+TK-0084 R1 L01 - verify cua the (B2)
+lenh: python -X utf8 -c "xem the TK-0084 truong verify"
+truoc commit (sau B1): exit 0, khong in
+sau commit e767323: exit 0, khong in
