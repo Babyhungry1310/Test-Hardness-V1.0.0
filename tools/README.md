@@ -39,6 +39,11 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - `01_plan/PLAN.md` `based_on`: mọi `DEC` phải `ACTIVE` (LEAD luật 21); PLAN có front matter mà thiếu hoặc rỗng `based_on` là FAIL.
 - Phạm vi: `C9 PASS` nghĩa là đạt R1–R6 (`origin`, `DEC` trong `constraints`, `based_on`); C9 không tra `read_also`, `inputs`, `depends_on`, `fixes`.
 - JSON có thêm khóa `c9` (`PASS`/`FAIL`/`CAN_KIEM_TRA`); dòng tổng kết là `FAIL` hoặc `CAN_KIEM_TRA` khi C9 có mục, và mã thoát là 1 kể cả không có `--strict`. `CAN_KIEM_TRA` không bao giờ tính là PASS.
+### `tools/ap_dung_goi.py`
+- Mục đích: Áp gói zip của Worker lên cây tạm dựng từ base, nghiệm thu A1–A6 và K1–K6, rồi đối chiếu báo cáo với commit thật (DEC-0071).
+- Lệnh mẫu: `python -X utf8 tools/ap_dung_goi.py ap --nghiem-thu --repo . --goi <zip> --zip-sha256 sha256:<hex> --base <SHA base> --scope <path> --profile-scanner <quet_profile_hook.py> --out <tệp ngoài repo>`. Mã thoát của `ap`: 0 `DAT`, 3 `DAT_MOT_PHAN`, 1 `KHONG_DAT`, 2 lỗi dùng.
+- Đầu vào / Đầu ra: Lệnh con `moi-truong`, `ap`, `doi-chieu`, `so-sanh`; `--json` cho JSON. Ra dòng tóm tắt `AP_DUNG_GOI ...` và báo cáo có vân tay; `doi-chieu` ra `DOI_CHIEU KHOP` hoặc `LECH`.
+- Không làm: Không commit, không ghi object vào repo thật, không chạy validate hay gate (báo cáo ghi `validate=CHUA_CHAY`), không dùng scanner đi kèm trong gói.
 ### `tools/assign_audit.py`
 - Mục đích: Đối chiếu phân công model giữa `MODEL_MATRIX.md`, `MODEL_CATALOG.md`, run và RVW; kiểm tra tính độc lập REVIEWER.
 - Lệnh mẫu: `python tools/assign_audit.py --root . --cycle CYC-01` (mã thoát: 0). Mã thoát: 0 đạt, 1 sai lệch, 2 lỗi đối số/file.
