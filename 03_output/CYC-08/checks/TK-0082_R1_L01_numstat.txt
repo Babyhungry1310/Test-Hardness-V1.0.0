@@ -1,0 +1,5 @@
+Command: git diff --numstat origin/main...HEAD
+1	1	01_plan/SPEC_ORCA_PROMPT.md
+1	1	01_plan/SPEC_TOOLS.md
+1	1	harness/schemas/EVOLUTION.md
+1	1	harness/schemas/STATUS_GRAMMAR.md

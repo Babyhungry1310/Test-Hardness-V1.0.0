@@ -1,0 +1,2 @@
+Command: python -I -X utf8 -c "import pathlib,re;E={'harness/schemas/EVOLUTION.md': 1, 'harness/schemas/STATUS_GRAMMAR.md': 1, '01_plan/SPEC_ORCA_PROMPT.md': 1, '01_plan/SPEC_TOOLS.md': 1};B=[(f,n) for f in E for n,l in enumerate(pathlib.Path(f).read_text(encoding='utf-8').splitlines(),1) if re.search(r'm\u1ee5c 8[.][1-4]',l) and 'DATA_CONTRACT.md' not in l];C={f:len(re.findall(r'DATA_CONTRACT[.]md.? m\u1ee5c 8[.][1-4]',pathlib.Path(f).read_text(encoding='utf-8'))) for f in E};assert not B,B;assert C==E,C"
+Exit: 0; stdout/stderr empty.
