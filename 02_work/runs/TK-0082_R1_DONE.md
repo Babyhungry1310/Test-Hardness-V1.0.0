@@ -3,7 +3,7 @@ schema: 1
 task: TK-0082
 run: 1
 outcome: DONE
-model: "gpt-6"
+model: "gpt-6-luna"
 branch: task/TK-0082-R1
 outputs:
   - harness/schemas/EVOLUTION.md
@@ -16,8 +16,11 @@ evidence:
   - 03_output/CYC-08/checks/TK-0082_R1_L01_control.txt
   - 03_output/CYC-08/checks/TK-0082_R1_L01_numstat.txt
   - 03_output/CYC-08/checks/TK-0082_R1_L01_scan.txt
+  - 03_output/CYC-08/checks/TK-0082_R1_L01_validate.txt
+  - 03_output/CYC-08/checks/TK-0082_R1_L01_gate.txt
 done_check:
   - "1 → 03_output/CYC-08/checks/TK-0082_R1_L01_verify.txt"
+  - "2 → 03_output/CYC-08/checks/TK-0082_R1_L01_validate.txt"
   - "2 → 03_output/CYC-08/checks/TK-0082_R1_L01_numstat.txt"
 loops: ["L01 | PASS | verify=0 control=FAIL numstat=4x1/1"]
 deviations:
