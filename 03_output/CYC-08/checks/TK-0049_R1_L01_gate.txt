@@ -1,0 +1,4 @@
+TK-0049 R1 L01 - gate
+gate --task TK-0049: exit 2 - "không thấy thẻ TK-0049 trong 06_sources/SRC-0003_kaizen-chi-tiet-dot1.md @ base" (SRC-0003 chi co dong bang, khong co block YAML id: TK-0049)
+gate --scope harness/rules/LEAD.md harness/HARNESS.md harness/VERSION --run-tools-tests: exit 0
+GATE - aebf5bea8c48..95673ee4cafc: ĐẠT · FAIL: - · WARN: -
