@@ -1,8 +1,5 @@
-Scan command: python -X utf8 tools/scan.py --json <file>
-Changed product files:
-- tools/c_checks.py: ALLOW, no reasons.
-- tools/tests/test_c_checks.py: ALLOW, no reasons.
-- tools/validate.py: ALLOW, no reasons.
-- tools/README.md: WARN dangerous_git_push_describe; inherited unchanged from base README.
-Evidence files scanned: apply, control, replay, scan, and verify logs; all ALLOW with no reasons.
-Base comparison: tools/README.md has the same dangerous_git_push_describe warning at base; no new scan reasons were found.
+Command: python -X utf8 tools/scan.py --json <file>
+All changed product, run, and evidence files scanned.
+ALLOW with no reasons: tools/c_checks.py, tools/tests/test_c_checks.py, tools/validate.py, run record, and all check evidence files.
+tools/README.md: WARN dangerous_git_push_describe; this exact warning is inherited from base README, with no new reason.
+Profile hook: all changed product, run, and check evidence files have findings: [].
