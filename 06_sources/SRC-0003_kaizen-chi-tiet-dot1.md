@@ -71,7 +71,7 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; con tro muc 8.x trong LEAD.md va HARNESS.md; luat tu kiem the; VERSION gom TK-0080..TK-0082 — Đ4-B · upgrade/ · T1 · depends_on [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] · batch B4b |
 | TK-0050 | TK | Them C5 C7 C12 C13 vao validate (DEC-0074) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
 | TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · depends_on [TK-0050] · batch B4c1 |
-| TK-0087 | TK | Nen output H3-7 — Đ4-C · lead/ · depends_on [TK-0050] · batch B4c1 |
+| TK-0087 | TK | Nen output H3-7 — Đ4-C · lead/ · depends_on [TK-0050] · batch B4c2 |
 | TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
 | TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
 | O0.1 | O | OWNER: Xác nhận PR #37 CLOSED — đầu ra: Ghi nhận trong STATE sau TK-0037 — cổng: — |
@@ -129,7 +129,8 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | B4a5 | batch | `B4a5 \| tasks: TK-0082 \| after: B4a4` |
 | B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a5` |
 | B4c | batch | `B4c \| tasks: TK-0050 \| after: B4b` |
-| B4c1 | batch | `B4c1 \| tasks: TK-0086, TK-0087 \| after: B4c` |
+| B4c1 | batch | `B4c1 \| tasks: TK-0086 \| after: B4c` |
+| B4c2 | batch | `B4c2 \| tasks: TK-0087 \| after: B4c` |
 | B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c1` |
 | B5b | batch | `B5b \| tasks: TK-0052 \| after: B5a` |
 
@@ -301,7 +302,8 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B4a5 | tasks: TK-0082 | after: B4a4
     - B4b | tasks: TK-0049 | after: B4a5
     - B4c | tasks: TK-0050 | after: B4b
-    - B4c1 | tasks: TK-0086, TK-0087 | after: B4c
+    - B4c1 | tasks: TK-0086 | after: B4c
+    - B4c2 | tasks: TK-0087 | after: B4c
     - B5a | tasks: TK-0051 | after: B4c1
     - B5b | tasks: TK-0052 | after: B5a
 <!-- /code:text -->
@@ -323,7 +325,8 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3d --> B3d2[B3d2 TK-0073] --> B3d3[B3d3 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
       B3f --> B4a[B4a TK-0079] --> B4a2[B4a2 TK-0077] --> B4a3[B4a3 TK-0080] --> B4a4[B4a4 TK-0081]
       B4a4 --> B4a5[B4a5 TK-0082] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
-      B4c --> B4c1[B4c1 TK-0086, TK-0087] --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
+      B4c --> B4c1[B4c1 TK-0086] --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
+      B4c --> B4c2[B4c2 TK-0087]
 <!-- /code:mermaid -->
 
 ---
