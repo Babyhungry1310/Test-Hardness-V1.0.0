@@ -69,8 +69,10 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0081 | TK | Con tro muc 8.x trong 5 tep harness/ tro sang DATA_CONTRACT.md — Đ4-A · task/ · T2 · depends_on [TK-0080] · batch B4a4 |
 | TK-0082 | TK | Con tro muc 8.x trong schemas/EVOLUTION, STATUS_GRAMMAR, SPEC_ORCA_PROMPT, SPEC_TOOLS — Đ4-A · task/ · T2 · depends_on [TK-0081] · batch B4a5 |
 | TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; con tro muc 8.x trong LEAD.md va HARNESS.md; luat tu kiem the; VERSION gom TK-0080..TK-0082 — Đ4-B · upgrade/ · T1 · depends_on [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] · batch B4b |
-| TK-0050 | TK | Them C5 C7 C12 C13 vao validate/CI; nen output H3-7 (ban du+hash; context tom tat+path) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
-| TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050] · batch B5a |
+| TK-0050 | TK | Them C5 C7 C12 C13 vao validate (DEC-0074) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
+| TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · depends_on [TK-0050] · batch B4c1 |
+| TK-0087 | TK | Nen output H3-7 — Đ4-C · lead/ · depends_on [TK-0050] · batch B4c2 |
+| TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
 | TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
 | O0.1 | O | OWNER: Xác nhận PR #37 CLOSED — đầu ra: Ghi nhận trong STATE sau TK-0037 — cổng: — |
 | O0.2 | O | OWNER: Chốt E15 — đầu ra: Trạng thái E15 trên H0 qua TK-0037 — cổng: Trước ACCEPTED E15 |
@@ -127,7 +129,9 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | B4a5 | batch | `B4a5 \| tasks: TK-0082 \| after: B4a4` |
 | B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a5` |
 | B4c | batch | `B4c \| tasks: TK-0050 \| after: B4b` |
-| B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c` |
+| B4c1 | batch | `B4c1 \| tasks: TK-0086 \| after: B4c` |
+| B4c2 | batch | `B4c2 \| tasks: TK-0087 \| after: B4c` |
+| B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c1` |
 | B5b | batch | `B5b \| tasks: TK-0052 \| after: B5a` |
 
 
@@ -251,7 +255,7 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | TK-0082 | Đ4-A | task/ 🔒 | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0081] | B4a5 | nhẹ |
 | TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] | B4b | vừa |
 | TK-0050 | Đ4-C | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0049] | B4c | nặng |
-| TK-0051 | Đ5-A | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W2 | [TK-0050] | B5a | nhẹ |
+| TK-0051 | Đ5-A | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W2 | [TK-0050, TK-0086] | B5a | nhẹ |
 | TK-0052 | Đ5-B | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W1 | [TK-0051] | B5b | nhẹ–vừa |
 
 Đ5-C: cổng OWNER — không cấp TK. **TK-0054 HOÃN Đợt 2** (không cấp mã trong P6d).
@@ -298,7 +302,9 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B4a5 | tasks: TK-0082 | after: B4a4
     - B4b | tasks: TK-0049 | after: B4a5
     - B4c | tasks: TK-0050 | after: B4b
-    - B5a | tasks: TK-0051 | after: B4c
+    - B4c1 | tasks: TK-0086 | after: B4c
+    - B4c2 | tasks: TK-0087 | after: B4c
+    - B5a | tasks: TK-0051 | after: B4c1
     - B5b | tasks: TK-0052 | after: B5a
 <!-- /code:text -->
 
@@ -319,7 +325,8 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3d --> B3d2[B3d2 TK-0073] --> B3d3[B3d3 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
       B3f --> B4a[B4a TK-0079] --> B4a2[B4a2 TK-0077] --> B4a3[B4a3 TK-0080] --> B4a4[B4a4 TK-0081]
       B4a4 --> B4a5[B4a5 TK-0082] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
-      B4c --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
+      B4c --> B4c1[B4c1 TK-0086] --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
+      B4c --> B4c2[B4c2 TK-0087]
 <!-- /code:mermaid -->
 
 ---
@@ -2217,6 +2224,55 @@ done_when:
   - "validate.py --strict --drift PASS; git diff --numstat dung: harness/schemas/EVOLUTION.md 1/1, harness/schemas/STATUS_GRAMMAR.md 1/1, 01_plan/SPEC_ORCA_PROMPT.md 1/1, 01_plan/SPEC_TOOLS.md 1/1."
 size: "1 session · 4 files"
 depends_on: [TK-0081]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0050 — B4c · `task/` (C5, C7, C12, C13 vào validate, DEC-0074)
+
+```yaml
+schema: 1
+id: TK-0050
+cycle: CYC-08
+origin: DEC-0074
+assignee: W1
+goal: "Them kiem C5, C7, C12, C13 (DATA_CONTRACT muc 8.3) vao tools/validate.py qua tep moi tools/c_checks.py va test doi chung; chep dung ban da chot trong goi TK0050."
+write_scope:
+  - tools/c_checks.py
+  - tools/tests/test_c_checks.py
+  - tools/validate.py
+  - tools/README.md
+constraints:
+  - "Chep dung goi da chot: chay python -I -X utf8 <goi>/ap_tk0050.py <goi> tai goc repo; truoc do chay sha256sum -c SHA256SUMS.txt trong thu muc goi; script kiem digest goi va digest tools/validate.py, tools/README.md o base (BASE_SHA256.txt, base git:faf31af), chep 2 tep moi, sua 3 cho trong tools/validate.py va 2 cho trong tools/README.md. Ra 'AP_TK0050 DAT'. Khong sua tay, khong dinh dang lai noi dung nao."
+  - "Pham vi DEC-0074: C13 Dot 1 chi kiem ban ghi task, run, DEC, RSK, REQ, DSC, RVW; C7 va C13 chi kiem tep them hoac sua trong diff; C12 khi diff cham harness/VERSION hoac harness/HARNESS.md. Khong quet tools/*.py hien co. Khong noi CI (TK-0086). Khong lam H3-7 (TK-0087)."
+  - "Khong nang harness/VERSION, khong sua harness/, 01_plan/, .github/ (nhanh task/, DEC-0037 B8)."
+  - "Moi lenh Python chay voi -X utf8. Lenh pytest chay khong -I tu goc repo; PYTHONPATH phai rong (goi tools trung ten che namespace package)."
+  - "Tep dong bang (DEC-0064 B4, DEC-0067): khong sua tools/tests/data/freeze_manifest.json va 33 tep A7 cua DEC-0064."
+  - "Khong hang so hex dai (DEC-0068) trong tep commit ngoai 03_output; bang chung ghi sha256:<hex> lien trong cau."
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong co ly do moi so voi base; quet_profile_hook --file findings rong cho moi tep doi va tep bang chung."
+  - "Commit khong BOM (DEC-0068), danh tinh tac tu (F50). Truoc khi day: tools/ci/run_checks.py --base <SHA base> --head <HEAD> ra RUN_CHECKS OK."
+  - "Gate: python -X utf8 tools/gate.py --base <SHA base> --head HEAD --task TK-0050 --run-tools-tests --timeout 1800; bat set -o pipefail; DAT va ma thoat 0. Ghi thoi gian tools/tests base va head vao run (DEC-0072 B4)."
+  - "Doi chung (DEC-0045): tren ban sao, sua tools/c_checks.py de check() tra ve danh sach rong; verify phai FAIL; ghi vao run."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao run: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json ma 0, status PASS; git diff --numstat origin/main...HEAD"
+  - "done_when 3 → chay rieng, ghi vao run: python -I -X utf8 <goi>/replay_c_checks.py tools/c_checks.py <SHA base> (dong TOTAL, gom so commit va git:<base>)"
+inputs:
+  - tools/validate.py
+  - tools/README.md
+  - harness/DATA_CONTRACT.md
+  - harness/HARNESS.md
+read_also:
+  - DEC-0074
+line_budget: 300
+verify: >-
+  python -X utf8 -m pytest -q tools/tests/test_c_checks.py tools/tests/test_validate_core.py tools/tests/test_validate_c9.py
+done_when:
+  - "16 test c_checks va test validate core, c9 PASS."
+  - "validate --strict --drift PASS; numstat dung: tools/c_checks.py 191/0, tools/tests/test_c_checks.py 112/0, tools/validate.py 6/0, tools/README.md 5/1."
+  - "Chay lai tren lich su main: chi bao cac vi pham co that (so dong TOTAL ghi vao run, khong la dieu kien PASS)."
+size: "1 session · 4 files"
+depends_on: [TK-0049]
 fixes: ""
 log_level: LOOP
 max_loops: 3
