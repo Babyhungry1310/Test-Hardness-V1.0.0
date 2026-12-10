@@ -7,12 +7,12 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phiên bản | 1.1.3 (Semantic Versioning [THY-26]) |
+| Phiên bản | 1.1.4 (Semantic Versioning [THY-26]) |
 | Ngày | 2026-11-14 |
 | Vị trí trong repo | `harness/HARNESS.md` |
 | Ngôn ngữ | Văn bản tiếng Việt. Mọi **mã, tên file, tên thư mục, khóa YAML, giá trị trạng thái, tên neo** dùng tiếng Anh |
 | Tài liệu đi kèm | `HARNESS_V1.0_IMPLEMENTATION_GUIDE.md` · `PROMPT_XAY_KHUNG_HARNESS_THEO_GIAI_DOAN.md` · `HARNESS_V1.0_TERM_MAPPING_FROM_V5.md` |
-| Mức hoàn thiện của V1.0 | Cấu trúc repo, bộ nhớ, quy trình: đầy đủ. Script: mới ở mức ý tưởng và công dụng (mục 9); khi chưa có script, LEAD làm tay theo danh sách kiểm ở mục 8.3 |
+| Mức hoàn thiện của V1.0 | Cấu trúc repo, bộ nhớ, quy trình: đầy đủ. Script: mới ở mức ý tưởng và công dụng (mục 9); khi chưa có script, LEAD làm tay theo danh sách kiểm ở `harness/DATA_CONTRACT.md` mục 8.3 |
 
 **Bản đồ đọc**
 
@@ -354,7 +354,7 @@ Ba vùng dữ liệu: **Zone 1** công khai trong repo · **Zone 2** nhạy cả
 | CI | `check.yml`: kiểm tra của khung, lấy bộ kiểm tra từ `main`, không chạy code của PR [THY-49]. `test.yml`: chạy test của PR, token chỉ đọc, không dùng secret; kết quả để tham khảo |
 | Phát hành | Thẻ `v<MAJOR>.<MINOR>.<PATCH>` cho sản phẩm, độc lập với `harness/VERSION`. Nhánh `release/<x.y>` chỉ tạo khi phải bảo trì một bản đã phát hành |
 | Sửa lỗi sau merge | Task mới có `fixes: TK-nnnn`; không sửa thẳng trên `main` |
-| Ghi chú trong code | Cấm (mục 8.4) |
+| Ghi chú trong code | Cấm (`harness/DATA_CONTRACT.md` mục 8.4) |
 
 ## 6. Bộ nhớ dự án
 
@@ -616,7 +616,7 @@ Ba cách gọi: **SETUP** (lệnh thiết lập của Orca khi tạo worktree) �
 | Script | Công dụng | Vào → Ra | Ai gọi, khi nào | Lợi ích |
 |---|---|---|---|---|
 | `doctor` | Kiểm tra đầu phiên: đúng nhánh, thư mục `.local` tồn tại, không có bí mật trong file theo dõi, `STATE.md` khớp bản gốc, phiên bản khung khớp | — → danh sách đạt/không đạt | SETUP; AGENT đầu phiên | Không làm cả phiên trên nền sai |
-| `validate` | Kiểm bản ghi theo schema và ngữ pháp; ba kết quả mục 8.2; chạy các kiểm tra C1–C14 | File hoặc PR → kết quả + lỗi | AGENT trước commit; CI | Model không tự soát định dạng |
+| `validate` | Kiểm bản ghi theo schema và ngữ pháp; ba kết quả `harness/DATA_CONTRACT.md` mục 8.2; chạy các kiểm tra C1–C14 | File hoặc PR → kết quả + lỗi | AGENT trước commit; CI | Model không tự soát định dạng |
 | `get` | Tra một con trỏ hoặc một mã vết, trả đúng đoạn; tìm cả kho lạnh | Con trỏ → đoạn văn bản | AGENT | Đọc một đoạn thay vì cả file |
 | `ledger` | Đọc ghi sổ: thêm `DEC`/`RSK`/`REQ` từ mẫu, tạo task, cấp mã `TK`/`CYC`/`SRC`, chèn dòng trạng thái, chuyển kho lạnh, liệt kê mục đang sống theo từ khóa, truy chuỗi thay thế; báo khi một chủ đề vượt 10 `DEC` đang hiệu lực | Lệnh → file sổ / danh sách | AGENT (LEAD) | Không sai định dạng; không đọc cả thư mục sổ |
 | `discuss` | Đọc ghi `DSC`: tạo khung, thêm sự kiện, khép phiên, liệt kê `PROPOSAL` còn mở, chuyển `PROPOSAL` đã chốt thành bản nháp `DEC` | Lệnh → file `DSC` | AGENT (LEAD), cuối phiên `DISCUSS` | Phiên sau không hỏi lại điều đã bàn |
@@ -665,7 +665,7 @@ Mỗi lần `scan` phát hiện được ghi một dòng log `SCAN_HIT`; nội d
 
 ## 11. Mở rộng và nâng cấp
 
-**Phần mở rộng** nằm ở `harness/extensions/<name>/`, có file `manifest.yaml` khai báo: `name`, `version`, `kind` (`skill` · `loop` · `routing` · `monitor`), `triggers` (từ khóa hoặc sự kiện kích hoạt), `reads` (con trỏ hoặc thư mục được đọc), `writes` (thư mục được ghi), `hook` (điểm cắm trong luồng phiên: `pre_session`, `pre_context`, `post_run`, `post_session`), `requires` (phiên bản khung tối thiểu). Thêm một phần mở rộng chỉ là thêm thư mục; không sửa file nào của lõi [THY-44, THY-45]. Phần mở rộng không được ghi vùng 🔒 và ✍, và phải tuân mục 8.4.
+**Phần mở rộng** nằm ở `harness/extensions/<name>/`, có file `manifest.yaml` khai báo: `name`, `version`, `kind` (`skill` · `loop` · `routing` · `monitor`), `triggers` (từ khóa hoặc sự kiện kích hoạt), `reads` (con trỏ hoặc thư mục được đọc), `writes` (thư mục được ghi), `hook` (điểm cắm trong luồng phiên: `pre_session`, `pre_context`, `post_run`, `post_session`), `requires` (phiên bản khung tối thiểu). Thêm một phần mở rộng chỉ là thêm thư mục; không sửa file nào của lõi [THY-44, THY-45]. Phần mở rộng không được ghi vùng 🔒 và ✍, và phải tuân `harness/DATA_CONTRACT.md` mục 8.4.
 
 **Nâng cấp khung:** thư mục `harness/` thuộc khung, thay nguyên khối; `harness.yaml`, mã nguồn và mọi thư mục `00`–`06` thuộc dự án, không đụng. Nâng cấp là một PR trên nhánh `upgrade/<version>` kèm một `DEC` nêu thay đổi và ảnh hưởng; OWNER merge.
 
