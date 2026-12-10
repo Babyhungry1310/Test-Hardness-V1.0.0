@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unicodedata
 from pathlib import Path
+import importlib.util
 from ruamel.yaml import YAML
 RUN = re.compile(r'^02_work/runs/(TK-\d{4})_R([1-9]\d*)_(DONE|BLOCKED|CANCELLED)\.md$')
 RVW = re.compile(r'^03_output/(CYC-\d{2})/checks/RVW-CYC-\d{2}(?:[-_].*)?\.md$')
@@ -17,6 +18,9 @@ CLOSED = re.compile(r'^- (TK-\d{4}) \|.*\|\s*outcome:\s*(?:DONE|CANCELLED)\s*(?:
 STATUS = re.compile(r'^- (\d{4}-\d{2}-\d{2}) \| ([^|]*?)\s*(?:\|.*)?$')
 PLAN = '01_plan/PLAN.md'
 REVIEW = 'CAN_KIEM_TRA'
+_SPEC = importlib.util.spec_from_file_location('c_checks', Path(__file__).with_name('c_checks.py'))
+c_checks = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(c_checks)
 yaml = YAML(typ='safe')
 def git(*args, allow_missing=False):
     env = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
@@ -195,6 +199,8 @@ def check(base):
                 add('SAME_MODEL', path, f'matches {run_path}')
             elif not exception and (not reviewer or not worker):
                 add('MODEL_UNKNOWN', path, f'unknown model for {run_path}')
+    for code, path, detail in c_checks.check(diff, lambda p: blob(base, p), current, yaml.load):
+        add(code, path, detail)
     return issues
 def tree(ref, prefix):
     rows = {}

@@ -30,7 +30,7 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - `python tools/drift_check.py --base origin/main --branch main --open-lead 0 --json --strict`; có thể dùng `--open-prs <file.json>`. Thiếu số PR trả WARN; strict trả 0 chỉ khi JSON PASS không có finding, 1 cho WARN/finding/JSON lỗi, 2 cho lỗi đầu vào/môi trường.
 - `python tools/validate.py --base origin/main --drift --open-lead 0 --json` tích hợp các finding drift. Công cụ không gọi mạng.
 ### `tools/validate.py`
-- Kiểm C1–C3, C9, SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.
+- Kiểm C1–C3, C5, C7, C9, C12, C13 (qua `tools/c_checks.py`), SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.
 - `python tools/validate.py --base origin/main --json`; mặc định mã 0 kèm WARN nếu có phát hiện, `--strict` trả mã 1 khi có phát hiện; mã 2 là lỗi dùng hoặc môi trường.
 - Theo DEC-0039 B3, actual model không được chấm trong Đợt 1. E40 báo khi chứng cứ PASS vắng, hoặc claim FAIL cho tiêu chí đúng dạng `file exists: <path>` và file tồn tại. Nội dung hay hành vi chưa có phép kiểm gắn rõ giữ UNKNOWN.
 - Công cụ chỉ đọc, không gọi mạng; thay đổi chưa commit không ảnh hưởng kết quả.
@@ -39,6 +39,10 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - `01_plan/PLAN.md` `based_on`: mọi `DEC` phải `ACTIVE` (LEAD luật 21); PLAN có front matter mà thiếu hoặc rỗng `based_on` là FAIL.
 - Phạm vi: `C9 PASS` nghĩa là đạt R1–R6 (`origin`, `DEC` trong `constraints`, `based_on`); C9 không tra `read_also`, `inputs`, `depends_on`, `fixes`.
 - JSON có thêm khóa `c9` (`PASS`/`FAIL`/`CAN_KIEM_TRA`); dòng tổng kết là `FAIL` hoặc `CAN_KIEM_TRA` khi C9 có mục, và mã thoát là 1 kể cả không có `--strict`. `CAN_KIEM_TRA` không bao giờ tính là PASS.
+### `tools/c_checks.py`
+- Mục đích: Kiểm C5, C7, C12, C13 (`harness/DATA_CONTRACT.md` mục 8.3) trên diff; `tools/validate.py` gọi và gộp kết quả (DEC-0074).
+- C5: sổ `DEC`, `RSK`, `REQ`, `DSC` chỉ được thêm dòng; dòng trạng thái mới phải ngay dưới `## Status`; chuyển kho lạnh cần trạng thái đóng. C7: tệp thêm hoặc sửa trong diff không vượt bảng `LIMITS` (dòng; `LEAD.md` thêm 1300 từ, đếm bằng `split()`); sổ đã vượt ở base chỉ thêm dòng trạng thái thì không tính. C12: khi đổi `harness/VERSION` hoặc `harness/HARNESS.md`, hai số phải khớp. C13 (Đợt 1): bản ghi task, run, DEC, RSK, REQ, DSC, RVW không có khóa ngoài schema, không có chú thích YAML.
+- Không làm: Không kiểm code, JSON, CSV (Đợt 2, DEC-0074); không kiểm lùi tệp ngoài diff; không gọi mạng.
 ### `tools/ap_dung_goi.py`
 - Mục đích: Áp gói zip của Worker lên cây tạm dựng từ base, nghiệm thu A1–A6 và K1–K6, rồi đối chiếu báo cáo với commit thật (DEC-0071).
 - Lệnh mẫu: `python -X utf8 tools/ap_dung_goi.py ap --nghiem-thu --repo . --goi <zip> --zip-sha256 sha256:<hex> --base <SHA base> --scope <path> --profile-scanner <quet_profile_hook.py> --out <tệp ngoài repo>`. Mã thoát của `ap`: 0 `DAT`, 3 `DAT_MOT_PHAN`, 1 `KHONG_DAT`, 2 lỗi dùng.

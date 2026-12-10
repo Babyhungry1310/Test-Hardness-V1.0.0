@@ -1,0 +1,24 @@
+d584543 C7 01_plan/SPEC_TOOLS.md 85 lines > 80
+90f74a1 C7 harness/rules/WORKER.md 54 lines > 50
+10fd24d C7 02_work/runs/TK-0047_R2_DONE.md 49 lines > 45
+5f96465 C7 01_plan/SPEC_TOOLS.md 85 lines > 80
+1a7f123 C7 01_plan/SPEC_TOOLS.md 82 lines > 80
+1441681 C7 02_work/runs/TK-0055_R1_DONE.md 46 lines > 45
+01eb881 C7 01_plan/PLAN.md 121 lines > 120
+e5e7553 C7 05_memory/discussions/2026/DSC-20261121-kzn1.md 45 lines > 40
+a8270af C7 harness/rules/LEAD.md 2045 words > 1300
+c4f8ca3 C5 04_control/decisions/DEC-0032_gsd-dot1.md existing line edited/deleted or new line not directly under ## Status
+2110e95 C7 05_memory/discussions/2026/DSC-20261121-kzn1.md 42 lines > 40
+25a6447 C7 04_control/STATE.md 44 lines > 40
+25a6447 C7 05_memory/discussions/2026/DSC-20261123-gsd1.md 104 lines > 40
+25a6447 C13 05_memory/discussions/2026/DSC-20261123-gsd1.md keys outside schema: ['related', 'title']
+ddf3b7b C7 04_control/STATE.md 43 lines > 40
+e64f84a C5 04_control/risks/RSK-0004_agent-tag-and-merge-bypass.md existing line edited/deleted or new line not directly under ## Status
+e64f84a C7 04_control/STATE.md 41 lines > 40
+3392c24 C7 04_control/STATE.md 48 lines > 40
+a096ad2 C7 04_control/STATE.md 47 lines > 40
+163aa96 C5 04_control/risks/RSK-0004_agent-tag-and-merge-bypass.md existing line edited/deleted or new line not directly under ## Status
+163aa96 C7 04_control/STATE.md 42 lines > 40
+8d2c19e C7 harness/rules/LEAD.md 1995 words > 1300
+67a092f C7 harness/rules/LEAD.md 1932 words > 1300
+TOTAL {'C7': 19, 'C5': 3, 'C13': 1} commits 200 base git:ec82ad7
