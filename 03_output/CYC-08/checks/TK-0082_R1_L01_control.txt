@@ -1,0 +1,3 @@
+Control: replaced harness/schemas/STATUS_GRAMMAR.md with origin/main version, then reran task verify.
+Expected result observed: AssertionError: [('harness/schemas/STATUS_GRAMMAR.md', 12)]
+Exit: 1. Restored edited file from /tmp/TK-0082_STATUS_GRAMMAR_R1.md; git status lists only the four scoped files.

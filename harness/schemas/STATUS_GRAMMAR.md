@@ -9,7 +9,7 @@ Quy tắc chung cho mọi loại:
 - Dòng trạng thái nằm dưới tiêu đề `## Status (newest first)`. Dòng mới chèn ngay dưới tiêu đề; không sửa, không xóa dòng cũ.
 - Dạng `- YYYY-MM-DD | <STATE> | key: value | …`: chỉ gồm ngày, trạng thái và cặp khóa–giá trị; không có lời ghi chú.
 - Ngày của các dòng giảm dần từ trên xuống (cùng ngày thì giữ thứ tự chèn).
-- Lỗi chữ hoa/thường hay khoảng trắng của giá trị liệt kê là `AUTOFIX`; mọi lỗi khác là `REJECT` (mục 8.2).
+- Lỗi chữ hoa/thường hay khoảng trắng của giá trị liệt kê là `AUTOFIX`; mọi lỗi khác là `REJECT` (`harness/DATA_CONTRACT.md` mục 8.2).
 
 ### DEC
 

@@ -1,6 +1,6 @@
 # SCHEMA EVOLUTION
 
-Theo `harness/HARNESS.md` mục 8.1 và 11. Mỗi bản ghi có trường `schema`; mỗi file `*.schema.json` mô tả đúng một phiên bản.
+Theo `harness/DATA_CONTRACT.md` mục 8.1 và `harness/HARNESS.md` mục 11. Mỗi bản ghi có trường `schema`; mỗi file `*.schema.json` mô tả đúng một phiên bản.
 
 ## 1. Được đổi gì
 
