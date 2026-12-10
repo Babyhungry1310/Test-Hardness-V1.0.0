@@ -13,9 +13,9 @@ done_check:
   - "3 → 03_output/CYC-08/checks/TK-0050_R1_L01_replay.txt"
 loops: ["L01 | PASS | passed=120 failed=0"]
 deviations: {assumptions: [], differences: [], unverified: []}
-escalate: no
+escalate: "no"
 escalation: {spec: "", problem: "", proposal: ""}
-touched_protected: no
-keywords: [C5, C7, C12, C13, DEC-0074]
+touched_protected: "no"
+keywords: [c5, c7, c12, c13, dec-0074]
 usage: []
 ---
