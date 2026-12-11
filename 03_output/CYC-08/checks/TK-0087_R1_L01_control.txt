@@ -1,0 +1,4 @@
+Counterfactual on working-tree copy: changed open(path, 'xb') to open(path, 'wb') in tools/luu_output.py; restored immediately with git checkout -- tools/luu_output.py.
+Command: pytest -q tools/tests/test_luu_output.py::test_same_name_never_overwrites
+Result: 1 failed, 0 passed; the test detects both calls return the same log path, demonstrating overwrite.
+Exit: 1 (expected for counterfactual)

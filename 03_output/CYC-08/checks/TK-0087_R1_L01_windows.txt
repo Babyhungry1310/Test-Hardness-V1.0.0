@@ -1,0 +1,12 @@
+Windows verification (Solar report relayed by OWNER; worker did not execute this run):
+Package SHA256: 5652d66cffe4e831d2481cba09e0902cefc6401739e534c5f9ecc20284abdd39
+Checksum: 4/4 OK
+Base: git:47c99f6
+Apply: AP_TK0087 DAT; exit 0
+Verify: pytest 13 passed in 13.21s; exit 0
+Required cases: test_timeout_kills_tree PASSED; test_same_name_never_overwrites PASSED
+OS: Windows 11 10.0.26300.10248
+Python: 3.14.5
+Git: 2.56.1.windows.1
+Temporary clone cleaned up.
+Source: OWNER relayed Solar result to Worker.
