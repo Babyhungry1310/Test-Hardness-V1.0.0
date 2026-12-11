@@ -70,8 +70,8 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0082 | TK | Con tro muc 8.x trong schemas/EVOLUTION, STATUS_GRAMMAR, SPEC_ORCA_PROMPT, SPEC_TOOLS — Đ4-A · task/ · T2 · depends_on [TK-0081] · batch B4a5 |
 | TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; con tro muc 8.x trong LEAD.md va HARNESS.md; luat tu kiem the; VERSION gom TK-0080..TK-0082 — Đ4-B · upgrade/ · T1 · depends_on [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] · batch B4b |
 | TK-0050 | TK | Them C5 C7 C12 C13 vao validate (DEC-0074) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
-| TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · depends_on [TK-0050] · batch B4c1 |
-| TK-0087 | TK | Nen output H3-7 — Đ4-C · lead/ · depends_on [TK-0050] · batch B4c2 |
+| TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · T2 · depends_on [TK-0050] · batch B4c1 |
+| TK-0087 | TK | Nen output H3-7 (tools/luu_output.py, DEC-0075) — Đ4-C · task/ · T2 · depends_on [TK-0050] · batch B4c2 |
 | TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
 | TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
 | O0.1 | O | OWNER: Xác nhận PR #37 CLOSED — đầu ra: Ghi nhận trong STATE sau TK-0037 — cổng: — |
@@ -2224,6 +2224,92 @@ done_when:
   - "validate.py --strict --drift PASS; git diff --numstat dung: harness/schemas/EVOLUTION.md 1/1, harness/schemas/STATUS_GRAMMAR.md 1/1, 01_plan/SPEC_ORCA_PROMPT.md 1/1, 01_plan/SPEC_TOOLS.md 1/1."
 size: "1 session · 4 files"
 depends_on: [TK-0081]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0086 — B4c1 · `lead/` 🔒 (nối validate vào CI, DEC-0074)
+
+```yaml
+schema: 1
+id: TK-0086
+cycle: CYC-08
+origin: DEC-0074
+assignee: W1
+goal: "Noi validate vao CI: them 2 buoc cuoi trong .github/workflows/verify.yml chay tools/validate.py --strict (C1-C3, C5, C7, C9, C12, C13) va tools/drift_check.py tren PR; chep dung ban trong goi TK0086."
+write_scope:
+  - .github/workflows/verify.yml
+constraints:
+  - "Nhanh lead/ (DEC-0074 B1); LEAD thuc hien; OWNER cap lenh 🔒 cho .github/ truoc khi sua."
+  - "Chep dung goi: chay python -I -X utf8 <goi>/ap_tk0086.py <goi> tai goc repo; script kiem digest goi va digest verify.yml o base (BASE_SHA256.txt), ghi ban moi. Ra 'AP_TK0086 DAT'. Khong sua tay, khong dinh dang lai."
+  - "Giu nguyen 5 buoc cu va thu tu (test_workflow_policy dung steps[3]); chi them 2 buoc cuoi. Khong doi permissions (chi contents: read), runs-on, trigger; khong dung secrets; khong them if hay continue-on-error."
+  - "drift_check chay khong --strict: OPEN_LEAD la WARN vi CI khong co quyen doc danh sach PR; LEAD van chay --open-lead tai may truoc khi day (LEAD luat). DEC, C6, VERSION FAIL van lam CI do."
+  - "Gia tri tu PR (base.sha, head_ref) chi truyen qua env, khong noi truc tiep vao lenh."
+  - "Commit danh tinh tac tu (F50), khong BOM. Truoc khi day: tools/ci/run_checks.py --base <SHA base> --head <HEAD> ra RUN_CHECKS OK."
+  - "Gate: python -X utf8 tools/gate.py --base <SHA base> --head HEAD --task TK-0086; set -o pipefail; DAT va ma thoat 0."
+  - "Doi chung (DEC-0045): tren ban sao, xoa buoc validate moi; verify phai FAIL; ghi vao bang chung PR."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao than PR: validate --strict --drift --open-lead <so PR lead/ dang mo> --branch <nhanh> ma 0; git diff --numstat origin/main...HEAD ra 9 0 .github/workflows/verify.yml"
+  - "done_when 3 → tren chinh PR nay, CI Verify chay 2 buoc moi va xanh (LEAD doc log Actions, ghi vao than PR)"
+inputs:
+  - .github/workflows/verify.yml
+  - tools/validate.py
+  - tools/drift_check.py
+  - tools/tests/test_hooks_secret.py
+read_also:
+  - DEC-0074
+line_budget: 15
+verify: >-
+  python -X utf8 -m pytest -q tools/tests/test_hooks_secret.py -k workflow_policy && python -X utf8 -c "from ruamel.yaml import YAML;import pathlib;d=YAML(typ='safe').load(pathlib.Path('.github/workflows/verify.yml').read_text(encoding='utf-8'));s=d['jobs']['verify']['steps'];r=[x.get('run','') for x in s if isinstance(x,dict) and 'if' not in x and not x.get('continue-on-error')];assert any('tools/validate.py --base' in x and x.endswith('--strict') for x in r),r;assert any('tools/drift_check.py --base' in x and '--branch' in x for x in r),r;assert d['permissions']=={'contents':'read'}"
+done_when:
+  - "test_workflow_policy PASS; verify.yml co 2 buoc moi, khong if, khong continue-on-error, permissions chi contents: read."
+  - "validate --strict --drift PASS tai may; numstat dung 9/0 cho .github/workflows/verify.yml."
+  - "CI Verify cua PR chay 2 buoc moi va xanh."
+size: "1 session · 1 file"
+depends_on: [TK-0050]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0087 — B4c2 · `task/` T2 (nen output H3-7, DEC-0075)
+
+```yaml
+schema: 1
+id: TK-0087
+cycle: CYC-08
+origin: DEC-0075
+assignee: W1
+goal: "Nen output H3-7: them tools/luu_output.py (boc lenh, luu nguyen byte dau ra gop vao log ngoai repo, in tom tat co gioi han), test va muc README; chep dung ban trong goi TK0087."
+write_scope:
+  - tools/luu_output.py
+  - tools/tests/test_luu_output.py
+  - tools/README.md
+constraints:
+  - "Nhanh task/ (DEC-0075 B6), hang T2. Khong sua tools/gate.py, tools/validate.py, harness/, 01_plan/, .github/."
+  - "Chep dung goi: chay python -I -X utf8 <goi>/ap_tk0087.py <goi> tai goc repo; ra 'AP_TK0087 DAT'. Khong sua tay, khong dinh dang lai. Ma khong co chu thich hay docstring (DATA_CONTRACT 8.4)."
+  - "Log thu nghiem chi o thu muc tam ngoai repo; khong commit log."
+  - "Commit danh tinh tac tu (F50), khong BOM. Truoc khi day: tools/ci/run_checks.py --base <SHA base> --head <HEAD> ra RUN_CHECKS OK."
+  - "Gate: python -X utf8 tools/gate.py --base <SHA base> --head HEAD --task TK-0087 --run-tools-tests --timeout 1800; set -o pipefail; DAT va ma thoat 0. Do thoi gian bang Measure-Command hoac time (DEC-0072 B4)."
+  - "Doi chung (DEC-0045): tren ban sao, doi open(path, 'xb') thanh open(path, 'wb') trong tools/luu_output.py; verify phai FAIL (ca khong ghi de); ghi vao bang chung."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng: validate --strict --drift --branch <nhanh> ma 0; git diff --numstat origin/main...HEAD dung 3 dong nhu HUONG_DAN"
+  - "done_when 3 → Worker Windows chay verify tren ban da ap, PYTHONPATH rong; ghi he dieu hanh, phien ban Python va ket qua vao bang chung run"
+inputs:
+  - tools/README.md
+  - tools/gate.py
+read_also:
+  - DEC-0075
+line_budget: 260
+verify: >-
+  python -X utf8 -m pytest -q tools/tests/test_luu_output.py
+done_when:
+  - "test_luu_output PASS: log khop tung byte va hash, ma thoat tra nguyen, FAIL dau 10 duoi 30, PASS 1 dong, tran 8 KiB, 124/125/127 danh dau LOG_CHUA_DAY_DU, khong ghi de."
+  - "validate --strict --drift PASS; numstat dung 3 tep."
+  - "verify PASS tren Windows, gom ca het thoi gian co tien trinh con va ca hai lan goi trung ten."
+size: "1 session · 3 files"
+depends_on: [TK-0050]
 fixes: ""
 log_level: LOOP
 max_loops: 3
