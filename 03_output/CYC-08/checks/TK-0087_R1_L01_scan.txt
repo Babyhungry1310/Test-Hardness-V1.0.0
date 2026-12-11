@@ -1,0 +1,5 @@
+Changed-path secret scan (detect-secrets 1.5.0, --all-files --no-verify): findings: []
+Command: PATH=/workspace/scratch/e04619df8a94/hv_venv/bin:$PATH python -X utf8 tools/ci/run_checks.py --base 47c99f6add43f12a016f321bc99e46190ad8651a --head 6800515baf9249ac4e0f7b6453c4d314b2822367
+Output: injection_scan: quet 2, WARN 0, bo qua 0 (-), mot phan 0, loi doc 0; RUN_CHECKS OK
+Exit: 0
+Hook profile: findings: []
