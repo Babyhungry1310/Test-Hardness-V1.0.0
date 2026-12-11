@@ -72,7 +72,7 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0050 | TK | Them C5 C7 C12 C13 vao validate (DEC-0074) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
 | TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · T2 · depends_on [TK-0050] · batch B4c1 |
 | TK-0087 | TK | Nen output H3-7 (tools/luu_output.py, DEC-0075) — Đ4-C · task/ · T2 · depends_on [TK-0050] · batch B4c2 |
-| TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
+| TK-0051 | TK | Ghi bang doi chung L5.1 da che (16 dong, khung cu va khung moi; DEC-0077) — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
 | TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
 | O0.1 | O | OWNER: Xác nhận PR #37 CLOSED — đầu ra: Ghi nhận trong STATE sau TK-0037 — cổng: — |
 | O0.2 | O | OWNER: Chốt E15 — đầu ra: Trạng thái E15 trên H0 qua TK-0037 — cổng: Trước ACCEPTED E15 |
@@ -2397,6 +2397,43 @@ Danh sách thay (gồm cả hai chỗ trong `LEAD.md` ở `d39ed19`, để đố
 7. Đếm từ: dùng `-X utf8` khi chạy lệnh `verify` của TK-0049 trên Windows.
 
 Không đổi: mục tiêu ≤ 1300 từ, thứ tự prefix H3-2, "không sửa WORKER.md trong task này" (WORKER.md đã sửa ở TK-0080).
+
+### TK-0051 — B5a · `lead/` (bảng đối chứng L5.1, DEC-0077)
+
+```yaml
+schema: 1
+id: TK-0051
+cycle: CYC-08
+origin: DEC-0077
+assignee: W1
+goal: "Ghi bang doi chung L5.1 da che: 16 dong (khung cu git:7ad7aa6 va khung moi tai SHA co dinh; moi khung 3 phien x 2 lan, phien 3 tach LEAD va WORKER) vao 03_output/CYC-08/checks/remeasure_token_usage.md, kem hang tong hop CS1-CS4."
+write_scope:
+  - 03_output/CYC-08/checks/remeasure_token_usage.md
+constraints:
+  - "Nhanh lead/ (SRC-0003); khong chay phien trong task, L5.1 da chay; dau vao la ban tom tat da che LEAD dua ngoai repo."
+  - "Khong secret, khong duong dan may, khong ten nguoi dung; khong suy model actual tu ten tuyen."
+  - "Moi dong bang dang: | khung | phien | lan | vai | tuyen | actual | prompt_tokens | cached_tokens | completion_tokens | CS1 | CS2 | CS3 | CS4 |; khung la khung-cu hoac khung-moi; o khong do duoc ghi n/a kem ly do o muc Ghi chu."
+  - "Dau tep ghi: SHA khung cu git:7ad7aa6, SHA khung moi (7 ky tu), diem do (relay, 9Router, noi doc usage), cap model dung cho ca 12 luot. Khong so truc tiep voi L1.1 (DEC-0033)."
+  - "Commit danh tinh tac tu (F50), khong BOM; hook profile findings rong; run_checks RUN_CHECKS OK; gate --task TK-0051 DAT, ma 0."
+  - "done_when 1 → verify"
+  - "done_when 2 → LEAD doi chieu tung dong voi artifact local, ghi vao than PR"
+inputs:
+  - 03_output/CYC-08/checks/baseline_session_spec.md
+read_also:
+  - DEC-0033
+  - DEC-0077
+line_budget: 80
+verify: >-
+  python -X utf8 -c "import pathlib;t=pathlib.Path('03_output/CYC-08/checks/remeasure_token_usage.md').read_text(encoding='utf-8').splitlines();a=[x for x in t if x.startswith('| khung-cu |')];b=[x for x in t if x.startswith('| khung-moi |')];assert len(a)==8 and len(b)==8,(len(a),len(b));assert all(x.count('|')==14 for x in a+b);assert '7ad7aa6' in '\n'.join(t)"
+done_when:
+  - "Bang co dung 8 dong khung-cu va 8 dong khung-moi, moi dong 13 cot; ghi SHA hai khung."
+  - "Moi so trong bang khop artifact local da che; actual lay tu metadata, khong tu ten tuyen."
+size: "1 session · 1 file"
+depends_on: [TK-0050, TK-0086]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
 
 ### Bước 3–5 — không thẻ YAML trong P6d (Q-E)
 
