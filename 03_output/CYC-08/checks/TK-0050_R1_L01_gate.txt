@@ -1,0 +1,15 @@
+Attempt 1: interrupted manually after process/session diagnostic; no gate result.
+Attempt 2 command: python -X utf8 tools/gate.py --base ec82ad742638266a859aa1c307de7450662296b5 --head HEAD --task TK-0050 --run-tools-tests --timeout 1800
+Exit: 1
+Output: GATE TK-0050 ec82ad742638..c9d1058c7434: KHÔNG ĐẠT · FAIL: G10 · WARN: -
+  G10 FAIL: 02_work/runs/TK-0050_R1_DONE.md: ["False is not one of ['yes', 'no']", "False is not one of ['yes', 'no']", "'C5' does not match '^[a-z0-9]+(?:-[a-z0-9]+)*$'"]
+Reason: YAML interpreted unquoted no as boolean false; keywords must be lowercase kebab-case. Frontmatter corrected in follow-up commit.
+
+Corrected run frontmatter commit: c27d5039e7e4bcb52e9c9946e01e0be3cc79b1af
+Command: python -X utf8 tools/gate.py --base ec82ad742638266a859aa1c307de7450662296b5 --head HEAD --task TK-0050 --run-tools-tests --timeout 1800
+Output: GATE TK-0050 ec82ad742638..c27d5039e7e4: ĐẠT · FAIL: - · WARN: -
+Exit: 0
+
+G11 timing, same pytest arguments as gate, worktrees at base and head:
+base: 649 passed, 1 skipped; pytest elapsed 118.03s; Bash SECONDS elapsed 118s; exit 0.
+head: 665 passed, 1 skipped; pytest elapsed 114.09s; Bash SECONDS elapsed 115s; exit 0.

@@ -1,0 +1,17 @@
+Command: git diff --numstat origin/main...HEAD
+21	0	02_work/runs/TK-0050_R1_DONE.md
+5	0	03_output/CYC-08/checks/TK-0050_R1_L01_apply.txt
+174	0	03_output/CYC-08/checks/TK-0050_R1_L01_control.txt
+6	0	03_output/CYC-08/checks/TK-0050_R1_L01_gate.txt
+14	0	03_output/CYC-08/checks/TK-0050_R1_L01_numstat.txt
+24	0	03_output/CYC-08/checks/TK-0050_R1_L01_replay.txt
+7	0	03_output/CYC-08/checks/TK-0050_R1_L01_run_checks.txt
+8	0	03_output/CYC-08/checks/TK-0050_R1_L01_scan.txt
+1	0	03_output/CYC-08/checks/TK-0050_R1_L01_validate.txt
+3	0	03_output/CYC-08/checks/TK-0050_R1_L01_verify.txt
+5	1	tools/README.md
+191	0	tools/c_checks.py
+112	0	tools/tests/test_c_checks.py
+6	0	tools/validate.py
+Product counts: tools/c_checks.py 191/0; tools/tests/test_c_checks.py 112/0; tools/validate.py 6/0; tools/README.md 5/1.
+Exit: 0
