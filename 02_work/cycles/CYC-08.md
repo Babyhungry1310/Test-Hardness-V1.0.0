@@ -58,4 +58,6 @@ origin: "01_plan/PLAN.md#CYC_08"
 - TK-0082 | run: R1 | outcome: DONE | PR #213 @ d584543
 - TK-0049 | run: R1 | outcome: DONE | PR #216 @ faf31af
 - TK-0050 | run: R1 | outcome: DONE | PR #220 @ fdc8529
+- TK-0086 | run: none | outcome: DONE | PR #223 @ 67cbb8e
+- TK-0087 | run: R1 | outcome: DONE | PR #224 @ eb5286e
 <!-- END: TASKS -->
