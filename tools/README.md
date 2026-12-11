@@ -83,6 +83,11 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - Lệnh mẫu: `python tools/integrate_check.py --help` (mã thoát: 0). Mã thoát: 0 tích hợp sạch, 1 xung đột/out-of-scope, 2 lỗi đối số/repo.
 - Đầu vào / Đầu ra: Vào `--repo <dir>`, `--base <ref>`, `--heads <ref>...`, `--scopes <json>`, `--json`. Ra kết quả tích hợp hoặc JSON.
 - Không làm: Không commit/push vào main, không đổi trạng thái nhánh làm việc.
+### `tools/luu_output.py`
+- Mục đích: Bọc một lệnh, lưu nguyên byte đầu ra gộp (stdout + stderr) vào log ngoài repo, chỉ in dòng tóm tắt và phần trích ngắn (H3-7, DEC-0075).
+- Lệnh mẫu: `python -X utf8 tools/luu_output.py --task TK-nnnn --run R1 --ten gate --thu-muc <project>.local/logs [--timeout <giây>] -- <lệnh>`. Mã thoát: mã của lệnh con khi lệnh chạy xong và log ghi đủ; 124 hết thời gian (đã dừng cả cây tiến trình); 125 lỗi wrapper hoặc ghi log; 127 không tìm thấy lệnh.
+- Đầu vào / Đầu ra: Log `<task>_<run>_<ten>_NN.log`, không bao giờ ghi đè (lần sau tăng `NN`). Dòng đầu `LUU_OUTPUT PASS|FAIL|LOI_WRAPPER | exit | dòng | byte | giây | sha256:<64 hex> | <đường dẫn>`; lỗi wrapper thêm `LOG_CHUA_DAY_DU | <lý do>`. Phần trích: PASS 1 dòng cuối; FAIL 10 dòng đầu và 30 dòng cuối (không lặp dòng); trần 8 KiB, vượt thì ghi `[trich da rut gon: ...]`.
+- Không làm: Không đọc log nội bộ của G7 trong `tools/gate.py`; không thay phép đo `Measure-Command` của DEC-0072 B4; không lọc dữ liệu riêng tư trong phần trích (người dùng tự quét trước khi đưa vào Git hoặc chat).
 ### `tools/model_check.py`
 - Mục đích: Kiểm tra schema và quy tắc của `MODEL_CATALOG.md` (route checks, aliases) hoặc `MODEL_MATRIX.md` (assignments match).
 - Lệnh mẫu: `python tools/model_check.py catalog 04_control/MODEL_CATALOG.md` (mã thoát: 0). Mã thoát: 0 đạt, 1 lỗi schema/quy tắc, 2 lỗi file/đối số.
