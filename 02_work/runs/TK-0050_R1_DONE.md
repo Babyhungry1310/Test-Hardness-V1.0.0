@@ -11,7 +11,7 @@ done_check:
   - "1 → 03_output/CYC-08/checks/TK-0050_R1_L01_verify.txt"
   - "2 → 03_output/CYC-08/checks/TK-0050_R1_L01_validate.txt; 03_output/CYC-08/checks/TK-0050_R1_L01_numstat.txt"
   - "3 → 03_output/CYC-08/checks/TK-0050_R1_L01_replay.txt"
-loops: ["L01 | PASS | passed=120 failed=0; tools/tests base=118.03s (649 passed, 1 skipped), head=114.09s (665 passed, 1 skipped)"]
+loops: ["L01 | PASS | passed=120 failed=0 base=118.03s head=114.09s"]
 deviations: {assumptions: [], differences: [], unverified: []}
 escalate: "no"
 escalation: {spec: "", problem: "", proposal: ""}
