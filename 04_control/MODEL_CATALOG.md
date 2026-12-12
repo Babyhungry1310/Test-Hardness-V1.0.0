@@ -1,7 +1,7 @@
 ---
 schema: 1
 id: MODEL_CATALOG
-updated: "2026-11-24"
+updated: "2026-12-12"
 models:
   - code: "claude-fable-5-2"
     provider: unverified
@@ -243,6 +243,66 @@ models:
     availability: unconfirmed
     availability_evidence: none
     updated: "2026-11-14"
+  - code: "gpt-6.3-astra"
+    provider: unverified
+    provider_source: none
+    group: unverified
+    group_source: none
+    aliases: ["cx/gpt-6.3-astra"]
+    recommended_roles: [REVIEWER]
+    capability_source: none
+    price_source: none
+    availability: unconfirmed
+    availability_evidence: "DEC-0080 B4: tuyến báo từ phiên Astra"
+    updated: "2026-12-12"
+  - code: "claude-opus-5-5"
+    provider: unverified
+    provider_source: none
+    group: unverified
+    group_source: none
+    aliases: ["ag/claude-opus-5-5"]
+    recommended_roles: [WORKER]
+    capability_source: none
+    price_source: none
+    availability: unconfirmed
+    availability_evidence: "MODEL_CATALOG#ROUTE_CHECKS: probe FAIL"
+    updated: "2026-12-12"
+  - code: "claude-haiku-5-5"
+    provider: unverified
+    provider_source: none
+    group: unverified
+    group_source: none
+    aliases: []
+    recommended_roles: [WORKER]
+    capability_source: none
+    price_source: none
+    availability: unconfirmed
+    availability_evidence: "DEC-0080 B2: danh sách Worker"
+    updated: "2026-12-12"
+  - code: "solar-mini-4-5"
+    provider: unverified
+    provider_source: none
+    group: unverified
+    group_source: none
+    aliases: []
+    recommended_roles: [WORKER]
+    capability_source: none
+    price_source: none
+    availability: unconfirmed
+    availability_evidence: "DEC-0073: ngoại lệ TK-0049 R1"
+    updated: "2026-12-12"
+  - code: "gpt-6.2-sol"
+    provider: unverified
+    provider_source: none
+    group: unverified
+    group_source: none
+    aliases: ["cx/gpt-6.2-sol"]
+    recommended_roles: [WORKER]
+    capability_source: none
+    price_source: none
+    availability: unconfirmed
+    availability_evidence: "DEC-0080 B2: ứng viên TK-0040 R1"
+    updated: "2026-12-12"
 ---
 
 
