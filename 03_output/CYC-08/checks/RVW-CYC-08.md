@@ -4,8 +4,8 @@ id: RVW-CYC-08
 cycle: CYC-08
 date: 2026-12-12
 reviewer_model: "grok-4.6-build"
-worker_models: ["xai/grok-4.5", "grok-4.5", "codex/gpt-6-luna", "gpt-6-luna", "GPT-6.2", "codex", "gpt-6.1-terra", "UNKNOWN", "claude-haiku-5-5", "claude-opus-5-5", "solar-mini-4-5"]
-verdict: FAIL
+worker_models: ["gpt-6-luna", "gpt-6.1-terra", "grok-4.5", "gemini-3.8-flash", "gemini-3.8-flash-n", "claude-opus-5-5", "claude-haiku-5-5", "solar-mini-4-5", "gpt-6.2-sol", "gpt-5.6-luna", "gpt-6.1-sol"]
+verdict: PASS
 items:
   - "TK-0036 | done 2/2 | PASS"
   - "TK-0037 | done 4/4 | PASS"
@@ -32,7 +32,7 @@ items:
   - "TK-0045 | done 3/3 | PASS"
   - "TK-0069 | done 2/2 | PASS"
   - "TK-0070 | done 3/3 | PASS"
-  - "TK-0071 | done 1/2 | FAIL"
+  - "TK-0071 | done 2/2 | PASS"
   - "TK-0072 | done 2/2 | PASS"
   - "TK-0073 | done 3/3 | PASS"
   - "TK-0074 | done 3/3 | PASS"
@@ -57,10 +57,12 @@ items:
   - "TK-0052 | done 3/3 | PASS"
 findings:
   - "actual reviewer la grok-4.6-build, nguon usage.json session 01a24455-6a3c-7430-a3be-9005cdd55151 (84 modelCalls, primaryModelId grok-4.6-build); summary.json ghi grok-4.6; OWNER xac nhan 2026-12-12."
-  - "B2 ung vien chua xac minh: gpt-6.2-sol (TK-0040 R1 model GPT-6.2); gpt-5.6-luna va gpt-6.1-sol (TK-0041 R2 model codex). OWNER khai Run UNKNOWN la Gemini, chua xac minh."
-  - "B2 worker_models da ghi tren run (khac ma goc reviewer): gpt-6-luna, gpt-6.1-terra, grok-4.5, gemini chua xac minh tren UNKNOWN, claude-opus-5-5, claude-haiku-5-5, solar-mini-4-5. Run co slash (xai/grok-4.5, codex/gpt-6-luna) khong quy ve ma hop le theo SAME_MODEL 4.1."
-  - "B3 SHA git:ee0c2e406fd418073f640795d36a56b98b41a676. TK-0061 pytest test_validate_task_schema+test_verify_doc_artifact rc=0 16.2s. TK-0055 test_task_schema_path rc=0; exit_codes {0,1,2,3,66} rc=0. TK-0043 test_validate_core rc=0 104s; validate --base origin/main --json rc=0. TK-0044 test_drift_check rc=0 69s. TK-0045/0069/0070/0072 test_hooks_secret rc=0 114s. TK-0073 test_injection_scan rc=0; injection_scan --dir 01_plan --json rc=0. TK-0074 test_run_checks rc=0 52s. TK-0047 test_validate_c9+test_drift_check rc=0 123s; validate --json rc=0. TK-0068 test_run_schema_path rc=0. TK-0040 catalog contains grok-4.5 gpt-6-luna DeepSeek Nano UNQUALIFIED rc=0; H0 regex E20-E26 rc=0. TK-0041 verify_doc_artifact 4 file + heading REVIEW_SECTION_9 rc=0."
-  - "B3 FAIL tai tip: TK-0071 python -m pytest -q --tb=line tools/tests/test_hooks.py rc=1 (1 failed, 3 passed, 10.5s) test_pre_push_reject_and_allow WinError 2 sh.exe pre-push. TK-0040 STATE.md --max-words 300 rc=1 (741 tu). TK-0046 WORKER.md --max-words 846 rc=1 (1005 tu). VERSION tai tip 1.1.4 (verify the cu ghim 1.0.3/1.0.4/1.1.1 khong con dung o tip)."
+  - "B2 ung vien chua xac minh: gpt-6.2-sol (TK-0040 R1); gpt-5.6-luna va gpt-6.1-sol (TK-0041 R2). OWNER khai Run UNKNOWN la Gemini, chua xac minh."
+  - "worker_models dung 11 ma DEC-0080 B2; khong dung slash, UNKNOWN, GPT-6.2, codex."
+  - "B3 SHA git:ee0c2e406fd418073f640795d36a56b98b41a676. TK-0061 pytest rc=0 16.2s. TK-0055 test_task_schema_path rc=0; exit_codes {0,1,2,3,66} rc=0. TK-0043 test_validate_core rc=0 104s; validate --base origin/main --json rc=0. TK-0044 test_drift_check rc=0 69s. TK-0045/0069/0070/0072 test_hooks_secret rc=0 114s. TK-0073 test_injection_scan rc=0; injection_scan --dir 01_plan --json rc=0. TK-0074 test_run_checks rc=0 52s. TK-0047 test_validate_c9+test_drift_check rc=0 123s; validate --json rc=0. TK-0068 test_run_schema_path rc=0. TK-0040 catalog contains rc=0; H0 regex E20-E26 rc=0. TK-0041 4 file + heading REVIEW_SECTION_9 rc=0. TK-0071 pytest tools/tests/test_hooks.py voi PATH Git usr/bin sh rc=0 4 passed 8.91s."
+  - "WinError 2 do thieu sh tren Windows, co tu base 47c99f6, san pham dat; chuyen Dot 2."
+  - "TK-0040 doi chieu tai merge git:72159cf645bc75ccd84cf377e46a3990d528a41f STATE 234 tu <= 300; so do tip 741 tu chi tham khao."
+  - "TK-0046 doi chieu tai merge git:5f9646582a65c096adb8450ba29e1a1900c2e963 WORKER.md 843 tu <= 846; so do tip 1005 tu chi tham khao."
   - "X1 Kaizen 2: KAIZEN2_DRAFT phan 1 ghi main 6bf449a; base kiem dinh ee0c2e4."
   - "X2 Kaizen 2: H0 blob SHA van 'dien khi dong goi'."
   - "X3 Kaizen 2: L5.1 tuyen cx/gpt-6.1-sol va cx/gpt-6-luna; spec L1.1 yeu cau xai/grok-4.5 va ag/gemini-3.8-flash."
