@@ -1,11 +1,11 @@
-PHASE: EXECUTE
+PHASE: CLOSE
 CYCLE: CYC-08
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-12, base đã kiểm @ bfb967a)
+## Handover board (updated: 2026-12-12, base đã kiểm @ 468f154)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
-- CYC-08 | EXECUTE | Kaizen Đợt 1 | Bước 1–3 DONE (#168); Avoid Blocked khép (DEC-0058)
+- CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | chờ OWNER đặt thẻ cycle/CYC-08
 ### 2. Open risks
 - RSK-0004 | OPEN | HIGH | owner: OWNER | Tác tử có shell trên máy OWNER có thể tự đẩy thẻ git hoặc merge
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
@@ -25,7 +25,7 @@ PROFILE: SHORT
 ### 4. Next action
 - DEC-0072 B4 mẫu đo 2 (Windows 11, Python 3.14, Measure-Command, base 47c99f6): tools/tests 581 giây (663 passed, 1 failed sẵn có test_hooks pre-push). Mẫu đo 3 (TK-0087 R1, Linux, bash time): base 113 giây, head 123 giây.
 - DEC-0072 B4 mẫu đo 1 (TK-0050 R1, Linux, Bash SECONDS): tools/tests base 118 giây, head 115 giây; nguồn TK-0050_R1_L01_gate.txt. TK-0049 R1 và TK-0082 R1 không kích hoạt G11.
-- Đ5-C DONE (DEC-0079); tiếp RVW-CYC-08 theo DEC-0080, CYC-08_PASS và digest. Điều tra điểm dừng 15% (DEC-0079 B2) đưa vào Đợt 2.
+- Đ5-C DONE (DEC-0079); RVW-CYC-08 PASS (DEC-0080). OWNER merge PR cổng, đặt thẻ cycle/CYC-08; sau đó lập Đợt 2: điều tra điểm dừng 15%, đồng bộ sổ X1/X2, K4, TK-0088.
 - Bước 4 theo DEC-0065 và DEC-0070: TK-0079 và TK-0077 xong (VERSION 1.1.3), TK-0080 (#202), TK-0081 (#203), TK-0082 (#213), TK-0049 (#216), TK-0050 (#220), TK-0086 (#223) và TK-0087 (#224) xong; tiếp TK-0088 (sửa TK-0087) ∥ TK-0051 (B5a), mỗi Run cần lệnh 🔒 riêng do OWNER cấp khi Run bắt đầu. TK-0080..TK-0082 không nâng VERSION; TK-0049 nâng một mức gồm cả ba (DEC-0070 B3). LEAD chạy danh sách tự kiểm thẻ (DEC-0068 B5, DEC-0069 B4) và dán kết quả vào PR sửa thẻ trước khi giao. TK-0083 (#207) và TK-0084 (#210) xong; `tools/ap_dung_goi.py` 0.7 đã vào `tools/`. Theo DEC-0072 B3, trên Windows chạy gate với `--run-tools-tests --timeout 1800`; hết 1800 giây vẫn là FAIL. Theo DEC-0072 B4, đo thời gian `tools/tests` ở base và head qua 3 PR tiếp theo bằng `Measure-Command` bọc lệnh gate; TK-0082 R1 không kích hoạt G11; TK-0050 R1 là mẫu đo thứ nhất được ghi nhận: Linux đo riêng pytest base 118,03 giây, head 114,09 giây (gate.txt); chưa phải phép đo chính thức Measure-Command theo DEC-0072 B4 và DEC-0075 B7.
 - Việc riêng (DEC-0058 B4): TK-0067 xong (#180); O3.4 kèm kiểm máy B9; G11 Windows. TK-0088 hoãn sang Đợt 2 (DEC-0077 B4).
 - Khảo sát A/B hook pre-push đã đóng, CHƯA KẾT LUẬN; hook giữ baseline (DEC-0061).
