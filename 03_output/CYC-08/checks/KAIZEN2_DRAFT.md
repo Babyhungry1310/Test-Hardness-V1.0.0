@@ -22,7 +22,7 @@ Các tệp dưới đây thuộc `main` tại SHA nêu ở Phần 1. H0 đã đ�
 
 | Tệp / SHA | Liên quan | Tóm tắt |
 | --- | --- | --- |
-| `05_memory/upstream/00_tong_quan_upstream.md` · blob SHA `3985b42` | E1–E43 | H0, đề xuất và lộ trình; trạng thái DEC và con trỏ PR |
+| `05_memory/upstream/00_tong_quan_upstream.md` · blob SHA tại `main` sau khi PR này merge (điền khi đóng gói) | E1–E43 | H0, đề xuất và lộ trình; trạng thái DEC và con trỏ PR |
 | `05_memory/upstream/01_brainstorm_va_tra_cuu_ngoai.md` · blob SHA `5cd73da` | E1–E3 | H1, vai ADVISOR và tra cứu ngoài |
 | `05_memory/upstream/02_quyen_worker_va_phong_thu_injection.md` · blob SHA `eb0a1a2` | E4–E16, E23 | H2, quyền, điểm dừng và phòng thủ |
 | `05_memory/upstream/03_ha_tang_context_va_dieu_phoi_loop.md` · blob SHA `bfd2ba1` | E5–E10, E17–E19 | H3, context, tuyến và điều phối |
@@ -44,7 +44,7 @@ Tài liệu căn cứ, đều là tóm tắt theo mục, không đính nguyên v
 
 ### Số đo — L5.1
 
-Nguồn `03_output/CYC-08/checks/remeasure_token_usage.md` (main SHA `759f7f4`), metadata `usageHistory`; điểm đo relay Orca/session và 9Router. Hai khung dùng cùng điểm đo và cùng cặp model. Mỗi ô tổng hợp dưới đây có hai lần đo A/B.
+Nguồn `03_output/CYC-08/checks/remeasure_token_usage.md` (blob `759f7f4`, PR #228 @ `bfb967a`), metadata `usageHistory`; điểm đo relay Orca/session và 9Router. Spec phiên chuẩn `baseline_session_spec.md` mục 2 yêu cầu tuyến L1.1 là `xai/grok-4.5` (LEAD) và `ag/gemini-3.8-flash` (WORKER; alias high nếu cần). Tuyến ghi trong L5.1 là `cx/gpt-6.1-sol` (LEAD) và `cx/gpt-6-luna` (WORKER); metadata `actual` lần lượt là `gpt-6.1-sol` và `gpt-6-luna`. Vì vậy tuyến đo L5.1 khác tuyến yêu cầu trong spec. Hai khung dùng cùng điểm đo và cùng cặp model. Mỗi ô tổng hợp dưới đây có hai lần đo A/B.
 
 | Phiên / vai | Khung cũ: prompt_tokens A/B | Khung mới: prompt_tokens A/B | CS1 TB cũ → mới | CS3 cũ → mới | CS4 max cũ → mới |
 | --- | ---: | ---: | ---: | ---: | ---: |
