@@ -32,8 +32,8 @@ keywords: [model, rvw, cyc-08]
 Nguồn B2: 9Router usageHistory (+07:00), đọc bằng tools/usage_9router.py.
 - TK-0040 R1, 2026-11-24 21:00–23:25: gpt-6-luna 332 dòng, gemini-3.8-flash 6 dòng.
 - TK-0041 R2, 2026-11-25 06:55–09:25: gpt-6-luna 140 dòng, gpt-6.1-terra 54 dòng.
-- gpt-6.3-astra và gpt-4.6 không xuất hiện trong cả hai cửa sổ. Ba mã ứng viên không quan sát được trong các cửa sổ tương ứng.
-- OWNER chọn gpt-4.6 làm REVIEWER dự kiến. Mã này khác mã gốc với toàn bộ danh sách đối chiếu và các ứng viên B2. Xác minh actual từ chính phiên Grok trước khi kiểm định.
+- gpt-6.3-astra, grok-4.6 và xai/grok-4.6 không xuất hiện trong cả hai cửa sổ. Ba mã ứng viên không quan sát được trong các cửa sổ tương ứng.
+- OWNER chọn grok-4.6 làm REVIEWER dự kiến. Mã này khác mã gốc với toàn bộ danh sách đối chiếu và các ứng viên B2. Xác minh actual từ chính phiên Grok trước khi kiểm định.
 <!-- END: RATIONALE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
