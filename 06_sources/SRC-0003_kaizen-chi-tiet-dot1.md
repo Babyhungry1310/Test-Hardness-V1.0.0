@@ -73,7 +73,7 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · T2 · depends_on [TK-0050] · batch B4c1 |
 | TK-0087 | TK | Nen output H3-7 (tools/luu_output.py, DEC-0075) — Đ4-C · task/ · T2 · depends_on [TK-0050] · batch B4c2 |
 | TK-0051 | TK | Ghi bang doi chung L5.1 da che (16 dong, khung cu va khung moi; DEC-0077) — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
-| TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
+| TK-0052 | TK | Cap nhat trang thai E tren H0 theo DEC va bang chung Dot1; soan nhap goi Kaizen 2 theo SRC-0009, thu cong (DEC-0078) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
 | O0.1 | O | OWNER: Xác nhận PR #37 CLOSED — đầu ra: Ghi nhận trong STATE sau TK-0037 — cổng: — |
 | O0.2 | O | OWNER: Chốt E15 — đầu ra: Trạng thái E15 trên H0 qua TK-0037 — cổng: Trước ACCEPTED E15 |
 | O0.3 | O | OWNER: Chốt E14: tách tài khoản tác tử và OWNER — đầu ra: E14=tách; cập nhật RSK-0004 qua TK-0037 — cổng: Trước O1.* |
@@ -2430,6 +2430,52 @@ done_when:
   - "Moi so trong bang khop artifact local da che; actual lay tu metadata, khong tu ten tuyen."
 size: "1 session · 1 file"
 depends_on: [TK-0050, TK-0086]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0052 — B5b · `lead/` (trạng thái E trên H0, nháp Kaizen 2, DEC-0078)
+
+```yaml
+schema: 1
+id: TK-0052
+cycle: CYC-08
+origin: DEC-0078
+assignee: W1
+goal: "Cap nhat trang thai E1-E43 tren H0 theo DEC va bang chung Dot 1; soan nhap goi Kaizen 2 (03_output/CYC-08/checks/KAIZEN2_DRAFT.md) theo SRC-0009, thu cong (Q11)."
+write_scope:
+  - 05_memory/upstream/00_tong_quan_upstream.md
+  - 03_output/CYC-08/checks/KAIZEN2_DRAFT.md
+constraints:
+  - "Nhanh lead/; khong tao tep 02_work/runs (G9 chi ap task/); RESULT ghi trong than PR."
+  - "H0: trang thai theo SRC-0009 muc 4: them cuoi dong '→ ACCEPTED → DEC-nnnn' hoac '→ REJECTED'; khong co DEC tren main thi de trong. Khong sua noi dung E; khong dung lai ma; de xuat moi danh tu E44."
+  - "E27-E43: trang thai lay tu DEC-0032 (ACCEPTED, DEFERRED Dot 2 ghi '→ ACCEPTED → DEC-0032 (hoan Dot 2)', REJECTED); E da lam trong Dot 1 them con tro TK va PR merge (vi du TK-0049 PR #216)."
+  - "Moi trang thai moi phai co con tro DEC, PR hoac so do; khong suy doan. E nham giam doc nguyen tep (CS2) ghi 'chua du bang chung do' trong KAIZEN2_DRAFT, khong ghi dat."
+  - "KAIZEN2_DRAFT: 5 phan theo SRC-0009 muc 1, tieu de '## 1.' den '## 5.'; phan 1-3 tro tep kem SHA main, khong dan nguyen van; phan 4 theo muc 5 (Dinh chinh, So do, Su co moi, Chua thu thap duoc); phan 5 dung prompt khung muc 6, cau hoi P1-Pn co gioi han do dai; thoi gian OWNER de '[OWNER dien]'."
+  - "So do lay tu remeasure_token_usage.md (PR #228): khung cu git:7ad7aa6, khung moi git:561d7ef; ket luan o muc xu huong (2 lan moi o); neu ro phien 1 tang prompt, CS3 tang 4 len 12, CS2 chua thu thap duoc; khong so truc tiep voi L1.1 (DEC-0033)."
+  - "Khong secret, khong duong dan may, khong ten nguoi dung, khong email; khong hex dai ngoai sha256: va SHA 7 ky tu."
+  - "done_when 1, 2 → verify"
+  - "done_when 3 → REVIEWER doi chieu tung trang thai E voi DEC va PR, ghi vao than PR"
+inputs:
+  - 05_memory/upstream/00_tong_quan_upstream.md
+  - 03_output/CYC-08/checks/remeasure_token_usage.md
+  - 06_sources/SRC-0009_readme-goi-kaizen.md
+  - 04_control/decisions/DEC-0032_gsd-dot1.md
+read_also:
+  - DEC-0031
+  - DEC-0077
+  - DEC-0078
+  - 02_work/cycles/CYC-08.md
+line_budget: 250
+verify: >-
+  python -X utf8 -c "import pathlib,re;h=pathlib.Path('05_memory/upstream/00_tong_quan_upstream.md').read_text(encoding='utf-8').splitlines();e={i:[x for x in h if x.startswith('- E%d |'%i)] for i in range(1,44)};assert all(len(v)==1 for v in e.values()),[k for k,v in e.items() if len(v)!=1];assert all('DEC-0032' in e[i][0] for i in range(27,44)),[i for i in range(27,44) if 'DEC-0032' not in e[i][0]];k=pathlib.Path('03_output/CYC-08/checks/KAIZEN2_DRAFT.md').read_text(encoding='utf-8');assert all(re.search('^## %d[.]'%i,k,re.M) for i in range(1,6));assert all(s in k for s in ['remeasure_token_usage.md','7ad7aa6','561d7ef','CS2','O5.1'])"
+done_when:
+  - "H0 co du E1-E43 moi ma mot dong; E27-E43 deu co trang thai tro DEC-0032."
+  - "KAIZEN2_DRAFT.md co 5 phan theo SRC-0009 va so do L5.1 kem hai SHA khung; san trinh OWNER cho O5.2-O5.3."
+  - "Moi trang thai E moi khop DEC va PR tren main; REVIEWER khac moi model WORKER da lam trong CYC-08."
+size: "1 session · 2 files"
+depends_on: [TK-0051]
 fixes: ""
 log_level: LOOP
 max_loops: 3

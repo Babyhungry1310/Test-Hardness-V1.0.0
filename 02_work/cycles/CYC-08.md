@@ -61,4 +61,5 @@ origin: "01_plan/PLAN.md#CYC_08"
 - TK-0086 | run: none | outcome: DONE | PR #223 @ 67cbb8e
 - TK-0087 | run: R1 | outcome: DONE | PR #224 @ eb5286e
 - TK-0048 | run: none | outcome: CANCELLED
+- TK-0051 | run: none | outcome: DONE | PR #228 @ bfb967a
 <!-- END: TASKS -->
