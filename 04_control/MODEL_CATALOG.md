@@ -253,7 +253,7 @@ models:
     capability_source: none
     price_source: none
     availability: unconfirmed
-    availability_evidence: "DEC-0080 B4: tuyến báo từ phiên Astra"
+    availability_evidence: "DEC-0080#RATIONALE"
     updated: "2026-12-12"
   - code: "claude-opus-5-5"
     provider: unverified
@@ -265,7 +265,7 @@ models:
     capability_source: none
     price_source: none
     availability: unconfirmed
-    availability_evidence: "MODEL_CATALOG#ROUTE_CHECKS: probe FAIL"
+    availability_evidence: "04_control/MODEL_CATALOG.md#ROUTE_CHECKS"
     updated: "2026-12-12"
   - code: "claude-haiku-5-5"
     provider: unverified
@@ -277,7 +277,7 @@ models:
     capability_source: none
     price_source: none
     availability: unconfirmed
-    availability_evidence: "DEC-0080 B2: danh sách Worker"
+    availability_evidence: "DEC-0080#RATIONALE"
     updated: "2026-12-12"
   - code: "solar-mini-4-5"
     provider: unverified
@@ -289,7 +289,7 @@ models:
     capability_source: none
     price_source: none
     availability: unconfirmed
-    availability_evidence: "DEC-0073: ngoại lệ TK-0049 R1"
+    availability_evidence: "DEC-0073"
     updated: "2026-12-12"
   - code: "gpt-6.2-sol"
     provider: unverified
@@ -301,7 +301,7 @@ models:
     capability_source: none
     price_source: none
     availability: unconfirmed
-    availability_evidence: "DEC-0080 B2: ứng viên TK-0040 R1"
+    availability_evidence: "DEC-0080#RATIONALE"
     updated: "2026-12-12"
 ---
 
