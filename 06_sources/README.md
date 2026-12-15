@@ -11,3 +11,4 @@
 - `SRC-0007_phuong-an-tich-hop-gsd-dot1.md` — Phương án tích hợp GSD Core vào Kaizen Đợt 1.
 - `SRC-0008_gsd-core-de-xuat-kaizen.md` — Trích xuất cơ chế từ GSD Core; MIT notice included.
 - `SRC-0009_readme-goi-kaizen.md` — Gói dữ liệu cho phiên thẩm định Kaizen.
+- `SRC-0010_ke-hoach-cyc09-a-plus.md` — Kế hoạch đề xuất CYC-09 (Kaizen Đợt 2), phương án A+; chưa kích hoạt.
