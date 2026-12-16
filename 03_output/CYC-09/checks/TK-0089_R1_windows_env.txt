@@ -1,0 +1,66 @@
+tested: 5ccd39c7b8ee8e2cba968843050a89de6fcb7738
+os: Windows-11-10.0.26300-SP0
+python: 3.14.5
+PYTHONPATH: missing
+sh: Git for Windows on process PATH
+cmd: python -X utf8 tools/preflight_main.py --role worker --stage session --env --json
+exit: 0
+---
+{
+  "ok": true,
+  "role": "worker",
+  "stage": "session",
+  "checks": [
+    {
+      "name": "not_main",
+      "passed": true,
+      "reason": "Not on main branch"
+    },
+    {
+      "name": "branch_pattern",
+      "passed": true,
+      "reason": "Branch 'task/TK-0089-R1' valid"
+    },
+    {
+      "name": "worktree",
+      "passed": true,
+      "reason": "In session worktree"
+    },
+    {
+      "name": "hook",
+      "passed": true,
+      "reason": "Hook ch\u01b0a c\u00e0i",
+      "status": "missing"
+    },
+    {
+      "name": "clean",
+      "passed": true,
+      "reason": "Worktree clean",
+      "clean": true
+    },
+    {
+      "name": "env_git_identity",
+      "passed": true,
+      "reason": "user.name: set, user.email: set"
+    },
+    {
+      "name": "env_pythonpath",
+      "passed": true,
+      "reason": "missing"
+    },
+    {
+      "name": "env_sh",
+      "passed": true,
+      "reason": "set"
+    },
+    {
+      "name": "env_fresh",
+      "passed": true,
+      "reason": "HEAD ch\u1ee9a origin/main"
+    }
+  ],
+  "hook_status": "missing",
+  "warnings": [
+    "Hook ch\u01b0a c\u00e0i"
+  ]
+}
