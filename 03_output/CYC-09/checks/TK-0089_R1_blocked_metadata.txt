@@ -1,11 +1,13 @@
 base=git:bd7c0ffaa55da0adfc0a5a366e8e6df62895472b
-head=git:6f1e5ee47280911dc59946afafd249b33c7f34e1
+tested_verify_windows=git:5ccd39c7b8ee8e2cba968843050a89de6fcb7738
+head_san_pham=git:6f1e5ee47280911dc59946afafd249b33c7f34e1
+quan_he=SHA tested la to tien cua head; ba blob san pham trung nhau
 verify=PASS 76
 doi_chung=exit 1 expected node env_pythonpath; 51 collected
 windows_json=exit 0 4 env checks
 validate=E20 exit 1 twice
 run_checks=exit 0 RUN_CHECKS OK
-gate_windows=DAT; FAIL none; WARN none; outer exit 0
+gate_windows=DAT; FAIL none; WARN none; outer exit 0; child exit unknown
 gate_log=sha256:14830b24eeedcba090c9caa7608e867baac1017eaca1d0da467d275acc92efac
 G9=checked separately; absent in official scope gate
 linux_gate=not run

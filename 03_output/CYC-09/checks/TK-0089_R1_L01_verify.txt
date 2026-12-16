@@ -75,7 +75,7 @@ tools/tests/test_preflight_main.py::test_session_detached_reason PASSED  [100%]
 ================================== FAILURES ===================================
 ________________________ test_env_pythonpath_set_exit2 ________________________
 
-env_worktree = WindowsPath('[redacted]/pytest-of-linhdh/pytest-1/test_env_pythonpath_set_exit20/wt')
+env_worktree = WindowsPath('[redacted]/pytest-of-[redacted]/pytest-1/test_env_pythonpath_set_exit20/wt')
 monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022BA0E863F0>
 
     def test_env_pythonpath_set_exit2(env_worktree, monkeypatch):
@@ -88,7 +88,7 @@ E       assert 0 == 2
 tools\tests\test_preflight_main.py:629: AssertionError
 ____________________________ test_env_all_ok_exit0 ____________________________
 
-env_worktree = WindowsPath('[redacted]/pytest-of-linhdh/pytest-1/test_env_all_ok_exit00/wt')
+env_worktree = WindowsPath('[redacted]/pytest-of-[redacted]/pytest-1/test_env_all_ok_exit00/wt')
 monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022BA1478160>
 
     def test_env_all_ok_exit0(env_worktree, monkeypatch):
