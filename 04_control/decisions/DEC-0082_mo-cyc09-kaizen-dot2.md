@@ -86,7 +86,9 @@ Cổng giữa kỳ (đủ cả 8):
 7. TK-0091 DONE.
 8. Chưa có lần chấm đạt sai; không có sự cố quyền chưa ghi; ngoại lệ gate chỉ dùng cho đúng TK-0089 R1 và TK-0092 R1; mọi mở rộng ngoại lệ cần OWNER duyệt DEC mới, đồng thời xử lý tiêu chí ngoại lệ tương ứng tại cổng giữa kỳ; mọi Run có tệp bằng chứng theo SRC-0010 §6.4; có bảng lỗi lọt (có thể rỗng).
 
-Đóng chu kỳ: `CYC-09_PASS` chỉ khi đạt N (DEC giữa kỳ kết luận GO) và T (B8); trước thử K5 cần D2-05, D2-06, D2-07 DONE (SRC-0010 §7.1). Có N mà chưa có T: đóng theo Đ15.
+Điều kiện trước thử K5 (ở GĐ3; không phải điều kiện cổng giữa kỳ, không phải điều kiện đóng chu kỳ): D2-05, D2-06, D2-07 DONE (SRC-0010 §7.1, §5.3).
+
+Đóng chu kỳ: `CYC-09_PASS` chỉ khi đạt N (DEC giữa kỳ kết luận GO) và T (B8) (SRC-0010 §7.3). Có N mà chưa có T: đóng theo Đ15.
 <!-- END: ACCEPTANCE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
