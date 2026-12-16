@@ -39,38 +39,38 @@ Nguồn chuẩn của từng dòng là mục SRC-0010 ghi trong ngoặc; DEC kh�
 | B1 | Phương án A+: một CYC-09, một cổng giữa kỳ. Trước cổng: một Run mở tại một thời điểm, chỉ Worker mạnh, OWNER đọc 100%, reviewer khác dòng với Worker. Sau cổng mới giao song song và thử model rẻ (§2.5). | OWNER chốt 2026-12-14 |
 | B2 | Ngoại lệ gate (Q3): đơn vị là Run, chỉ **TK-0089 R1** và **TK-0092 R1**; nhiều lần gọi gate trong cùng Run là một Run. Thời hạn 7 ngày kể từ ngày DEC này ACTIVE, hết sớm khi TK-0092 merge; không tự gia hạn. Run mới không kế thừa. Mọi mở rộng ngoại lệ cần OWNER duyệt DEC mới, đồng thời xử lý tiêu chí ngoại lệ tương ứng tại cổng giữa kỳ; DEC mở rộng phải được duyệt **trước** khi Run dùng ngoại lệ (§4.3). | OWNER chốt 2026-12-14 |
 | B3 | Mốc hết hạn khi Run đang mở (Q19): hết 7 ngày, hoặc khi TK-0092 đã merge, thì dừng mọi `--scope`, kể cả Run đang mở. Lần gọi gate sau mốc đó không thuộc ngoại lệ đã cấp, dù cùng Run. Muốn tiếp tục thì cần DEC đã được duyệt trước (§4.3b). | OWNER chốt 2026-12-15 |
-| B4 | TK-0089 R1 dùng ngoại lệ `--scope` thay `gate --task`; PR mở chu kỳ này chỉ merge sau GO GĐ2 (Q2). | OWNER chốt 2026-12-15 |
+| B4 | TK-0089 R1 dùng ngoại lệ `--scope` thay `gate --task` (phạm vi: §4.2, §4.3; cách chạy: Đ3). PR mở chu kỳ này chỉ merge sau GO GĐ2 (Q2: OWNER trả lời ngoài repo, ghi tại DEC này). | OWNER chốt 2026-12-15 |
 | B5 | Chạy lại trước cổng (Q17): `FAIL` theo `max_loops`, chưa phải `BLOCKED`. `BLOCKED` lần đầu: dừng giao Run khác; LEAD phân tích, sửa thẻ hoặc đổi Worker, chạy lại cùng task tối đa một lần bằng Run mới có `Go`. Quyền chạy lại không kèm quyền dùng ngoại lệ gate. `BLOCKED` lần hai: dừng và REPLAN bằng DEC. R2 không mặc định cần DEC riêng; R2 cần ngoại lệ thì cần DEC được duyệt trước, có thể gộp vào DEC khắc phục hoặc DEC REPLAN phù hợp. Không hợp thức hóa ngoại lệ hồi tố (§4.3a, §4.3b). | OWNER chốt 2026-12-14 |
 | B6 | Chuyển phương án B (Q-B, Q20): dừng giao Run mới tới khi OWNER phê duyệt DEC khắc phục, ghi trạng thái thực tế, Run/PR/thao tác được phép, phụ thuộc cần giữ, điều kiện thoát B. TK-0090, TK-0092, TK-0093 chỉ là danh sách tham khảo. NO-GO mức 1–2 dẫn tới **xét** chuyển B; chỉ **đã chuyển B** khi OWNER phê duyệt DEC khắc phục. REPLAN là DEC khác, dùng khi `BLOCKED` lần hai hoặc kết luận cổng ở mức 3, không thay DEC khắc phục (§2.5). | OWNER chốt 2026-12-14, 2026-12-15 |
 | B7 | Cổng giữa kỳ: 8 điều kiện ở neo `ACCEPTANCE` dưới đây. Ba kết luận GO, NO-GO, REPLAN; chỉ GO khi đủ 8; không có GO một phần. Kết quả ghi bằng một DEC giữa kỳ riêng, trỏ bằng chứng theo SHA (§6.5, §7.1). | OWNER chốt 2026-12-14 |
-| B8 | N, T, M (Q-A, Q-C): PASS đầy đủ cần N và T. T cần ít nhất một lần chấm K5 hợp lệ: đúng thẻ, đúng SHA, đúng test đích, test bắt buộc thực sự chạy, có kết quả máy và bằng chứng; PASS hoặc FAIL do lỗi mã có đối chứng đều tính. Lỗi môi trường, thiếu pytest, không thu thập được test, bỏ qua test bắt buộc, mất phiên trước khi có kết quả không tính. Chốt phương pháp đo thay thế cho M trước khi thử K5 nếu không có nền CYC-08 tương đương; mở rộng tuyến model rẻ cần DEC riêng (§7.3). | OWNER chốt 2026-12-14 |
+| B8 | N, T, M (Q-A, Q-C): PASS đầy đủ cần N và T. T cần ít nhất một lần chấm K5 hợp lệ: đúng thẻ, đúng SHA, đúng test đích, test bắt buộc thực sự chạy, có kết quả máy và bằng chứng; PASS hoặc FAIL do lỗi mã có đối chứng đều tính. Lỗi môi trường, thiếu pytest, không thu thập được test, bỏ qua test bắt buộc, mất phiên trước khi có kết quả không tính. M theo đủ §7.3: tách bốn nhóm (model rẻ tự hoàn thành; phải đổi model; hoàn thành sau đổi model; tổng chi phí nghiệm thu), 0 đạt sai, so với nền tương đương hoặc phương pháp đo thay thế chốt trước khi thử K5; không dùng tỷ lệ hoàn thành của cả tuyến để suy ra mở rộng; mở rộng tuyến model rẻ cần DEC riêng (§7.3). | OWNER chốt 2026-12-14 |
 | B9 | Quyền merge: chỉ OWNER đưa thay đổi vào `main`; không giữ bypass `always`; CODEOWNERS chỉ bổ trợ. Không đổi cài đặt GitHub trước khi TK-0090 merge **và** DEC sau K4 được OWNER phê duyệt (§7.2). | OWNER chốt 2026-12-14 |
-| B10 | Số nền tại `git:8915eec` (§3.5): Linux `tools/tests` 678 passed, 1 skipped; Windows không có `sh`: 676 passed, 1 failed (`test_hooks.py::test_pre_push_reject_and_allow`, lỗi môi trường), 2 skipped; có `sh` thì node đó đạt. G11 chấm chênh lệch base/head; đối chứng không dùng node này. | Đã kiểm 2026-12-13 |
+| B10 | Số nền tại `git:8915eec` (§3.5): Linux `tools/tests` 678 passed, 1 skipped; Windows không có `sh`: 676 passed, 1 failed (`test_hooks.py::test_pre_push_reject_and_allow`, lỗi môi trường), 2 skipped; có `sh` thì node đó đạt. G11 chấm chênh lệch base/head; đối chứng không dùng node này. | Dữ kiện đã kiểm 2026-12-13, không phải quyết định |
 | B11 | Ngoài phạm vi CYC-09 theo §2.4; không mở lại điểm dừng 15% (DEC-0079 B2). | OWNER chốt 2026-12-13, 2026-12-14 |
 <!-- END: RATIONALE -->
 <!-- ANCHOR: PROPOSALS -->
-## Đề xuất chờ OWNER duyệt khi review PR
-Trước khi merge, cột "Trạng thái" của mỗi dòng phải là "OWNER chốt <ngày>" (giữ hoặc sửa nội dung theo ý OWNER), hoặc dòng bị xóa. Dòng còn "Chờ OWNER" thì PR chưa được merge; dòng chưa chốt không có hiệu lực.
+## Đề xuất OWNER chốt khi review PR
+OWNER chốt Đ1–Đ17 ngày 2026-12-16 theo nội dung đề xuất, kèm ba làm rõ đã ghi trong dòng Đ4, Đ8, Đ11. Các dòng có hiệu lực cùng DEC này.
 
 | Mã | Đề xuất | Nguồn | Trạng thái |
 | --- | --- | --- | --- |
-| Đ1 | Thứ tự dự kiến PT-1…PT-5, Lượt-1…Lượt-6, O-1 theo §4.2: TK-0089 → TK-0092 → TK-0090 → TK-0093 → TK-0088 → TK-0091. Lịch có hiệu lực chỉ ở neo `CYC_09_BATCHES` của PLAN; mỗi PR thẻ thêm dòng lịch của thẻ đó. | §4.2 | Chờ OWNER |
-| Đ2 | Luật thẻ nền và bằng chứng: test nghiệm thu do LEAD hoặc model mạnh viết; đối chứng đạt khi dòng `FAILED <node id> - <đoạn lý do>` có trong `pytest -rf`, số test thu thập bằng số đã chốt, lần chạy không thuộc loại không hợp lệ (thay cách chấm đối chứng ở RATIONALE của DEC-0045, phần còn lại của DEC-0045 giữ nguyên); `loops` một dòng mỗi loop `Lnn \| PASS\|FAIL \| loai=<MA\|MOI_TRUONG> sha=<7>`; tệp `03_output/CYC-09/checks/TK-nnnn_Rn_Lnn_verify.txt` theo §6.4; model thực tế lấy từ nhật ký công cụ (§5.1, §6.4). | §5.1, §6.4 | Chờ OWNER |
-| Đ3 | Run dùng ngoại lệ chạy gate `--scope <đúng write_scope>`, không `--run-verify`, giữ `--run-tools-tests` và `--frozen` nếu thẻ có. LEAD chạy ba phép kiểm bù khi review, không đưa vào prompt Worker: `verify` của thẻ với `pytest -rf`, đối chứng theo Đ2, đúng một tệp Run trong diff; kết quả ghi ở thân PR Run và dòng thẻ trong `CYC-09.md` | §4.3; Q2 | Chờ OWNER |
-| Đ4 | Windows chạy gate với `--timeout 1800` (truyền cờ, áp chung); hết 1800 giây vẫn là FAIL; sửa mặc định để thẻ sau | Q4; DEC-0072 B3 | Chờ OWNER |
-| Đ5 | Ba điều kiện chuyển B: thay đổi vào `main` không qua OWNER; một lần chấm đạt sai; điều kiện quyền ở cổng không đạt. OWNER là người tuyên bố, bằng DEC | Q5; §2.5 | Chờ OWNER |
-| Đ6 | Điều tra nguyên nhân điểm dừng 15% hoãn sang Đợt 3 | Q6; §2.4 | Chờ OWNER |
-| Đ7 | OWNER tự khai số phút cho mỗi PR, bắt đầu từ PR này | Q11 | Chờ OWNER |
-| Đ8 | Mọi Lượt trước cổng dùng Worker mạnh, kể cả Lượt-3 (TK-0090) | Q14 | Chờ OWNER |
-| Đ9 | Thẻ DONE trong neo `CYC_09` gom về một dòng ở PR thẻ kế tiếp để PLAN ≤ 120 dòng | Q16; §4.4 | Chờ OWNER |
-| Đ10 | Quyền tác tử chưa rõ khi Run sắp chạy: hoãn `Go`, trừ khi có môi trường không quyền ghi repo gốc | Q18 | Chờ OWNER |
-| Đ11 | Run dừng vì hết hạn ngoại lệ ghi "chưa xong"; không tính `BLOCKED` của B5, không tiêu lần chạy lại | Q21 | Chờ OWNER |
-| Đ12 | Chỉ gộp quyết định ngoại lệ vào DEC REPLAN khi DEC đó là kết luận cổng mức 3 hoặc sau `BLOCKED` lần hai | Q22 | Chờ OWNER |
-| Đ13 | Thứ tự xét kết luận cổng: (1) thay đổi vào `main` không qua OWNER hoặc chấm đạt sai → NO-GO; (2) trượt điều kiện 4 → NO-GO; (3) trượt điều kiện khác, có hướng sửa → REPLAN; (4) đủ 8 → GO | §7.1 | Chờ OWNER |
-| Đ14 | Ngoại lệ Q3 hết khi TK-0092 merge; Run sau đó không dùng `--scope`, trừ khi có DEC mở rộng đã duyệt. Nội dung DEC mở rộng: mã Run, lý do, thời hạn, lệnh gate thay thế, ngày OWNER phê duyệt; chỉ điều chỉnh danh sách Run được dùng ngoại lệ ở điều kiện 8 | §4.3b | Chờ OWNER |
-| Đ15 | Theo kết luận DEC giữa kỳ: GO chuyển GĐ3; REPLAN ở lại GĐ2; NO-GO dừng giao Run mới. Có N mà chưa có T thì đóng "nền xong, mục tiêu model rẻ chưa đánh giá" kèm DEC hoãn | §4.1, §7.3 | Chờ OWNER |
-| Đ16 | Bằng chứng theo thời điểm và loại (D1, D3, D4): mỗi Run tự mang bằng chứng; dữ liệu không tái tạo được lưu bản đã che; kết quả cuối batch là dòng thẻ trong `CYC-09.md` | §6.2, §6.3, §6.5 | Chờ OWNER |
-| Đ17 | Bằng chứng Windows của TK-0088, TK-0089 chạy trên máy Windows của OWNER | Q13 | Chờ OWNER |
+| Đ1 | Thứ tự dự kiến PT-1…PT-5, Lượt-1…Lượt-6, O-1 theo §4.2: TK-0089 → TK-0092 → TK-0090 → TK-0093 → TK-0088 → TK-0091. Lịch có hiệu lực chỉ ở neo `CYC_09_BATCHES` của PLAN; mỗi PR thẻ thêm dòng lịch của thẻ đó. | §4.2 | OWNER chốt 2026-12-16 |
+| Đ2 | Luật thẻ nền và bằng chứng: test nghiệm thu do LEAD hoặc model mạnh viết; đối chứng đạt khi dòng `FAILED <node id> - <đoạn lý do>` có trong `pytest -rf`, số test thu thập bằng số đã chốt, lần chạy không thuộc loại không hợp lệ (thay cách chấm đối chứng ở RATIONALE của DEC-0045, phần còn lại của DEC-0045 giữ nguyên); `loops` một dòng mỗi loop `Lnn \| PASS\|FAIL \| loai=<MA\|MOI_TRUONG> sha=<7>`; tệp `03_output/CYC-09/checks/TK-nnnn_Rn_Lnn_verify.txt` theo §6.4; model thực tế lấy từ nhật ký công cụ (§5.1, §6.4). | §5.1, §6.4 | OWNER chốt 2026-12-16 |
+| Đ3 | Run dùng ngoại lệ chạy gate `--scope <đúng write_scope>`, không `--run-verify`, giữ `--run-tools-tests` và `--frozen` nếu thẻ có. LEAD chạy ba phép kiểm bù khi review, không đưa vào prompt Worker: `verify` của thẻ với `pytest -rf`, đối chứng theo Đ2, đúng một tệp Run trong diff; kết quả ghi ở thân PR Run và dòng thẻ trong `CYC-09.md` | §4.3; Q2 | OWNER chốt 2026-12-16 |
+| Đ4 | Windows chạy gate với `--timeout 1800` (truyền cờ, áp chung); hết 1800 giây vẫn là FAIL; sửa mặc định để thẻ sau. Làm rõ: 1800 giây áp cho **mỗi** lượt pytest của gate (head, base), không phải tổng thời gian gate; bộ gọi bên ngoài không được cắt tổng sớm hơn hai lượt. Đo và ghi riêng thời gian head, base; hết giờ không bao giờ tính PASS | Q4; DEC-0072 B3 | OWNER chốt 2026-12-16 |
+| Đ5 | Ba điều kiện chuyển B: thay đổi vào `main` không qua OWNER; một lần chấm đạt sai; điều kiện quyền ở cổng không đạt. OWNER là người tuyên bố, bằng DEC | Q5; §2.5 | OWNER chốt 2026-12-16 |
+| Đ6 | Điều tra nguyên nhân điểm dừng 15% hoãn sang Đợt 3 | Q6; §2.4 | OWNER chốt 2026-12-16 |
+| Đ7 | OWNER tự khai số phút cho mỗi PR, bắt đầu từ PR này | Q11 | OWNER chốt 2026-12-16 |
+| Đ8 | Mọi Lượt trước cổng dùng Worker mạnh, kể cả Lượt-3 (TK-0090). Làm rõ: trùng B1; giữ dòng này chỉ để ghi rõ áp cả TK-0090 | Q14 | OWNER chốt 2026-12-16 |
+| Đ9 | Thẻ DONE trong neo `CYC_09` gom về một dòng ở PR thẻ kế tiếp để PLAN ≤ 120 dòng | Q16; §4.4 | OWNER chốt 2026-12-16 |
+| Đ10 | Quyền tác tử chưa rõ khi Run sắp chạy: hoãn `Go`, trừ khi có môi trường không quyền ghi repo gốc | Q18 | OWNER chốt 2026-12-16 |
+| Đ11 | Run dừng vì hết hạn ngoại lệ ghi "chưa xong"; không tính `BLOCKED` của B5, không tiêu lần chạy lại. Làm rõ: Run đó trả lại suất Run mở; tiếp tục chỉ khi có DEC được duyệt trước (B3), không gia hạn ngầm. B3 chỉ áp cho ngoại lệ Run của B2; PR `lead/` chạy gate theo luật LEAD hiện hành | Q21 | OWNER chốt 2026-12-16 |
+| Đ12 | Chỉ gộp quyết định ngoại lệ vào DEC REPLAN khi DEC đó là kết luận cổng mức 3 hoặc sau `BLOCKED` lần hai | Q22 | OWNER chốt 2026-12-16 |
+| Đ13 | Thứ tự xét kết luận cổng: (1) thay đổi vào `main` không qua OWNER hoặc chấm đạt sai → NO-GO; (2) trượt điều kiện 4 → NO-GO; (3) trượt điều kiện khác, có hướng sửa → REPLAN; (4) đủ 8 → GO | §7.1 | OWNER chốt 2026-12-16 |
+| Đ14 | Ngoại lệ Q3 hết khi TK-0092 merge; Run sau đó không dùng `--scope`, trừ khi có DEC mở rộng đã duyệt. Nội dung DEC mở rộng: mã Run, lý do, thời hạn, lệnh gate thay thế, ngày OWNER phê duyệt; chỉ điều chỉnh danh sách Run được dùng ngoại lệ ở điều kiện 8 | §4.3b | OWNER chốt 2026-12-16 |
+| Đ15 | Theo kết luận DEC giữa kỳ: GO chuyển GĐ3; REPLAN ở lại GĐ2; NO-GO dừng giao Run mới. Có N mà chưa có T thì đóng "nền xong, mục tiêu model rẻ chưa đánh giá" kèm DEC hoãn | §4.1, §7.3 | OWNER chốt 2026-12-16 |
+| Đ16 | Bằng chứng theo thời điểm và loại (D1, D3, D4): mỗi Run tự mang bằng chứng; dữ liệu không tái tạo được lưu bản đã che; kết quả cuối batch là dòng thẻ trong `CYC-09.md` | §6.2, §6.3, §6.5 | OWNER chốt 2026-12-16 |
+| Đ17 | Bằng chứng Windows của TK-0088, TK-0089 chạy trên máy Windows của OWNER | Q13 | OWNER chốt 2026-12-16 |
 <!-- END: PROPOSALS -->
 <!-- ANCHOR: ACCEPTANCE -->
 ## Nghiệm thu CYC-09
@@ -86,7 +86,7 @@ Cổng giữa kỳ (đủ cả 8):
 7. TK-0091 DONE.
 8. Chưa có lần chấm đạt sai; không có sự cố quyền chưa ghi; ngoại lệ gate chỉ dùng cho đúng TK-0089 R1 và TK-0092 R1; mọi mở rộng ngoại lệ cần OWNER duyệt DEC mới, đồng thời xử lý tiêu chí ngoại lệ tương ứng tại cổng giữa kỳ; mọi Run có tệp bằng chứng theo SRC-0010 §6.4; có bảng lỗi lọt (có thể rỗng).
 
-Đóng chu kỳ: `CYC-09_PASS` chỉ khi đạt N (DEC giữa kỳ kết luận GO) và T (B8); D2-01…D2-10 của SRC-0004 Phần A mỗi task có kết quả trên `main` hoặc DEC hoãn hay hủy; trước thử K5 cần D2-05, D2-06, D2-07 DONE.
+Đóng chu kỳ: `CYC-09_PASS` chỉ khi đạt N (DEC giữa kỳ kết luận GO) và T (B8); trước thử K5 cần D2-05, D2-06, D2-07 DONE (SRC-0010 §7.1). Có N mà chưa có T: đóng theo Đ15.
 <!-- END: ACCEPTANCE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
@@ -94,4 +94,5 @@ Cổng giữa kỳ (đủ cả 8):
 - Ngoại lệ gate của B2 bắt đầu tính từ ngày DEC này ACTIVE (2026-12-16).
 - Run đầu: TK-0089 R1 (Lượt-1), Worker mạnh, OWNER `Go` cho đúng Run. PR tiếp của LEAD: PT-2 (thẻ TK-0092 và TK-0090).
 - Còn mở từ CYC-08: đồng bộ X1, X2 của `03_output/CYC-08/checks/RVW-CYC-08.md` hoãn (SRC-0010 §2.4); điều tra điểm dừng 15% theo Đ6.
+- Khi xét giữa kỳ, B10 chỉ là số nền để so; không thay lần chạy lại.
 <!-- END: CONSEQUENCES -->

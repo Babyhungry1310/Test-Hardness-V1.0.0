@@ -31,7 +31,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_02 -->
 <!-- ANCHOR: CYC_03 -->
 ## CYC-03
-- Đã đóng (`04_control/gates/CYC-03_PASS.md`): TK-0006, TK-0007, TK-0008, TK-0032, TK-0034, TK-0035, TK-0018, TK-0027. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082 B7)
+- Đã đóng (`04_control/gates/CYC-03_PASS.md`): TK-0006, TK-0007, TK-0008, TK-0032, TK-0034, TK-0035, TK-0018, TK-0027. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_03 -->
 <!-- ANCHOR: CYC_03_BATCHES -->
 ## CYC-03 batches
@@ -42,7 +42,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_03_BATCHES -->
 <!-- ANCHOR: CYC_04 -->
 ## CYC-04
-- Đã đóng (`04_control/gates/CYC-04_PASS.md`): TK-0009, TK-0010, TK-0019, TK-0029. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082 B7)
+- Đã đóng (`04_control/gates/CYC-04_PASS.md`): TK-0009, TK-0010, TK-0019, TK-0029. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_04 -->
 <!-- ANCHOR: CYC_04_BATCHES -->
 ## CYC-04 batches
@@ -52,7 +52,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_04_BATCHES -->
 <!-- ANCHOR: CYC_05 -->
 ## CYC-05
-- Đã đóng (`04_control/gates/CYC-05_PASS.md`): TK-0011, TK-0012, TK-0020, TK-0021. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082 B7)
+- Đã đóng (`04_control/gates/CYC-05_PASS.md`): TK-0011, TK-0012, TK-0020, TK-0021. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_05 -->
 <!-- ANCHOR: CYC_05_BATCHES -->
 ## CYC-05 batches
@@ -60,7 +60,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_05_BATCHES -->
 <!-- ANCHOR: CYC_06 -->
 ## CYC-06
-- Đã đóng (`04_control/gates/CYC-06_PASS.md`): TK-0013, TK-0014, TK-0022, TK-0023. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082 B7)
+- Đã đóng (`04_control/gates/CYC-06_PASS.md`): TK-0013, TK-0014, TK-0022, TK-0023. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_06 -->
 <!-- ANCHOR: CYC_06_BATCHES -->
 ## CYC-06 batches
@@ -70,7 +70,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_06_BATCHES -->
 <!-- ANCHOR: CYC_07 -->
 ## CYC-07
-- Đã đóng (`04_control/gates/CYC-07_PASS.md`): TK-0015, TK-0016, TK-0024, TK-0025, TK-0026, TK-0028, TK-0017. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082 B7)
+- Đã đóng (`04_control/gates/CYC-07_PASS.md`): TK-0015, TK-0016, TK-0024, TK-0025, TK-0026, TK-0028, TK-0017. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_07 -->
 <!-- ANCHOR: CYC_07_BATCHES -->
 ## CYC-07 batches
