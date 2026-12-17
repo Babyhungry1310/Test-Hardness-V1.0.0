@@ -103,6 +103,16 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - Lệnh mẫu: `python tools/preflight_main.py --role worker --stage session` (mã thoát: 0). Mã thoát: 0 đạt preflight, 1 không đạt, 2 lỗi ngoài git/đối số.
 - Đầu vào / Đầu ra: Vào `--role {worker,lead,reviewer}`, `--stage {session,commit,push}`, `--ref <ref>`, `--json`. Ra chi tiết kiểm tra hoặc JSON.
 - Không làm: Không tự cài hook, không sửa tên nhánh, không chặn lệnh Git ngoài phiên.
+
+#### Kiểm tra môi trường với `--env`
+
+Chạy `python -X utf8 tools/preflight_main.py --role worker --stage session --env --json` để kiểm tra môi trường đầu phiên. Một kiểm tra môi trường thất bại trả mã 2 cùng cách sửa trong `reason`.
+
+- `env_git_identity` kiểm tra Git đã cấu hình `user.name` và `user.email`. Kết quả chỉ ghi trạng thái `set` hoặc `missing`.
+- `env_pythonpath` yêu cầu `PYTHONPATH` rỗng hoặc chưa đặt. Kết quả chỉ ghi trạng thái `set` hoặc `missing`.
+- `env_sh` yêu cầu Windows tìm được `sh` trên `PATH`. Hệ điều hành khác bỏ qua kiểm tra này.
+- `env_fresh` kiểm tra `HEAD` chứa `origin/main` đã lưu cục bộ. Lệnh chỉ đọc dữ liệu Git cục bộ.
+
 ### `tools/pytest_ini_check.py`
 - Mục đích: Đối chiếu cấu hình pytest của dự án với mẫu khung `harness/templates/pytest.ini`; phát hiện khác biệt hoặc bị che bóng.
 - Lệnh mẫu: `python tools/pytest_ini_check.py . --template harness/templates/pytest.ini` (mã thoát: 0). Mã thoát: 0 `absent`/`same`, 1 `differs`/`shadowed`, 2 lỗi đọc/cú pháp.
