@@ -140,3 +140,22 @@ E         {'tags': (0, True)} != {'tags': (2, False)}
 E         {'heads': (0, True)} != {'heads': (2, False)}
 Sau sua, test_env_fresh_missing_origin_exit2 PASS trong verify:
 HEAD chua remote ref: 0; HEAD cu: 2; local branch origin/main: 2; tag origin/main: 2; thieu ref: 2.
+
+G9 thay thế
+Gate dùng --scope không chạy G9. Kiểm riêng trên snapshot R2 trước commit bổ sung bằng chứng.
+base: 898461e4c17f7b636d1a58fca99bf7369966aeb3
+head: 70494aca76bd7e4a27d0a3c9e450c237f75c5d10
+cmd: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+exit: 0
+{"status": "PASS", "c9": "PASS", "issues": []}
+cmd: git diff --name-status 898461e4c17f7b636d1a58fca99bf7369966aeb3 70494aca76bd7e4a27d0a3c9e450c237f75c5d10
+exit: 0
+A	02_work/runs/TK-0089_R2_DONE.md
+A	03_output/CYC-09/checks/TK-0089_R2_L02_verify.txt
+A	03_output/CYC-09/checks/TK-0089_R2_L03_verify.txt
+A	03_output/CYC-09/checks/TK-0089_R2_L03_windows_env.txt
+A	03_output/CYC-09/checks/TK-0089_R2_windows_env.txt
+M	tools/README.md
+M	tools/preflight_main.py
+M	tools/tests/test_preflight_main.py
+Kết quả: PASS, thêm đúng một tệp Run TK-0089 R2.
