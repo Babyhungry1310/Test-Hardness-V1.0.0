@@ -9,4 +9,5 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0089 | run: none | outcome: ASSIGNED
 - TK-0092 | run: none | outcome: ASSIGNED
 - TK-0090 | run: none | outcome: ASSIGNED
+- TK-0089 | run: R1 | outcome: BLOCKED | PR #241 @ 920fd3f
 <!-- END: TASKS -->
