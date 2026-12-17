@@ -1,0 +1,161 @@
+base: 898461e4c17f7b636d1a58fca99bf7369966aeb3
+tested: f868c4d0376b2f799fbf26c003199b3cdcf8c665
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_preflight_main.py tools/tests/test_main_guard_edges.py
+exit: 0
+collected: 76
+FAILED: none
+---
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 104.63s (0:01:44)
+
+Doi chung R2 L03 tren ban sao snapshot tested, bo check env_pythonpath.
+cmd: python -X utf8 -m pytest -vv -rf tools/tests/test_preflight_main.py
+exit: 1
+collected: 51
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [redacted]
+cachedir: .pytest_cache
+rootdir: [redacted]
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 51 items
+
+tools/tests/test_preflight_main.py::test_branch_patterns PASSED          [  1%]
+tools/tests/test_preflight_main.py::test_session_in_main_checkout_fails PASSED [  3%]
+tools/tests/test_preflight_main.py::test_session_on_main_branch_fails PASSED [  5%]
+tools/tests/test_preflight_main.py::test_session_wrong_branch_fails PASSED [  7%]
+tools/tests/test_preflight_main.py::test_session_valid_worktree_passes PASSED [  9%]
+tools/tests/test_preflight_main.py::test_session_missing_hook_warning PASSED [ 11%]
+tools/tests/test_preflight_main.py::test_session_dirty_worktree_reports_warning PASSED [ 13%]
+tools/tests/test_preflight_main.py::test_commit_stage PASSED             [ 15%]
+tools/tests/test_preflight_main.py::test_push_stage PASSED               [ 17%]
+tools/tests/test_preflight_main.py::test_cli_usage_and_errors PASSED     [ 19%]
+tools/tests/test_preflight_main.py::test_preflight_does_not_modify_repo PASSED [ 21%]
+tools/tests/test_preflight_main.py::test_encoding_outside_repo_exits_2[False] PASSED [ 23%]
+tools/tests/test_preflight_main.py::test_encoding_outside_repo_exits_2[True] PASSED [ 25%]
+tools/tests/test_preflight_main.py::test_encoding_usage_exits_2[False] PASSED [ 27%]
+tools/tests/test_preflight_main.py::test_encoding_usage_exits_2[True] PASSED [ 29%]
+tools/tests/test_preflight_main.py::test_encoding_main_checkout_exits_1[False] PASSED [ 31%]
+tools/tests/test_preflight_main.py::test_encoding_main_checkout_exits_1[True] PASSED [ 33%]
+tools/tests/test_preflight_main.py::test_encoding_warnings_and_json[False] PASSED [ 35%]
+tools/tests/test_preflight_main.py::test_encoding_warnings_and_json[True] PASSED [ 37%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[missing] PASSED [ 39%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[lf] PASSED   [ 41%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[cr-name] PASSED [ 43%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[cr-py] PASSED [ 45%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[rel-lf] PASSED [ 47%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[absent] PASSED [ 49%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[empty] PASSED [ 50%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[skip] PASSED [ 52%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[order] PASSED [ 54%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[shebang-lf] PASSED [ 56%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[cr-shebang] PASSED [ 58%]
+tools/tests/test_preflight_main.py::test_session_hook_bytes[py-plain] PASSED [ 60%]
+tools/tests/test_preflight_main.py::test_commit_push_do_not_classify_hooks PASSED [ 62%]
+tools/tests/test_preflight_main.py::test_session_hook_path_forms[relative] PASSED [ 64%]
+tools/tests/test_preflight_main.py::test_session_hook_path_forms[absolute] PASSED [ 66%]
+tools/tests/test_preflight_main.py::test_session_hook_path_forms[whitespace] PASSED [ 68%]
+tools/tests/test_preflight_main.py::test_session_hook_path_forms[linked] PASSED [ 70%]
+tools/tests/test_preflight_main.py::test_session_oserror_points[is_dir] PASSED [ 72%]
+tools/tests/test_preflight_main.py::test_session_oserror_points[iterdir] PASSED [ 74%]
+tools/tests/test_preflight_main.py::test_session_oserror_points[is_file] PASSED [ 76%]
+tools/tests/test_preflight_main.py::test_session_oserror_points[read_bytes] PASSED [ 78%]
+tools/tests/test_preflight_main.py::test_session_crlf_keeps_files_and_error_order PASSED [ 80%]
+tools/tests/test_preflight_main.py::test_encoding_crlf_and_error[crlf-False] PASSED [ 82%]
+tools/tests/test_preflight_main.py::test_encoding_crlf_and_error[crlf-True] PASSED [ 84%]
+tools/tests/test_preflight_main.py::test_encoding_crlf_and_error[error-False] PASSED [ 86%]
+tools/tests/test_preflight_main.py::test_encoding_crlf_and_error[error-True] PASSED [ 88%]
+tools/tests/test_preflight_main.py::test_env_git_identity_missing_exit2 PASSED [ 90%]
+tools/tests/test_preflight_main.py::test_env_pythonpath_set_exit2 FAILED [ 92%]
+tools/tests/test_preflight_main.py::test_env_sh_missing_on_windows_exit2 PASSED [ 94%]
+tools/tests/test_preflight_main.py::test_env_fresh_missing_origin_exit2 PASSED [ 96%]
+tools/tests/test_preflight_main.py::test_env_all_ok_exit0 FAILED         [ 98%]
+tools/tests/test_preflight_main.py::test_session_detached_reason PASSED  [100%]
+
+================================== FAILURES ===================================
+________________________ test_env_pythonpath_set_exit2 ________________________
+
+env_worktree = WindowsPath('[redacted]')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BCF3C47950>
+
+    def test_env_pythonpath_set_exit2(env_worktree, monkeypatch):
+        monkeypatch.setenv("PYTHONPATH", "private-pythonpath")
+        code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+>       assert code == 2, "env_pythonpath"
+E       AssertionError: env_pythonpath
+E       assert 0 == 2
+
+tools\tests\test_preflight_main.py:629: AssertionError
+____________________________ test_env_all_ok_exit0 ____________________________
+
+env_worktree = WindowsPath('[redacted]')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BCF42186B0>
+
+    def test_env_all_ok_exit0(env_worktree, monkeypatch):
+        monkeypatch.setattr(preflight_main, "os", SimpleNamespace(name="posix", environ=os.environ))
+        monkeypatch.setattr(preflight_main.shutil, "which", lambda name: None)
+        code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+        assert code == 0
+        assert data["ok"]
+        checks = [item for item in data["checks"] if item["name"].startswith("env_")]
+>       assert [item["name"] for item in checks] == ["env_git_identity", "env_pythonpath", "env_sh", "env_fresh"]
+E       AssertionError: assert ['env_git_identity', 'env_sh', 'env_fresh'] == ['env_git_identity', 'env_pythonpath', 'env_sh', 'env_fresh']
+E
+E         At index 1 diff: 'env_sh' != 'env_pythonpath'
+E         Right contains one more item: 'env_fresh'
+E
+E         Full diff:
+E           [
+E               'env_git_identity',
+E         -     'env_pythonpath',
+E               'env_sh',
+E               'env_fresh',
+E           ]
+
+tools\tests\test_preflight_main.py:691: AssertionError
+=========================== short test summary info ===========================
+FAILED tools/tests/test_preflight_main.py::test_env_pythonpath_set_exit2 - AssertionError: env_pythonpath
+assert 0 == 2
+FAILED tools/tests/test_preflight_main.py::test_env_all_ok_exit0 - AssertionError: assert ['env_git_identity', 'env_sh', 'env_fresh'] == ['env_git_identity', 'env_pythonpath', 'env_sh', 'env_fresh']
+
+  At index 1 diff: 'env_sh' != 'env_pythonpath'
+  Right contains one more item: 'env_fresh'
+
+  Full diff:
+    [
+        'env_git_identity',
+  -     'env_pythonpath',
+        'env_sh',
+        'env_fresh',
+    ]
+======================== 2 failed, 49 passed in 56.63s ========================
+
+Test-first truoc sua env_fresh: chay test mo rong voi ma preflight cua HEAD cu.
+old_product_head: f9238c4d0e9969abd77a73f98cf46c4a680fa6fc
+expanded_test_blob: 382e91203cea686039fb7e011075cf7c14212562
+cmd: python -X utf8 -m pytest -vv -rf tools/tests/test_preflight_main.py::test_env_fresh_missing_origin_exit2
+exit: 1
+E         {'tags': (0, True)} != {'tags': (2, False)}
+E         {'heads': (0, True)} != {'heads': (2, False)}
+Sau sua, test_env_fresh_missing_origin_exit2 PASS trong verify:
+HEAD chua remote ref: 0; HEAD cu: 2; local branch origin/main: 2; tag origin/main: 2; thieu ref: 2.
+
+G9 thay thế
+Gate dùng --scope không chạy G9. Kiểm riêng trên snapshot R2 trước commit bổ sung bằng chứng.
+base: 898461e4c17f7b636d1a58fca99bf7369966aeb3
+head: 70494aca76bd7e4a27d0a3c9e450c237f75c5d10
+cmd: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json
+exit: 0
+{"status": "PASS", "c9": "PASS", "issues": []}
+cmd: git diff --name-status 898461e4c17f7b636d1a58fca99bf7369966aeb3 70494aca76bd7e4a27d0a3c9e450c237f75c5d10
+exit: 0
+A	02_work/runs/TK-0089_R2_DONE.md
+A	03_output/CYC-09/checks/TK-0089_R2_L02_verify.txt
+A	03_output/CYC-09/checks/TK-0089_R2_L03_verify.txt
+A	03_output/CYC-09/checks/TK-0089_R2_L03_windows_env.txt
+A	03_output/CYC-09/checks/TK-0089_R2_windows_env.txt
+M	tools/README.md
+M	tools/preflight_main.py
+M	tools/tests/test_preflight_main.py
+Kết quả: PASS, thêm đúng một tệp Run TK-0089 R2.

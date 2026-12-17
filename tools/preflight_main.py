@@ -1,4 +1,4 @@
-﻿import argparse, io, json, re, subprocess, sys
+import argparse, io, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 
@@ -106,7 +106,39 @@ def classify_hooks(path):
     return "missing", files, []
 
 
-def run_preflight(role, stage, ref=None, cwd=None):
+def check_environment(check, cwd):
+    name_rc, name, _ = run_git(["config", "--get", "user.name"], cwd=cwd)
+    email_rc, email, _ = run_git(["config", "--get", "user.email"], cwd=cwd)
+    name_set = name_rc == 0 and bool(name)
+    email_set = email_rc == 0 and bool(email)
+    identity_set = name_set and email_set
+    reason = f"user.name: {'set' if name_set else 'missing'}, user.email: {'set' if email_set else 'missing'}"
+    if not name_set:
+        reason += ". Chạy git config user.name <tên>"
+    if not email_set:
+        reason += ". Chạy git config user.email <email>"
+    check("env_git_identity", identity_set, reason)
+
+    pythonpath_empty = not os.environ.get("PYTHONPATH")
+    check("env_pythonpath", pythonpath_empty, "missing" if pythonpath_empty else "set. Xóa PYTHONPATH khỏi môi trường")
+
+    if os.name == "nt":
+        sh_available = shutil.which("sh") is not None
+        check("env_sh", sh_available, "set" if sh_available else "missing. Thêm thư mục chứa sh vào PATH")
+    else:
+        check("env_sh", True, "khong ap dung")
+
+    origin_main = "refs/remotes/origin/main"
+    origin_rc, _, _ = run_git(["show-ref", "--verify", "--quiet", origin_main], cwd=cwd)
+    if origin_rc != 0:
+        check("env_fresh", False, "origin/main missing. Chạy git fetch origin main")
+        return
+    fresh_rc, _, _ = run_git(["merge-base", "--is-ancestor", origin_main, "HEAD"], cwd=cwd)
+    reason = "HEAD chứa origin/main" if fresh_rc == 0 else f"Kiểm tra HEAD và đưa origin/main vào nhánh hiện tại (git rebase {origin_main})"
+    check("env_fresh", fresh_rc == 0, reason)
+
+
+def run_preflight(role, stage, ref=None, cwd=None, *, env=False):
     rc, toplevel, _ = run_git(["rev-parse", "--show-toplevel"], cwd=cwd)
     if rc != 0:
         return 2, {"ok": False, "error": "Not a git repo", "checks": []}
@@ -123,7 +155,10 @@ def run_preflight(role, stage, ref=None, cwd=None):
 
     if stage in ("session", "commit"):
         not_main = bool(branch and branch not in ("main", "master"))
-        check("not_main", not_main, "Not on main branch" if not_main else "On main branch")
+        reason = "Not on main branch" if not_main else "On main branch"
+        if not branch:
+            reason = "Detached HEAD"
+        check("not_main", not_main, reason)
         pat_ok = check_branch_pattern(role, branch)
         check("branch_pattern", pat_ok, f"Branch '{branch}' valid" if pat_ok else f"Branch '{branch}' invalid")
 
@@ -173,11 +208,19 @@ def run_preflight(role, stage, ref=None, cwd=None):
         pat_ok = check_branch_pattern(role, branch)
         check("branch_pattern", pat_ok, f"Branch '{branch}' valid" if pat_ok else f"Branch '{branch}' invalid")
 
+    env_failed = False
+    if stage == "session" and env:
+        first_env_check = len(checks)
+        check_environment(check, cwd)
+        env_failed = any(not item["passed"] for item in checks[first_env_check:])
+
     data = {"ok": ok, "role": role, "stage": stage, "checks": checks}
     if stage == "session":
         data.update(hook_payload)
     if warnings:
         data["warnings"] = warnings
+    if env_failed:
+        return 2, data
     return (0 if ok else 1), data
 
 
@@ -208,12 +251,13 @@ def main(argv=None):
     p.add_argument("--stage", required=True, choices=["session", "commit", "push"])
     p.add_argument("--ref", default=None)
     p.add_argument("--json", action="store_true", dest="json_output")
+    p.add_argument("--env", action="store_true", help="Kiểm tra môi trường khi chạy --stage session")
     try:
         args = p.parse_args(argv)
     except SystemExit:
         sys.exit(2)
     configure_text_streams()
-    code, data = run_preflight(args.role, args.stage, ref=args.ref)
+    code, data = run_preflight(args.role, args.stage, ref=args.ref, env=args.env)
     if args.json_output:
         print(json.dumps(data, indent=2))
     else:

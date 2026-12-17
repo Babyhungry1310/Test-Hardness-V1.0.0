@@ -1,9 +1,11 @@
-﻿import json
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 import pytest
+from tools import preflight_main
 from tools.preflight_main import check_branch_pattern, run_preflight
 
 
@@ -596,3 +598,105 @@ def test_encoding_crlf_and_error(tmp_path, narrow, kind):
     else:
         assert data["hook_status"] == "error"
         assert "files" in data and "errors" in data and "reason" in data
+
+
+@pytest.fixture
+def env_worktree(tmp_path, monkeypatch):
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.delenv("PYTHONPATH", raising=False)
+    monkeypatch.setattr(preflight_main.shutil, "which", lambda name: "sh")
+    repo, wt = session_wt(tmp_path)
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], cwd=wt, check=True)
+    return wt
+
+
+def test_env_git_identity_missing_exit2(env_worktree):
+    subprocess.run(["git", "config", "--unset", "user.email"], cwd=env_worktree, check=True)
+    code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+    assert code == 2
+    assert not data["ok"]
+    check = next(item for item in data["checks"] if item["name"] == "env_git_identity")
+    assert not check["passed"]
+    assert "user.name: set, user.email: missing" in check["reason"]
+    assert "git config user.email" in check["reason"]
+    assert "Worker Test" not in check["reason"]
+
+
+def test_env_pythonpath_set_exit2(env_worktree, monkeypatch):
+    monkeypatch.setenv("PYTHONPATH", "private-pythonpath")
+    code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+    assert code == 2, "env_pythonpath"
+    check = next(item for item in data["checks"] if item["name"] == "env_pythonpath")
+    assert not check["passed"]
+    assert "set" in check["reason"]
+    assert "private-pythonpath" not in check["reason"]
+
+
+def test_env_sh_missing_on_windows_exit2(env_worktree, monkeypatch):
+    monkeypatch.setattr(preflight_main, "os", SimpleNamespace(name="nt", environ=os.environ))
+    monkeypatch.setattr(preflight_main.shutil, "which", lambda name: None)
+    code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+    assert code == 2
+    check = next(item for item in data["checks"] if item["name"] == "env_sh")
+    assert not check["passed"]
+    assert "PATH" in check["reason"]
+
+
+def test_env_fresh_missing_origin_exit2(env_worktree):
+    remote_ref = "refs/remotes/origin/main"
+    subprocess.run(["git", "commit", "--allow-empty", "-m", "advance HEAD"], cwd=env_worktree, check=True)
+
+    def freshness():
+        code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+        check = next(item for item in data["checks"] if item["name"] == "env_fresh")
+        return code, check["passed"]
+
+    observed = {"HEAD contains remote ref": freshness()}
+    newer = subprocess.check_output(
+        ["git", "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "advance remote ref"],
+        cwd=env_worktree, text=True,
+    ).strip()
+    subprocess.run(["git", "update-ref", remote_ref, newer], cwd=env_worktree, check=True)
+    observed["stale HEAD"] = freshness()
+    for kind in ("heads", "tags"):
+        shadow = f"refs/{kind}/origin/main"
+        subprocess.run(["git", "update-ref", shadow, "HEAD"], cwd=env_worktree, check=True)
+        observed[kind] = freshness()
+        subprocess.run(["git", "update-ref", "-d", shadow], cwd=env_worktree, check=True)
+
+    assert observed == {
+        "HEAD contains remote ref": (0, True),
+        "stale HEAD": (2, False),
+        "heads": (2, False),
+        "tags": (2, False),
+    }
+    subprocess.run(["git", "update-ref", "-d", remote_ref], cwd=env_worktree, check=True)
+    subprocess.run(["git", "switch", "--detach"], cwd=env_worktree, check=True, capture_output=True)
+    code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+    assert code == 2
+    assert not next(item for item in data["checks"] if item["name"] == "not_main")["passed"]
+    check = next(item for item in data["checks"] if item["name"] == "env_fresh")
+    assert not check["passed"]
+    assert "git fetch origin main" in check["reason"]
+
+
+def test_env_all_ok_exit0(env_worktree, monkeypatch):
+    monkeypatch.setattr(preflight_main, "os", SimpleNamespace(name="posix", environ=os.environ))
+    monkeypatch.setattr(preflight_main.shutil, "which", lambda name: None)
+    code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+    assert code == 0
+    assert data["ok"]
+    checks = [item for item in data["checks"] if item["name"].startswith("env_")]
+    assert [item["name"] for item in checks] == ["env_git_identity", "env_pythonpath", "env_sh", "env_fresh"]
+    assert all(item["passed"] for item in checks)
+    assert checks[2]["reason"] == "khong ap dung"
+
+
+def test_session_detached_reason(tmp_path):
+    _, wt = session_wt(tmp_path)
+    subprocess.run(["git", "switch", "--detach"], cwd=wt, check=True, capture_output=True)
+    result = run_cli(["--role", "worker", "--stage", "session", "--json"], cwd=wt)
+    assert result.returncode == 1
+    check = load_cli_json(result)["checks"][0]
+    assert check == {"name": "not_main", "passed": False, "reason": "Detached HEAD"}
