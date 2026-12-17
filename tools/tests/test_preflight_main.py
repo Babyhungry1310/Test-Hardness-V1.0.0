@@ -644,7 +644,34 @@ def test_env_sh_missing_on_windows_exit2(env_worktree, monkeypatch):
 
 
 def test_env_fresh_missing_origin_exit2(env_worktree):
-    subprocess.run(["git", "update-ref", "-d", "refs/remotes/origin/main"], cwd=env_worktree, check=True)
+    remote_ref = "refs/remotes/origin/main"
+    subprocess.run(["git", "commit", "--allow-empty", "-m", "advance HEAD"], cwd=env_worktree, check=True)
+
+    def freshness():
+        code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
+        check = next(item for item in data["checks"] if item["name"] == "env_fresh")
+        return code, check["passed"]
+
+    observed = {"HEAD contains remote ref": freshness()}
+    newer = subprocess.check_output(
+        ["git", "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "advance remote ref"],
+        cwd=env_worktree, text=True,
+    ).strip()
+    subprocess.run(["git", "update-ref", remote_ref, newer], cwd=env_worktree, check=True)
+    observed["stale HEAD"] = freshness()
+    for kind in ("heads", "tags"):
+        shadow = f"refs/{kind}/origin/main"
+        subprocess.run(["git", "update-ref", shadow, "HEAD"], cwd=env_worktree, check=True)
+        observed[kind] = freshness()
+        subprocess.run(["git", "update-ref", "-d", shadow], cwd=env_worktree, check=True)
+
+    assert observed == {
+        "HEAD contains remote ref": (0, True),
+        "stale HEAD": (2, False),
+        "heads": (2, False),
+        "tags": (2, False),
+    }
+    subprocess.run(["git", "update-ref", "-d", remote_ref], cwd=env_worktree, check=True)
     subprocess.run(["git", "switch", "--detach"], cwd=env_worktree, check=True, capture_output=True)
     code, data = run_preflight("worker", "session", cwd=env_worktree, env=True)
     assert code == 2

@@ -128,12 +128,13 @@ def check_environment(check, cwd):
     else:
         check("env_sh", True, "khong ap dung")
 
-    origin_rc, _, _ = run_git(["show-ref", "--verify", "--quiet", "refs/remotes/origin/main"], cwd=cwd)
+    origin_main = "refs/remotes/origin/main"
+    origin_rc, _, _ = run_git(["show-ref", "--verify", "--quiet", origin_main], cwd=cwd)
     if origin_rc != 0:
         check("env_fresh", False, "origin/main missing. Chạy git fetch origin main")
         return
-    fresh_rc, _, _ = run_git(["merge-base", "--is-ancestor", "origin/main", "HEAD"], cwd=cwd)
-    reason = "HEAD chứa origin/main" if fresh_rc == 0 else "Kiểm tra HEAD và đưa origin/main vào nhánh hiện tại (git rebase origin/main)"
+    fresh_rc, _, _ = run_git(["merge-base", "--is-ancestor", origin_main, "HEAD"], cwd=cwd)
+    reason = "HEAD chứa origin/main" if fresh_rc == 0 else f"Kiểm tra HEAD và đưa origin/main vào nhánh hiện tại (git rebase {origin_main})"
     check("env_fresh", fresh_rc == 0, reason)
 
 

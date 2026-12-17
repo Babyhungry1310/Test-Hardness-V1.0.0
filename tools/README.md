@@ -111,7 +111,7 @@ Chạy `python -X utf8 tools/preflight_main.py --role worker --stage session --e
 - `env_git_identity` kiểm tra Git đã cấu hình `user.name` và `user.email`. Kết quả chỉ ghi trạng thái `set` hoặc `missing`.
 - `env_pythonpath` yêu cầu `PYTHONPATH` rỗng hoặc chưa đặt. Kết quả chỉ ghi trạng thái `set` hoặc `missing`.
 - `env_sh` yêu cầu Windows tìm được `sh` trên `PATH`. Hệ điều hành khác bỏ qua kiểm tra này.
-- `env_fresh` kiểm tra `HEAD` chứa `origin/main` đã lưu cục bộ. Lệnh chỉ đọc dữ liệu Git cục bộ.
+- `env_fresh` kiểm tra `HEAD` chứa ref theo dõi từ xa `refs/remotes/origin/main` đã lưu cục bộ. Lệnh chỉ đọc dữ liệu Git cục bộ.
 
 ### `tools/pytest_ini_check.py`
 - Mục đích: Đối chiếu cấu hình pytest của dự án với mẫu khung `harness/templates/pytest.ini`; phát hiện khác biệt hoặc bị che bóng.
