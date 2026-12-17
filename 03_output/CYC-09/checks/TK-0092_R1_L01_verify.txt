@@ -1,0 +1,202 @@
+base: 0cf30310b11a835229ca6ee6801f20e723ed7e18
+tested: 61a3281312c7b34a8f832ad8cc23e49b96aa17ed
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_gate.py
+exit: 1
+collected: 50
+FAILED tools/tests/test_gate.py::TestTaskCard::test_task_card_from_tasks_dir - AssertionError: 1 != 0 : tasks_card
+---
+..........................................F.......         [100%]
+================================== FAILURES ===================================
+_________________ TestTaskCard.test_task_card_from_tasks_dir __________________
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_from_tasks_dir>
+
+    def test_task_card_from_tasks_dir(self):
+        path = "02_work/tasks/CYC-99/TK-0098.md"
+        self.task_base({path: self.card_text("TK-0098")}, remove_src=True)
+        rc, data = self.task_call("TK-0098")
+>       self.assertEqual(rc, 0, 'tasks_card')
+E       AssertionError: 1 != 0 : tasks_card
+
+tools\tests\test_gate.py:528: AssertionError
+=========================== short test summary info ===========================
+FAILED tools/tests/test_gate.py::TestTaskCard::test_task_card_from_tasks_dir
+1 failed, 49 passed, 14 subtests passed in 91.97s (0:01:31)
+counter_cmd: python -X utf8 -m pytest -vv -rf tools/tests/test_gate.py
+counter_exit: 1
+counter_collected: 50
+counter_mutation: local copy sets task-file candidates to empty
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [redacted]
+cachedir: .pytest_cache
+rootdir: [redacted]
+plugins: anyio-4.15.1
+collecting ... collected 50 items
+
+tools/tests/test_gate.py::TestScope::test_good_change_passes PASSED      [  2%]
+tools/tests/test_gate.py::TestScope::test_out_of_scope_fails PASSED      [  4%]
+tools/tests/test_gate.py::TestScope::test_rename_counts_one_path PASSED  [  6%]
+[middle omitted; full log local]
+================================== FAILURES ===================================
+_______ TestTaskCard.test_task_card_duplicate_exit2 (case='duplicate') ________
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_duplicate_exit2>
+
+    def test_task_card_duplicate_exit2(self):
+        path = "02_work/tasks/CYC-99/TK-0099.md"
+        self.task_base({path: self.card_text(), "02_work/tasks/CYC-98/TK-0099.md": self.card_text()})
+        with self.subTest(case="duplicate"):
+>           self.assertEqual(self.task_call()[0], 2)
+E           AssertionError: 0 != 2
+
+tools\tests\test_gate.py:557: AssertionError
+_________ TestTaskCard.test_task_card_duplicate_exit2 (case='broken') _________
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_duplicate_exit2>
+
+    def test_task_card_duplicate_exit2(self):
+        path = "02_work/tasks/CYC-99/TK-0099.md"
+        self.task_base({path: self.card_text(), "02_work/tasks/CYC-98/TK-0099.md": self.card_text()})
+        with self.subTest(case="duplicate"):
+            self.assertEqual(self.task_call()[0], 2)
+        for case, text in (("broken", "id: TK-0099\n"),
+                           ("missing_verify", self.card_text().split("verify:")[0] + "---\n"),
+                           ("wrong_id", self.card_text("TK-0098")),
+                           ("missing_scope", "---\nid: TK-0099\nverify: >-\n  python x.py\n---\n")):
+            with self.subTest(case=case):
+                self.git("checkout", "-q", "main")
+                duplicate = self.repo / "02_work/tasks/CYC-98/TK-0099.md"
+                if duplicate.exists():
+                    self.git("rm", "02_work/tasks/CYC-98/TK-0099.md")
+                self.write(path, text)
+                self.commit(case, AGENT)
+                self.git("checkout", "-q", "task/TK-0099-R1")
+                self.git("rebase", "-q", "main")
+>               self.assertEqual(self.task_call()[0], 2)
+E               AssertionError: 1 != 2
+
+tools\tests\test_gate.py:571: AssertionError
+_____ TestTaskCard.test_task_card_duplicate_exit2 (case='missing_verify') _____
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_duplicate_exit2>
+
+    def test_task_card_duplicate_exit2(self):
+        path = "02_work/tasks/CYC-99/TK-0099.md"
+        self.task_base({path: self.card_text(), "02_work/tasks/CYC-98/TK-0099.md": self.card_text()})
+        with self.subTest(case="duplicate"):
+            self.assertEqual(self.task_call()[0], 2)
+        for case, text in (("broken", "id: TK-0099\n"),
+                           ("missing_verify", self.card_text().split("verify:")[0] + "---\n"),
+                           ("wrong_id", self.card_text("TK-0098")),
+                           ("missing_scope", "---\nid: TK-0099\nverify: >-\n  python x.py\n---\n")):
+            with self.subTest(case=case):
+                self.git("checkout", "-q", "main")
+                duplicate = self.repo / "02_work/tasks/CYC-98/TK-0099.md"
+                if duplicate.exists():
+                    self.git("rm", "02_work/tasks/CYC-98/TK-0099.md")
+                self.write(path, text)
+                self.commit(case, AGENT)
+                self.git("checkout", "-q", "task/TK-0099-R1")
+                self.git("rebase", "-q", "main")
+>               self.assertEqual(self.task_call()[0], 2)
+E               AssertionError: 1 != 2
+
+tools\tests\test_gate.py:571: AssertionError
+________ TestTaskCard.test_task_card_duplicate_exit2 (case='wrong_id') ________
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_duplicate_exit2>
+
+    def test_task_card_duplicate_exit2(self):
+        path = "02_work/tasks/CYC-99/TK-0099.md"
+        self.task_base({path: self.card_text(), "02_work/tasks/CYC-98/TK-0099.md": self.card_text()})
+        with self.subTest(case="duplicate"):
+            self.assertEqual(self.task_call()[0], 2)
+        for case, text in (("broken", "id: TK-0099\n"),
+                           ("missing_verify", self.card_text().split("verify:")[0] + "---\n"),
+                           ("wrong_id", self.card_text("TK-0098")),
+                           ("missing_scope", "---\nid: TK-0099\nverify: >-\n  python x.py\n---\n")):
+            with self.subTest(case=case):
+                self.git("checkout", "-q", "main")
+                duplicate = self.repo / "02_work/tasks/CYC-98/TK-0099.md"
+                if duplicate.exists():
+                    self.git("rm", "02_work/tasks/CYC-98/TK-0099.md")
+                self.write(path, text)
+                self.commit(case, AGENT)
+                self.git("checkout", "-q", "task/TK-0099-R1")
+                self.git("rebase", "-q", "main")
+>               self.assertEqual(self.task_call()[0], 2)
+E               AssertionError: 1 != 2
+
+tools\tests\test_gate.py:571: AssertionError
+_____ TestTaskCard.test_task_card_duplicate_exit2 (case='missing_scope') ______
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_duplicate_exit2>
+
+    def test_task_card_duplicate_exit2(self):
+        path = "02_work/tasks/CYC-99/TK-0099.md"
+        self.task_base({path: self.card_text(), "02_work/tasks/CYC-98/TK-0099.md": self.card_text()})
+        with self.subTest(case="duplicate"):
+            self.assertEqual(self.task_call()[0], 2)
+        for case, text in (("broken", "id: TK-0099\n"),
+                           ("missing_verify", self.card_text().split("verify:")[0] + "---\n"),
+                           ("wrong_id", self.card_text("TK-0098")),
+                           ("missing_scope", "---\nid: TK-0099\nverify: >-\n  python x.py\n---\n")):
+            with self.subTest(case=case):
+                self.git("checkout", "-q", "main")
+                duplicate = self.repo / "02_work/tasks/CYC-98/TK-0099.md"
+                if duplicate.exists():
+                    self.git("rm", "02_work/tasks/CYC-98/TK-0099.md")
+                self.write(path, text)
+                self.commit(case, AGENT)
+                self.git("checkout", "-q", "task/TK-0099-R1")
+                self.git("rebase", "-q", "main")
+>               self.assertEqual(self.task_call()[0], 2)
+E               AssertionError: 1 != 2
+
+tools\tests\test_gate.py:571: AssertionError
+_________________ TestTaskCard.test_task_card_from_tasks_dir __________________
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_from_tasks_dir>
+
+    def test_task_card_from_tasks_dir(self):
+        path = "02_work/tasks/CYC-99/TK-0098.md"
+        self.task_base({path: self.card_text("TK-0098")}, remove_src=True)
+        rc, data = self.task_call("TK-0098")
+>       self.assertEqual(rc, 0, 'tasks_card')
+E       AssertionError: 2 != 0 : tasks_card
+
+tools\tests\test_gate.py:528: AssertionError
+____ TestTaskCard.test_task_card_tasks_dir_wins_over_src (source='tasks') _____
+
+self = <test_gate.TestTaskCard testMethod=test_task_card_tasks_dir_wins_over_src>
+
+    def test_task_card_tasks_dir_wins_over_src(self):
+        with self.subTest(source="src"):
+            self.write("docs/a.md", "ok fallback\n")
+            self.add_run()
+            self.commit("fallback", AGENT)
+            rc, data = self.task_call()
+            self.assertEqual(rc, 0)
+            self.assertEqual(data["card_source"], gate.SRC_CARD)
+        with self.subTest(source="tasks"):
+            path = "02_work/tasks/CYC-99/TK-0099.md"
+            text = self.card_text().replace("docs/a.md", "docs/b.md")
+            self.task_base({path: text})
+            rc, data = self.task_call()
+>           self.assertEqual(data["card_source"], path)
+E           AssertionError: '06_sources/SRC-0003_kaizen-chi-tiet-dot1.md' != '02_work/tasks/CYC-99/TK-0099.md'
+E           - 06_sources/SRC-0003_kaizen-chi-tiet-dot1.md
+E           + 02_work/tasks/CYC-99/TK-0099.md
+
+tools\tests\test_gate.py:544: AssertionError
+=========================== short test summary info ===========================
+SUBFAILED(case='duplicate') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 0 != 2
+SUBFAILED(case='broken') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+SUBFAILED(case='missing_verify') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+SUBFAILED(case='wrong_id') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+SUBFAILED(case='missing_scope') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+FAILED tools/tests/test_gate.py::TestTaskCard::test_task_card_from_tasks_dir - AssertionError: 2 != 0 : tasks_card
+SUBFAILED(source='tasks') tools/tests/test_gate.py::TestTaskCard::test_task_card_tasks_dir_wins_over_src - AssertionError: '06_sources/SRC-0003_kaizen-chi-tiet-dot1.md' != '02_work/tasks/CYC-99/TK-0099.md'
+- 06_sources/SRC-0003_kaizen-chi-tiet-dot1.md
++ 02_work/tasks/CYC-99/TK-0099.md
+========= 7 failed, 49 passed, 8 subtests passed in 96.03s (0:01:36) ==========
