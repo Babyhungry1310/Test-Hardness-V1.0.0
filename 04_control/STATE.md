@@ -13,6 +13,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0084 | ACTIVE | Chuyển tiếp model cho hồ sơ quản trị CYC-09
 - DEC-0083 | ACTIVE | Sau TK-0089 R1 BLOCKED: ngoại lệ --scope cho TK-0089 R2, gia hạn ngoại lệ, sửa thẻ TK-0089 và TK-0092
 - DEC-0082 | ACTIVE | Mở CYC-09 (Kaizen Đợt 2) theo phương án A+ của SRC-0010: thứ tự, ngoại lệ gate, chạy lại, cổng giữa kỳ, N/T/M
 - DEC-0081 | ACTIVE | Ghi nhận đóng CYC-08: thẻ cycle/CYC-08 và Q7 CONDITIONAL
@@ -21,7 +22,6 @@ PROFILE: SHORT
 - DEC-0078 | ACTIVE | Buoc 5: O5.1 YES cho bang L5.1, Q11 thu cong, Q12 diem do L5.1; the TK-0052
 - DEC-0077 | ACTIVE | Buoc 5: the TK-0051 (16 dong L5.1), co dinh SHA va cap model L5.1, ghi huy TK-0048, hoan TK-0088
 - DEC-0076 | ACTIVE | Chap nhan TK-0087 R1 kem loi da biet; chua dung luu_output.py lam bang chung; sua o the sau
-- DEC-0075 | ACTIVE | TK-0087: nen output H3-7 bang tools/luu_output.py; nhanh task/ T2
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ là neo ACCEPTANCE của DEC-0082. Một Run mở tại một thời điểm tới cổng; Worker mạnh; OWNER đọc 100%; reviewer khác dòng.

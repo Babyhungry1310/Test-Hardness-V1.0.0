@@ -1,5 +1,13 @@
 # MODEL POLICY — CHỌN MODEL THEO LẦN GIAO VIỆC
 
+## Chuyển tiếp CYC-09: PR quản trị và hồ sơ BLOCKED
+
+Chỉ sau khi thay đổi này và DEC tương ứng có hiệu lực hợp lệ, áp dụng cho PR quản trị và PR chỉ ghi hồ sơ Run BLOCKED trong CYC-09. PR quản trị là PR chỉ thay đổi DEC, STATE, sổ, thẻ hoặc tài liệu điều phối phục vụ chu kỳ; không chứa sản phẩm hay artifact cách ly. Không tự động miễn cho thay đổi quyền, scanner, hook, gate, bảo vệ main hoặc điều kiện nghiệm thu; các thay đổi đó phải đáp ứng luật riêng. Không áp dụng để nghiệm thu sản phẩm, không cấp Go Run, không sử dụng để kiểm định chính PR chứa thay đổi này. Hết khi CYC-09 kết thúc hoặc chính sách thay thế có hiệu lực, mốc nào trước; OWNER quyết chính sách kế tiếp trước mốc này, nếu chưa có thì áp luật có hiệu lực và dừng các việc không đủ điều kiện.
+
+- Ưu tiên `VERIFIED`: actual có nguồn phù hợp của chính phiên. `SELF_REPORTED`: phiên tự xác nhận model có nguồn từ chính phiên, ghi nguồn và giới hạn; không coi là actual VERIFIED. Nếu không xác định được actual, ghi `UNKNOWN`. Không suy diễn actual từ tên agent, route, requested model hoặc cấu hình. Tên model không tự chứng minh năng lực, chất lượng hay độc lập.
+- Trong phạm vi trên, công việc quản trị được phép và kiểm định chính thức có thể tiếp nhận LEAD, Worker hoặc reviewer UNKNOWN với điều kiện thay thế đồng thời: reviewer không tham gia tạo nội dung được kiểm, kể cả khi LEAD là người thực hiện; reviewer làm việc ở phiên độc lập có bằng chứng, tự kiểm toàn bộ diff, lịch sử Git, bằng chứng, schema, validate, scan/profile, runner và gate phù hợp; ghi lệnh, exit, SHA, nguồn, UNKNOWN và giới hạn; mọi điều kiện kỹ thuật, bảo mật và quyền còn lại đạt; OWNER đọc toàn bộ diff trước khi trực tiếp quyết định merge. Ưu tiên reviewer có actual xác minh; UNKNOWN không chứng minh khác dòng. Không đủ bằng chứng độc lập hoặc có điều kiện bắt buộc chưa đạt thì dừng. Review tư vấn không tự trở thành kiểm định chính thức.
+- Các mục 2, 4.2, 5 và 6 không tự chặn chỉ vì UNKNOWN trong phạm vi chuyển tiếp nêu trên khi đủ điều kiện thay thế. DEC-0082 B1 vẫn áp dụng theo phạm vi của nó; điều khoản này không xác lập khác dòng và không miễn B1 cho Run hoặc sản phẩm. Hồ sơ BLOCKED không phải nghiệm thu R1 và không dùng kết quả R1 để nghiệm thu R2. Trường hợp riêng PR #245 chỉ được hoàn tất theo DEC-0085 sau khi quyết định đó có hiệu lực và điều kiện thay thế được đáp ứng.
+
 Chi tiết của `harness/HARNESS.md` mục 3.5. Hai file dữ liệu thuộc dự án, tạo từ mẫu trong `harness/templates/`:
 
 | File | Trả lời câu hỏi | Mẫu | Schema |
