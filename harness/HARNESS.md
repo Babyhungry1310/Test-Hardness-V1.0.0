@@ -7,7 +7,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phiên bản | 1.1.4 (Semantic Versioning [THY-26]) |
+| Phiên bản | 1.2.0 (Semantic Versioning [THY-26]) |
 | Ngày | 2026-11-14 |
 | Vị trí trong repo | `harness/HARNESS.md` |
 | Ngôn ngữ | Văn bản tiếng Việt. Mọi **mã, tên file, tên thư mục, khóa YAML, giá trị trạng thái, tên neo** dùng tiếng Anh |
@@ -170,6 +170,8 @@ recommend: a
 ### 3.5. Model: chọn theo lần giao việc
 
 Chi tiết: `harness/MODEL_POLICY.md`.
+
+Trong CYC-09, chỉ với PR quản trị và hồ sơ Run BLOCKED, điều khoản chuyển tiếp của MODEL_POLICY áp dụng sau khi có hiệu lực; không áp dụng để nghiệm thu sản phẩm hay thay các yêu cầu kỹ thuật.
 
 - `04_control/MODEL_CATALOG.md` ghi model nào đã được kiểm chạy được qua cổng model, tuyến, thời điểm và cách kiểm. Không khẳng định năng lực hay chi phí khi chưa có nguồn.
 - Mỗi lần giao việc, LEAD chọn một model đã kiểm chạy được, theo yêu cầu công việc, khả năng thực tế và hạn mức; áp cho mọi vai. Không có tier, thứ tự chọn hay fallback cố định. `DEC` đang `ACTIVE` về phân công thắng lựa chọn của LEAD.
