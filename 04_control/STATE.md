@@ -25,7 +25,7 @@ PROFILE: SHORT
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ là neo ACCEPTANCE của DEC-0082. Một Run mở tại một thời điểm tới cổng; Worker mạnh; OWNER đọc 100%; reviewer khác dòng.
-- Run kế: TK-0092 R2 chỉ sau DEC-0085 ACTIVE, F01 đã ghi nhận, preflight quyền/hook đạt, Go riêng; #245 đã CLOSED, chưa merge; không kế thừa R1. Nếu DEC-0085 ACTIVE với E2, `--scope` chỉ cho R2, tới `2026-12-30T00:00+07:00` hoặc khi PR sản phẩm merge, trước; sau mốc dừng.
+- Run kế: TK-0092 R2 chờ DEC-0085 có hiệu lực, #245 merge và hồ sơ R1 BLOCKED có trên main, F01 đã ghi, preflight quyền/hook/model đạt, E2 còn hạn và OWNER Go riêng. Không kế thừa R1. Dừng --scope khi PR sản phẩm TK-0092 merge hoặc 2026-12-30T00:00+07:00, mốc sớm hơn.
 - Tiếp: PT-3 thẻ TK-0093 và TK-0088; Lượt-3 TK-0090 R1 sau khi TK-0092 merge, dùng `gate --task`. `BLOCKED` lần đầu: chạy lại một lần bằng Run mới có `Go`, không kèm ngoại lệ; lần hai: REPLAN bằng DEC (DEC-0082 B5).
 - Không đổi cài đặt GitHub trước khi TK-0090 merge và DEC sau K4 được OWNER phê duyệt (DEC-0082 B9).
 - Tới khi TK-0093 xong: PR chạm `tools/` hoặc `MODEL_CATALOG.md`, kể cả `lead/`, chạy gate `--run-tools-tests`; Windows thêm `--timeout 1800` (DEC-0072 B3).
