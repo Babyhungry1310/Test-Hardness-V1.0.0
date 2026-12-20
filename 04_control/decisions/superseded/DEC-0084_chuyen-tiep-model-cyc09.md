@@ -14,6 +14,7 @@ affects: [DEC-0082, harness/MODEL_POLICY.md, harness/HARNESS.md]
 keywords: [model, cyc09, blocked, review]
 ---
 ## Status (newest first)
+- 2026-12-20 | SUPERSEDED_BY DEC-0086
 - 2026-12-19 | ACTIVE
 <!-- ANCHOR: CONTEXT -->
 ## Context

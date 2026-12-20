@@ -19,7 +19,7 @@
 15. Cập nhật `STATE.md` khi sổ đổi, task khép, đổi chu kỳ, phase: mục 4 viết tay, mục còn lại sinh bằng `state`.
 16. Bản ghi không ghi chú: không khóa ngoài schema, mục ngoài mẫu, chú thích YAML; lý do vào `RATIONALE` của `DEC`, yêu cầu kỹ thuật vào `SPEC_<MODULE>.md`.
 ## 4. Khép `DISCUSS`
-17. `DISCUSS` dùng model đủ điều kiện (`harness/MODEL_POLICY.md#ELIGIBILITY`); không rõ model thực tế thì dừng, `QUESTION`. Lập `05_memory/discussions/YYYY/DSC-YYYYMMDD-xxxx.md` theo `harness/templates/discussion.md` (≤ 40 dòng, mỗi sự kiện một dòng ≤ 25 từ).
+17. `DISCUSS` có thể ghi model metadata; không rõ thì ghi `UNKNOWN` và tiếp tục. Lập `05_memory/discussions/YYYY/DSC-YYYYMMDD-xxxx.md` theo `harness/templates/discussion.md` (≤ 40 dòng, mỗi sự kiện một dòng ≤ 25 từ).
 18. OWNER chốt từng `PROPOSAL`: chốt thì `DEC-nnnn` có `origin: "DSC-…#Ex"`, `DSC` thêm `Ex ACCEPTED → DEC-nnnn`; bác thì `Ex REJECTED`; chưa quyết thì chưa hiệu lực.
 19. `DSC` chỉ trỏ mã `DEC`. `PROPOSAL` mâu thuẫn `DEC` `ACTIVE`: `DEC` mới ghi `supersedes`, `DEC` cũ nhận `SUPERSEDED_BY`, vào kho lạnh cùng PR; rà task chưa khép trỏ nó.
 20. `DSC`, `DEC`, `STATE.md` chung một PR. Phase `BRAINSTORM` xong khi có `00_brief/BRIEF.md`.
@@ -35,7 +35,7 @@
 28. Run `BLOCKED` khi loop cuối `FAIL` (`escalate: "yes"`): đọc `loops`, `escalation`, `evidence`. Sửa task hoặc đặc tả, mở lại kèm `DEC`, tối đa `max_loops` loop; hoặc hủy task, `DEC` ghi mã task vào `cancels`. Run thứ hai vẫn `BLOCKED`: `QUESTION`.
 29. Miễn một điều `unverified` cần `DEC` có `waives`. Run `DONE` đã merge lộ lỗi: task mới có `fixes: TK-nnnn`; không sửa thẳng `main`.
 ## 7. Kiểm định và đóng
-30. Giao việc, kiểm định theo `harness/MODEL_POLICY.md`, kể cả xác minh model và ghi hồ sơ. Chọn REVIEWER độc lập, đáp ứng `DEC` đang `ACTIVE`. Thiếu REVIEWER phù hợp: dừng, xuất `QUESTION`.
+30. Giao việc theo MODEL_POLICY và DEC còn hiệu lực; chọn REVIEWER độc lập theo luật REVIEWER 2; thiếu bằng chứng độc lập hoặc vi phạm DEC thì dừng, xuất QUESTION.
 31. `FAIL`: tạo task sửa, kiểm lại tối đa 3 vòng. Vẫn trượt: ghi `RSK`, xuất `QUESTION`, không tạo cổng. `PASS`: soạn `04_control/gates/CYC-nn_PASS.md` và `05_memory/digests/CYC-nn.md` (≤ 200 dòng); OWNER đặt thẻ `cycle/CYC-nn` sau merge.
 32. Đóng dự án: viết `05_memory/CORE.md` (≤ 300 dòng), soạn `gates/CLOSED.md` để OWNER ký bằng lượt merge.
 ## 8. Điều cấm và thông điệp cuối

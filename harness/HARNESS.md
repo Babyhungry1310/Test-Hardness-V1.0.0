@@ -7,7 +7,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Phiên bản | 1.2.0 (Semantic Versioning [THY-26]) |
+| Phiên bản | 2.0.0 (Semantic Versioning [THY-26]) |
 | Ngày | 2026-11-14 |
 | Vị trí trong repo | `harness/HARNESS.md` |
 | Ngôn ngữ | Văn bản tiếng Việt. Mọi **mã, tên file, tên thư mục, khóa YAML, giá trị trạng thái, tên neo** dùng tiếng Anh |
@@ -49,7 +49,7 @@ Harness không gắn cứng với công cụ nào. Bộ tham chiếu của V1.0:
 |---|---|---|
 | Lưu repo, PR, CI, bảo vệ nhánh | GitHub | Cấu trúc repo, các kiểm tra, quy tắc merge |
 | Chạy nhiều tác tử dòng lệnh song song, mỗi tác tử một git worktree; xem diff; commit | Orca | Tên nhánh, thư mục, lệnh thiết lập khi tạo worktree |
-| Cổng gọi model trên máy: gom nhà cung cấp, tự chuyển model dự phòng, theo dõi hạn mức, nén đầu ra công cụ | 9Router | Ghi model thực tế của mỗi phiên; REVIEWER khác model với WORKER |
+| Cổng gọi model trên máy: gom nhà cung cấp, tự chuyển model dự phòng, theo dõi hạn mức, nén đầu ra công cụ | 9Router | Ghi metadata phiên nếu có; không quyết định độc lập hay kết quả |
 | Bộ nhớ dự án, mã, con trỏ, sổ, log theo vết, kiểm tra dữ liệu, chọn ngữ cảnh, quét dữ liệu ngoài | **Harness** | Toàn bộ |
 
 Đổi Orca hay 9Router bằng công cụ khác không làm đổi mục 3–8. Tính năng của hai công cụ này phải được kiểm lại trên bản đang cài trước khi dựa vào.
@@ -80,7 +80,7 @@ Phân vai theo mẫu Orchestrator–Workers và Evaluator–Optimizer [THY-01].
 | `OWNER` | Chủ dự án | Con người | Đưa đề bài; brainstorm và chốt hướng làm; duyệt plan, cổng, nguồn; kích hoạt loop; **bấm merge mọi PR**; nghiệm thu |
 | `LEAD` | Điều phối | Một model tại một thời điểm, loại suy luận mạnh | Brainstorm với OWNER, ghi quyết định, lập plan, viết task, giữ sổ và `STATE.md`, kiểm tra loop đã đóng vì lỗi, review PR, đề nghị merge. Không tự merge |
 | `WORKER` (`W1`, `W2`…) | Thực hiện | Một hoặc nhiều model, có thể khác hãng | Làm đúng một task trên nhánh riêng; nộp bản ghi lần chạy (run) |
-| `REVIEWER` | Kiểm định | Model thực tế khác với model của các WORKER đã làm phần được kiểm, hoặc chuyên gia | Kiểm độc lập cuối chu kỳ; nộp bản ghi kiểm định |
+| `REVIEWER` | Kiểm định | Phiên độc lập, không tham gia tạo phần được kiểm | Kiểm độc lập cuối chu kỳ; nộp bản ghi kiểm định |
 
 Bốn quy tắc phân vai:
 
@@ -167,17 +167,11 @@ recommend: a
 
 `OK` hay `Go` trong chat chỉ cho phép bắt đầu làm; nó không phải bằng chứng duyệt.
 
-### 3.5. Model: chọn theo lần giao việc
+### 3.5. Model metadata và kiểm định
 
-Chi tiết: `harness/MODEL_POLICY.md`.
+Chi tiết ghi nhận tùy chọn: `harness/MODEL_POLICY.md`. Model metadata không phải điều kiện giao việc, kiểm định, gate hay nghiệm thu; giá trị chưa biết ghi `UNKNOWN`.
 
-Trong CYC-09, chỉ với PR quản trị và hồ sơ Run BLOCKED, điều khoản chuyển tiếp của MODEL_POLICY áp dụng sau khi có hiệu lực; không áp dụng để nghiệm thu sản phẩm hay thay các yêu cầu kỹ thuật.
-
-- `04_control/MODEL_CATALOG.md` ghi model nào đã được kiểm chạy được qua cổng model, tuyến, thời điểm và cách kiểm. Không khẳng định năng lực hay chi phí khi chưa có nguồn.
-- Mỗi lần giao việc, LEAD chọn một model đã kiểm chạy được, theo yêu cầu công việc, khả năng thực tế và hạn mức; áp cho mọi vai. Không có tier, thứ tự chọn hay fallback cố định. `DEC` đang `ACTIVE` về phân công thắng lựa chọn của LEAD.
-- LEAD tự kiểm tuyến và ghi bằng chứng; không cần PR duyệt trước từng model. Vai cần dùng công cụ thì phải kiểm bằng phiên tác tử có công cụ; hỏi đáp ngắn chưa đủ.
-- Ghi cả model yêu cầu và model thực tế hệ thống trả về (`04_control/MODEL_MATRIX.md`, neo `ASSIGNMENTS`). REVIEWER khác mã model thực tế với các WORKER đã làm phần được kiểm định; biến thể của cùng một model gốc coi là cùng model; không bắt buộc khác nhóm [THY-23].
-- Không có model phù hợp, không xác định được model thực tế, hoặc không có REVIEWER phù hợp thì dừng và báo OWNER bằng khối `QUESTION`. Hạn mức hay model thực tế chưa xác minh được thì ghi rõ `chưa xác minh`.
+REVIEWER phải làm trong phiên độc lập, không tham gia tạo phần được kiểm, và tự đối chiếu diff, bằng chứng, tiêu chí nghiệm thu cùng các kiểm tra kỹ thuật, bảo mật và quyền áp dụng. Bản ghi model nếu có chỉ là metadata; không cần catalog eligibility hoặc so sánh model.
 
 ### 3.6. Chat và Storage
 
@@ -278,8 +272,8 @@ Không trỏ bằng số dòng. Không trỏ tới sổ bằng đường dẫn, 
 ├── <product_paths>        Dự án code: mã nguồn và test ở vị trí chuẩn của ngôn ngữ (mục 5.5)
 ├── 04_control/
 │   ├── STATE.md           Trạng thái dự án (≤ 40 dòng) — bản chiếu, do script sinh
-│   ├── MODEL_CATALOG.md 🔒 Model đã kiểm chạy được, dòng kiểm tuyến (mục 3.5)
-│   ├── MODEL_MATRIX.md 🔒  Sổ phân công: model yêu cầu và thực tế (mục 3.5)
+│   ├── MODEL_CATALOG.md 🔒 Metadata model tùy chọn (mục 3.5)
+│   ├── MODEL_MATRIX.md 🔒  Sổ phân công; model metadata tùy chọn (mục 3.5)
 │   ├── decisions/ 🔒      DEC đang hiệu lực  (+ superseded/ = kho lạnh)
 │   ├── risks/             RSK đang mở       (+ closed/)
 │   ├── requests/          REQ chưa xử lý    (+ resolved/)
@@ -376,7 +370,7 @@ Cơ sở: bộ nhớ phân tầng [THY-07], tóm tắt phân cấp [THY-31]. Gi�
 |---|---|---|
 | LEAD | `rules/LEAD.md` + `STATE.md` + mục cần theo con trỏ | — |
 | WORKER | `rules/WORKER.md` + task + đúng các con trỏ trong `read_also` | `STATE.md`, sổ, task và run của người khác |
-| REVIEWER | `rules/REVIEWER.md` + `cycles/CYC-nn.md` + task của chu kỳ (`tasks/CYC-nn/`) + run, sản phẩm, `ACCEPTANCE.md` + khóa `code`, `group` của `04_control/MODEL_CATALOG.md` | `STATE.md`, chu kỳ khác |
+| REVIEWER | `rules/REVIEWER.md` + `cycles/CYC-nn.md` + task của chu kỳ (`tasks/CYC-nn/`) + run, sản phẩm, `ACCEPTANCE.md` | `STATE.md`, chu kỳ khác |
 
 ### 6.2. Dạng chung của bản ghi
 
@@ -519,7 +513,7 @@ stateDiagram-v2
 | 5 | Mỗi task một worktree, một nhánh, một WORKER; mọi nhánh của một batch dựng từ cùng `origin/main`. Bằng chứng trong `03_output/CYC-nn/checks/` đặt tên bắt đầu bằng mã task để không trùng |
 | 6 | Batch sau (`after: Bn`) chỉ bắt đầu khi mọi PR của batch trước đã được OWNER merge và LEAD đã chạy `verify_default` trên `main` đạt |
 | 7 | Trong một batch, OWNER merge từng PR theo dòng `order` của khối `MERGE`. Không giao nhau về file không bảo đảm không xung đột về hành vi: sau lượt merge cuối của batch, LEAD chạy `verify_default` trên `main` |
-| 8 | Số task chạy cùng lúc không vượt số WORKER có model hợp lệ theo `04_control/MODEL_MATRIX.md`. Cách mở nhiều worktree cùng lúc trên Orca: cần kiểm trên bản đang cài |
+| 8 | Số task chạy cùng lúc theo batch đã duyệt (`CYC_nn_BATCHES`). Cách mở nhiều worktree cùng lúc trên Orca: cần kiểm trên bản đang cài |
 <!-- END: BATCH_RULES -->
 
 Câu 5 của cổng PLAN kiểm quy tắc 1–3 cho chu kỳ đầu; chu kỳ sau LEAD kiểm khi tạo task.
@@ -542,7 +536,7 @@ Mỗi câu chỉ hỏi một điều, viết bằng lời thường [THY-32]. Tr
 **Cổng PASS (nghiệm thu chu kỳ) — file `CYC-nn_PASS.md`, cuối mỗi chu kỳ**
 
 1. Mọi task đã `DONE` hoặc `CANCELLED` có `DEC` chưa?
-2. `RVW` của người kiểm định độc lập, dùng model khác người làm, có `verdict: PASS` chưa?
+2. `RVW` của reviewer độc lập, không tham gia tạo phần được kiểm, có `verdict: PASS` chưa?
 3. Sản phẩm có đạt đúng "xong" đã thống nhất không?
 4. Có sai biệt nào so với điều đã chốt mà OWNER cần biết không?
 5. Rủi ro nào chuyển sang chu kỳ sau?
@@ -628,7 +622,7 @@ Ba cách gọi: **SETUP** (lệnh thiết lập của Orca khi tạo worktree) �
 | `context` | Phân tích prompt: tìm mã, loại phiên, từ khóa → xác định dữ liệu cần → trích đoạn theo neo → ghép theo ngân sách dòng; mỗi đoạn có con trỏ nguồn và nhãn tin cậy. Có chế độ chỉ in kế hoạch nạp | Prompt thô → prompt có ngữ cảnh | MANUAL trước khi giao việc; AGENT ở bước đầu | Không tốn lượt model để tìm ngữ cảnh |
 | `scan` | Quét dữ liệu ngoài theo bộ luật trong file cấu hình; xác định, chạy độc lập, không sửa bản gốc; bốn mức xử lý (mục 10.2) | File → mức + lý do | AGENT trước khi đọc nguồn ngoài; LEAD trước khi thêm `SRC` | Giảm rủi ro bị chèn chỉ dẫn |
 | `index` | (Tùy chọn) Sinh bảng tra mã → file, neo → vị trí, từ khóa → mã vào `.local/cache/` | Repo → chỉ mục | `get` và `context` tự gọi khi chỉ mục cũ | Tăng tốc khi dự án lớn. Thiếu chỉ mục thì quét thư mục, kết quả phải giống nhau |
-| `budget` | Đếm dòng và ước tính token phần ngữ cảnh đã nạp; ghi model thực tế của phiên từ nhật ký công cụ | Nhật ký phiên → bản ghi số liệu | AGENT cuối phiên | Biết tiết kiệm thật hay không [THY-37] |
+| `budget` | Đếm dòng và ước tính token phần ngữ cảnh đã nạp; ghi model nếu có, nếu không `UNKNOWN` | Nhật ký phiên → bản ghi số liệu | AGENT cuối phiên | Biết tiết kiệm thật hay không [THY-37] |
 | `clean` | Liệt kê nhánh và worktree đã xong việc; với từng mục kiểm PR, worktree, commit chưa merge và SHA; chỉ xóa đúng danh sách OWNER đã duyệt | Repo → danh sách dọc; danh sách đã duyệt → kết quả xóa | MANUAL (OWNER); AGENT (LEAD) chỉ ở chế độ liệt kê | Repo gọn mà không mất việc chưa merge |
 
 **Luật nạp ngữ cảnh của `context`** (theo thứ tự ưu tiên): mã tường minh trong prompt → loại phiên và vai → từ khóa khớp `keywords` của bản ghi → mặc định theo vai. Không khớp gì thì nạp mặc định theo vai và báo rõ; không nạp bừa. Thứ tự ghép: luật ổn định → `STATE.md` → đoạn trích → yêu cầu của người dùng, để phần đầu prompt giống nhau giữa các phiên và trúng bộ nhớ đệm của nhà cung cấp.
