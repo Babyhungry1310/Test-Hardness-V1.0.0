@@ -495,5 +495,148 @@ class TestRunFile(GateBase):
         self.assertEqual(items["G9"]["level"], "FAIL")
 
 
+class TestTaskCard(GateBase):
+    def task_base(self, cards, remove_src=False, task="TK-0099"):
+        self.git("checkout", "-q", "main")
+        if remove_src:
+            self.git("rm", gate.SRC_CARD)
+        for path, text in cards.items():
+            self.write(path, text)
+        self.commit("task cards", AGENT)
+        self.git("checkout", "-q", "task/TK-0099-R1")
+        self.git("rebase", "-q", "main")
+        self.write("docs/a.md", "ok changed\n")
+        self.write(f"02_work/runs/{task}_R1_DONE.md", f"---\ntask: {task}\n---\n")
+        self.commit("change", AGENT)
+
+    def task_call(self, task="TK-0099"):
+        out = Path(self.tmp.name) / "task.json"
+        if out.exists():
+            out.unlink()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            rc = gate.main(["--repo", str(self.repo), "--base", "main", "--head", "task/TK-0099-R1",
+                            "--task", task, "--json-out", str(out)])
+        return rc, json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+
+    def card_text(self, task="TK-0099"):
+        return "---\n" + SRC.split("```yaml\n")[1].split("```")[0].replace("TK-0099", task) + "---\n"
+
+    def test_task_card_from_tasks_dir(self):
+        path = "02_work/tasks/CYC-99/TK-0098.md"
+        self.task_base({path: self.card_text("TK-0098")}, remove_src=True, task="TK-0098")
+        rc, data = self.task_call("TK-0098")
+        self.assertEqual(rc, 0, 'tasks_card')
+        self.assertEqual(data["card_source"], path)
+
+    def test_task_card_tasks_dir_wins_over_src(self):
+        with self.subTest(source="src"):
+            self.write("docs/a.md", "ok fallback\n")
+            self.add_run()
+            self.commit("fallback", AGENT)
+            rc, data = self.task_call()
+            self.assertEqual(rc, 0)
+            self.assertEqual(data["card_source"], gate.SRC_CARD)
+        with self.subTest(source="tasks"):
+            path = "02_work/tasks/CYC-99/TK-0099.md"
+            text = self.card_text().replace("docs/a.md", "docs/b.md")
+            self.task_base({path: text})
+            rc, data = self.task_call()
+            self.assertEqual(data["card_source"], path)
+            self.assertEqual(rc, 1)
+            self.assertEqual(next(i for i in data["items"] if i["check"] == "G1")["level"], "FAIL")
+
+    def test_task_card_missing_exit2(self):
+        rc, data = self.task_call("TK-0098")
+        self.assertEqual(rc, 2)
+        self.assertIsNone(data)
+
+    def test_task_card_duplicate_exit2(self):
+        path = "02_work/tasks/CYC-99/TK-0099.md"
+        self.task_base({path: self.card_text(), "02_work/tasks/CYC-98/TK-0099.md": self.card_text()})
+        with self.subTest(case="duplicate"):
+            self.assertEqual(self.task_call()[0], 2)
+        for case, text in (("broken", "id: TK-0099\n"),
+                           ("missing_verify", self.card_text().split("verify:")[0] + "---\n"),
+                           ("wrong_id", self.card_text("TK-0098")),
+                           ("missing_scope", "---\nid: TK-0099\nverify: >-\n  python x.py\n---\n")):
+            with self.subTest(case=case):
+                self.git("checkout", "-q", "main")
+                duplicate = self.repo / "02_work/tasks/CYC-98/TK-0099.md"
+                if duplicate.exists():
+                    self.git("rm", "02_work/tasks/CYC-98/TK-0099.md")
+                self.write(path, text)
+                self.commit(case, AGENT)
+                self.git("checkout", "-q", "task/TK-0099-R1")
+                self.git("rebase", "-q", "main")
+                self.assertEqual(self.task_call()[0], 2)
+
+    def test_front_matter_card_pure(self):
+        text = self.card_text()
+        self.assertEqual(gate.card_from_task_file(text, "TK-0099"), gate.extract_card(SRC, "TK-0099"))
+        self.assertIsNone(gate.card_from_task_file(text, "TK-0098"))
+        self.assertIsNone(gate.card_from_task_file("id: TK-0099\n", "TK-0099"))
+
+
+class TestFrozenPrefix(GateBase):
+    def frozen(self, value):
+        g = gate.Gate(self.repo)
+        gate.check_frozen(g, "main", [value])
+        return g.items[0]
+
+    def test_frozen_empty_prefix_fails(self):
+        for value in ("docs/a.md=", "docs/a.md", "=0123456789ab"):
+            with self.subTest(value=value):
+                item = self.frozen(value)
+                self.assertEqual(item["level"], "FAIL")
+                self.assertIn("tien to frozen khong hop le", item["msg"])
+
+    def test_frozen_short_prefix_fails(self):
+        for prefix in ("abc", "a" * 65):
+            with self.subTest(prefix=prefix):
+                item = self.frozen("docs/a.md=" + prefix)
+                self.assertEqual(item["level"], "FAIL")
+                self.assertIn("tien to frozen khong hop le", item["msg"])
+
+    def test_frozen_non_hex_fails(self):
+        item = self.frozen("docs/a.md=0123456789az")
+        self.assertEqual(item["level"], "FAIL")
+        self.assertIn("tien to frozen khong hop le", item["msg"])
+        digest = hashlib.sha256(b"ok\n").hexdigest()
+        for prefix in (digest[:12].upper(), digest):
+            with self.subTest(prefix=prefix):
+                self.assertEqual(self.frozen("docs/a.md=" + prefix)["level"], "PASS")
+
+
+class TestScopeLimit(GateBase):
+    def scope_card(self):
+        scope = [f"docs/{i}.md" for i in range(6)]
+        self.git("checkout", "-q", "main")
+        text = "```yaml\nid: TK-0099\nwrite_scope:\n" + "\n".join("  - " + p for p in scope)
+        self.write(gate.SRC_CARD, text + "\nverify: >-\n  python tools/check_a.py\n```\n")
+        self.commit("six paths", AGENT)
+        self.git("checkout", "-q", "task/TK-0099-R1")
+        self.git("rebase", "-q", "main")
+        for path in scope[:5]:
+            self.write(path, "ok\n")
+        return scope
+
+    def test_scope_five_paths_pass_six_fail(self):
+        scope = self.scope_card()
+        self.commit("five paths", AGENT)
+        self.assertEqual(self.run_gate()[1]["G1"]["level"], "PASS")
+        self.write(scope[5], "ok\n")
+        self.commit("six paths", AGENT)
+        self.assertEqual(self.run_gate()[1]["G1"]["level"], "FAIL")
+
+    def test_run_and_checks_not_counted(self):
+        self.scope_card()
+        self.add_run()
+        self.write("03_output/CYC-99/checks/x.txt", "ok\n")
+        self.commit("five plus extras", AGENT)
+        item = self.run_gate()[1]["G1"]
+        self.assertEqual(item["level"], "PASS")
+        self.assertIn("5 path trong scope; 2 file", item["msg"])
+
+
 if __name__ == "__main__":
     unittest.main()
