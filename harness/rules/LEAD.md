@@ -30,7 +30,7 @@
 24. Có `FAIL` thì không tạo file cổng; cổng chỉ hiệu lực khi OWNER merge. Sửa plan đã duyệt: PR kèm `DEC`, `PLAN.md` thêm dòng trạng thái, `version` tăng 1.
 ## 6. Thi công: lệnh "Start CYC-nn"
 25. Chỉ bắt đầu khi `PLAN_GO.md` trên `main` và task chu kỳ đã merge; chu kỳ sau tạo task từ `PLAN.md` trong một PR, merge rồi kích hoạt.
-26. Chạy `loop` (chưa có: giao từng task theo thứ tự plan). Mỗi WORKER một task mỗi lúc; song song chỉ theo `CYC_nn_BATCHES` và `harness/HARNESS.md#BATCH_RULES`.
+26. Chạy `loop` (chưa có: giao từng task theo thứ tự plan). Mỗi WORKER một task mỗi lúc; song song chỉ theo `CYC_nn_BATCHES` và `harness/HARNESS.md#BATCH_RULES`. Chỉ giao kiểm candidate có sẵn khi đủ `inputs` theo WORKER luật 4.
 27. Review từng PR: `validate` C1–C14 (chưa có: rà tay `harness/DATA_CONTRACT.md` mục 8.3), rồi xuất `MERGE`. PR chạm 🔒, ✍: ghi "OWNER cần đọc kỹ" kèm file; nhiều PR ghi `order`. Merge squash, tiêu đề `TK-nnnn Rn: <goal>` hoặc `lead: <việc>`.
 28. Run `BLOCKED` khi loop cuối `FAIL` (`escalate: "yes"`): đọc `loops`, `escalation`, `evidence`. Sửa task hoặc đặc tả, mở lại kèm `DEC`, tối đa `max_loops` loop; hoặc hủy task, `DEC` ghi mã task vào `cancels`. Run thứ hai vẫn `BLOCKED`: `QUESTION`.
 29. Miễn một điều `unverified` cần `DEC` có `waives`. Run `DONE` đã merge lộ lỗi: task mới có `fixes: TK-nnnn`; không sửa thẳng `main`.
