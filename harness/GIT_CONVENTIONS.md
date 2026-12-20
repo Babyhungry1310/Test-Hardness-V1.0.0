@@ -82,7 +82,7 @@ Mẫu: `review/CYC-nn-Rk-xxxx`.
 | `xxxx` | 4 ký tự đầu mã phiên, chữ thường và số | Công cụ tác tử; cùng quy ước với `DSC-YYYYMMDD-xxxx` |
 
 - Tên nhánh là duy nhất cho mỗi phiên: hai phiên kiểm định cùng chu kỳ, cùng vòng (ví dụ một phiên bị loại và một phiên thay thế) vẫn có hai nhánh khác nhau.
-- Model không nằm trong tên nhánh. Model yêu cầu ghi ở neo `ASSIGNMENTS` của `04_control/MODEL_MATRIX.md`; model thực tế ghi ở `reviewer_model` của `RVW`. Lý do: model có thể đổi giữa phiên, và hai phiên khác nhau có thể dùng cùng một model.
+- Model không nằm trong tên nhánh. Metadata model nếu có chỉ phục vụ ghi nhận; không chứng minh tính độc lập. Nhận xét PR ghi tham chiếu phiên reviewer không nhạy cảm và SHA đầy đủ của HEAD PR được kiểm.
 - Tên file bản ghi không đổi: `03_output/CYC-nn/checks/RVW-CYC-nn.md`.
 - Nhánh đã có theo mẫu cũ (`review/CYC-nn`, `review/CYC-nn-Rk`) giữ nguyên tên; không đổi tên nhánh cũ.
 <!-- END: REVIEW_BRANCH -->
