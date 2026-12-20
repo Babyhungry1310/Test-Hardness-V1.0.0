@@ -1,0 +1,4 @@
+Command: PATH=/workspace/scratch/e04619df8a94/hv_venv/bin:$PATH python -X utf8 tools/gate.py --base 47c99f6add43f12a016f321bc99e46190ad8651a --head f76ac1fb5447842edfe23cf6987f960aa31976cd --task TK-0087 --run-tools-tests --timeout 1800
+Output: GATE TK-0087 47c99f6add43..f76ac1fb5447: ĐẠT · FAIL: - · WARN: -
+Exit: 0
+Timing context: gate's --run-tools-tests compares tools/tests at base and head; a separate wall-clock measurement is recorded in the run file.

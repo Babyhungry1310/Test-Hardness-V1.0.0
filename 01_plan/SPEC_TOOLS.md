@@ -24,7 +24,7 @@ Nguồn: DEC-0015, DEC-0016. Nền: `main` @ 67a092f.
 - Test chạy từ gốc repo bằng `python -m pytest -q --tb=line tools/tests/<file>`; import theo dạng `tools.<module>`. Dữ liệu tạm ghi vào `tmp_path`, không ghi vào repo. Repo Git dùng cho test là repo tạm trong `tmp_path` với remote là thư mục bare cục bộ.
 - Test không đổi cấu hình Git, nhánh, thẻ hay remote của bản clone đang làm việc.
 - `pytest.ini` của dự án không bị sửa. Lệnh `python -m pytest -q --tb=line` vẫn chỉ thu thập `tests/` và đạt đúng 23 test; test trong `tools/tests/` chỉ chạy khi nêu đường dẫn.
-- Code tuân `harness/HARNESS.md` mục 8.4: không dòng ghi chú, không docstring, không `TODO`. Dòng khai báo trình thông dịch của hook được phép.
+- Code tuân `harness/DATA_CONTRACT.md` mục 8.4: không dòng ghi chú, không docstring, không `TODO`. Dòng khai báo trình thông dịch của hook được phép.
 - Không lưu vào repo: chuỗi có dạng bí mật, dữ liệu thật, log thô. Đầu ra kiểm đã cắt gọn nằm ở `03_output/CYC-nn/checks/`, tên bắt đầu bằng mã task; log đầy đủ ở `<project>.local/logs/`.
 - Không task nào sửa `src/`, `tests/`, `data/`, `pytest.ini`, `harness/`, `.github/`, ba file định tuyến.
 <!-- END: CONVENTIONS -->

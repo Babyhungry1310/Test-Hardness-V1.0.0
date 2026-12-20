@@ -27,7 +27,7 @@ C. CHẠY MỘT BATCH
 1. Chỉ mở batch khi mọi task nó phụ thuộc có run DONE trên origin/main và batch đứng trước (cột after) đã được OWNER merge. Ghi SHA origin/main của batch, tách khỏi mốc 67a092f. CYC-03 B1 đã DONE trên origin/main: TK-0006 R1, TK-0007 R1, TK-0008 R4. Không giao lại B1. Việc kế là CYC-03 B2, TK-0018 và TK-0027.
 2. Giao các task của batch cho đúng assignee trong task; mỗi task một worktree, một nhánh task/TK-nnnn-R1 dựng từ SHA của batch, một phiên WORKER với câu lệnh "Run TK-nnnn". Chạy song song các task cùng batch, không vượt số chỗ có model hợp lệ và giới hạn của Orca, 9Router. Một chỗ có hai task trong batch thì chạy lần lượt.
 3. WORKER được sửa trong write_scope của task và chạy lại verify khi còn loop; tối đa 3 loop, tính cả loop đầu; không sửa file ngoài write_scope.
-4. Với mỗi PR: rà C1 tới C14 của harness/HARNESS.md mục 8.3; ghi agent, tuyến, model yêu cầu và model thực tế; ghi dòng ASSIGNMENTS trong PR đồng bộ.
+4. Với mỗi PR: rà C1 tới C14 của harness/DATA_CONTRACT.md mục 8.3; ghi agent, tuyến, model yêu cầu và model thực tế; ghi dòng ASSIGNMENTS trong PR đồng bộ.
 5. Khi cần kiểm chung các PR chưa merge của batch: dựng nền tích hợp tạm theo 01_plan/SPEC_DRYRUN.md#BASE (worktree HEAD rời, không nhánh, không đẩy, không PR), ghi SHA nền, SHA từng PR, thứ tự gộp, giả định. Kết quả trên nền tạm là PROVISIONAL. Xung đột: git merge --abort, không tự giải, áp điểm dừng 1.
 
 D. ĐIỂM DỪNG 1: TASK BLOCKED

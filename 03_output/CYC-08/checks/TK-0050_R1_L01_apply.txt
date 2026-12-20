@@ -1,0 +1,5 @@
+Command: ../hv_venv/bin/python -I -X utf8 ../tk0050_new/goi/ap_tk0050.py ../tk0050_new/goi
+Output: AP_TK0050 DAT
+Exit: 0
+Package checksum: sha256sum -c SHA256SUMS.txt; 6/6 PASS
+Base pinned SHA-256 values matched tools/validate.py and tools/README.md at ec82ad742638266a859aa1c307de7450662296b5.

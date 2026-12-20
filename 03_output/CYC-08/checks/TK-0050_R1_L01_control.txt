@@ -1,0 +1,174 @@
+..F.FF.FFFFFFFFF........................................................ [ 60%]
+................................................                         [100%]
+=================================== FAILURES ===================================
+______________________ test_c7_new_file_over_limit_fails _______________________
+
+    def test_c7_new_file_over_limit_fails():
+        path = '02_work/runs/TK-0999_R1_DONE.md'
+        new = dict(harness(), **{path: 'x\n' * 46})
+>       assert run([('A', path)], {}, new) == ['C7']
+E       AssertionError: assert [] == ['C7']
+E
+E         Right contains one more item: 'C7'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:29: AssertionError
+______________________________ test_c7_lead_words ______________________________
+
+    def test_c7_lead_words():
+        path = 'harness/rules/LEAD.md'
+        assert run([('M', path)], {path: 'x'}, dict(harness(), **{path: 'w ' * 1300})) == []
+>       assert run([('M', path)], {path: 'x'}, dict(harness(), **{path: 'w ' * 1301})) == ['C7']
+E       AssertionError: assert [] == ['C7']
+E
+E         Right contains one more item: 'C7'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:35: AssertionError
+___________________________ test_c12_mismatch_fails ____________________________
+
+    def test_c12_mismatch_fails():
+>       assert run([('M', 'harness/VERSION')], {}, harness('1.1.5')) == ['C12']
+E       AssertionError: assert [] == ['C12']
+E
+E         Right contains one more item: 'C12'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:37: AssertionError
+__________________________ test_c5_edited_line_fails ___________________________
+
+    def test_c5_edited_line_fails():
+        path = '04_control/decisions/DEC-0999_x.md'
+>       assert run([('M', path)], {path: LEDGER}, dict(harness(), **{path: LEDGER.replace('A\n', 'A2\n')})) == ['C5']
+E       AssertionError: assert [] == ['C5']
+E
+E         Right contains one more item: 'C5'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:45: AssertionError
+__________________________ test_c5_deleted_line_fails __________________________
+
+    def test_c5_deleted_line_fails():
+        path = '04_control/decisions/DEC-0999_x.md'
+>       assert run([('M', path)], {path: LEDGER}, dict(harness(), **{path: LEDGER.replace('B\n', '')})) == ['C5']
+E       AssertionError: assert [] == ['C5']
+E
+E         Right contains one more item: 'C5'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:48: AssertionError
+_________________ test_c5_status_line_not_under_heading_fails __________________
+
+    def test_c5_status_line_not_under_heading_fails():
+        path = '04_control/decisions/DEC-0999_x.md'
+>       assert run([('M', path)], {path: LEDGER}, dict(harness(), **{path: LEDGER + '- 2026-12-02 | RETIRED\n'})) == ['C5']
+E       AssertionError: assert [] == ['C5']
+E
+E         Right contains one more item: 'C5'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:51: AssertionError
+___________________ test_c5_cold_move_requires_closing_state ___________________
+
+    def test_c5_cold_move_requires_closing_state():
+        path = '04_control/decisions/DEC-0999_x.md'
+        cold = '04_control/decisions/superseded/DEC-0999_x.md'
+        closed = LEDGER.replace('## Status (newest first)\n', '## Status (newest first)\n- 2026-12-02 | RETIRED\n')
+        assert run([('D', path), ('A', cold)], {path: LEDGER}, dict(harness(), **{cold: closed})) == []
+>       assert run([('D', path), ('A', cold)], {path: LEDGER}, dict(harness(), **{cold: LEDGER})) == ['C5']
+E       AssertionError: assert [] == ['C5']
+E
+E         Right contains one more item: 'C5'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:57: AssertionError
+__________________ test_c13_yaml_comment_and_unknown_key_fail __________________
+
+    def test_c13_yaml_comment_and_unknown_key_fail():
+        path = '04_control/decisions/DEC-0999_x.md'
+        schema = '{"properties": {"schema": {}, "id": {}}}'
+        base = dict(harness(), **{'harness/schemas/decision.schema.json': schema})
+        assert run([('A', path)], {}, dict(base, **{path: LEDGER})) == []
+>       assert run([('A', path)], {}, dict(base, **{path: LEDGER.replace('id: DEC-0999', 'id: DEC-0999 # x')})) == ['C13']
+E       AssertionError: assert [] == ['C13']
+E
+E         Right contains one more item: 'C13'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:64: AssertionError
+____________________ test_c7_grandfather_only_status_lines _____________________
+
+    def test_c7_grandfather_only_status_lines():
+        path = '05_memory/discussions/2026/DSC-20260101-x.md'
+        old = LEDGER + 'x\n' * 40
+        status = old.replace('## Status (newest first)\n', '## Status (newest first)\n- 2026-12-02 | E1 REJECTED\n')
+        assert run([('M', path)], {path: old}, dict(harness(), **{path: status})) == []
+>       assert run([('M', path)], {path: old}, dict(harness(), **{path: old + 'y\n'})) == ['C7']
+E       AssertionError: assert [] == ['C7']
+E
+E         Right contains one more item: 'C7'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:74: AssertionError
+___________________________ test_c5_dsc_delete_fails ___________________________
+
+    def test_c5_dsc_delete_fails():
+        path = '05_memory/discussions/2026/DSC-20260101-x.md'
+>       assert run([('D', path)], {path: LEDGER}, harness()) == ['C5']
+E       AssertionError: assert [] == ['C5']
+E
+E         Right contains one more item: 'C5'
+E         Use -v to get more diff
+
+tools/tests/test_c_checks.py:77: AssertionError
+_______________________ test_validate_reports_c5_and_c7 ________________________
+
+repo = <function repo.<locals>.git at 0x7fd80351c7c0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-1/test_validate_reports_c5_and_c0')
+
+    def test_validate_reports_c5_and_c7(repo, tmp_path):
+        path = tmp_path / '04_control/decisions/DEC-0999_x.md'
+        path.parent.mkdir(parents=True)
+        path.write_text(LEDGER, encoding='utf-8')
+        repo('add', '.')
+        repo('commit', '-qm', 'ledger')
+        base = repo('rev-parse', 'HEAD')
+        path.write_text(LEDGER.replace('A\n', 'A2\n'), encoding='utf-8')
+        run_path = tmp_path / '02_work/runs/TK-0999_R1_DONE.md'
+        run_path.parent.mkdir(parents=True)
+        run_path.write_text('x\n' * 46, encoding='utf-8')
+        repo('add', '.')
+        repo('commit', '-qm', 'change')
+        found = {(i['code'], i['path']) for i in validate.check(base)}
+>       assert ('C5', '04_control/decisions/DEC-0999_x.md') in found
+E       AssertionError: assert ('C5', '04_control/decisions/DEC-0999_x.md') in {('C1', '02_work/runs/TK-0999_R1_DONE.md')}
+
+/workspace/scratch/e04619df8a94/Test-Hardness-V1.0.0.local/scratch/TK-0050/control/tools/tests/test_c_checks.py:106: AssertionError
+__________________________ test_validate_reports_c12 ___________________________
+
+repo = <function repo.<locals>.git at 0x7fd80351d3a0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-1/test_validate_reports_c120')
+
+    def test_validate_reports_c12(repo, tmp_path):
+        base = repo('rev-parse', 'HEAD')
+        (tmp_path / 'harness/VERSION').write_text('1.1.5\n', encoding='utf-8')
+        repo('commit', '-qam', 'bump')
+>       assert 'C12' in {i['code'] for i in validate.check(base)}
+E       AssertionError: assert 'C12' in set()
+
+/workspace/scratch/e04619df8a94/Test-Hardness-V1.0.0.local/scratch/TK-0050/control/tools/tests/test_c_checks.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED tools/tests/test_c_checks.py::test_c7_new_file_over_limit_fails - Asse...
+FAILED tools/tests/test_c_checks.py::test_c7_lead_words - AssertionError: ass...
+FAILED tools/tests/test_c_checks.py::test_c12_mismatch_fails - AssertionError...
+FAILED tools/tests/test_c_checks.py::test_c5_edited_line_fails - AssertionErr...
+FAILED tools/tests/test_c_checks.py::test_c5_deleted_line_fails - AssertionEr...
+FAILED tools/tests/test_c_checks.py::test_c5_status_line_not_under_heading_fails
+FAILED tools/tests/test_c_checks.py::test_c5_cold_move_requires_closing_state
+FAILED tools/tests/test_c_checks.py::test_c13_yaml_comment_and_unknown_key_fail
+FAILED tools/tests/test_c_checks.py::test_c7_grandfather_only_status_lines - ...
+FAILED tools/tests/test_c_checks.py::test_c5_dsc_delete_fails - AssertionErro...
+FAILED tools/tests/test_c_checks.py::test_validate_reports_c5_and_c7 - Assert...
+FAILED tools/tests/test_c_checks.py::test_validate_reports_c12 - AssertionErr...
+12 failed, 108 passed in 9.79s
+counterfactual verify exit 1

@@ -2,9 +2,10 @@
 schema: 1
 id: PLAN
 date: 2026-11-12
-based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036]
+based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082]
 ---
 ## Status (newest first)
+- 2026-12-16 | ACTIVE | version: 13
 - 2026-11-27 | ACTIVE | version: 12
 - 2026-11-23 | ACTIVE | version: 11
 - 2026-11-22 | ACTIVE | version: 10
@@ -30,14 +31,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_02 -->
 <!-- ANCHOR: CYC_03 -->
 ## CYC-03
-- TK-0006 | Hook pre-commit và pre-push chặn commit trên main, đẩy vào main và thẻ | depends: none | assignee: W1
-- TK-0007 | Kiểm pre-flight cho main theo vai và thời điểm | depends: none | assignee: W2
-- TK-0008 | Kiểm chỉ đọc lớp bảo vệ main và thẻ phía GitHub | depends: none | assignee: W3
-- TK-0032 | Hook pre-merge-commit và test merge thật | depends: TK-0006 | assignee: W1
-- TK-0034 | Detector session: core.hooksPath, missing/installed/crlf, JSON/exit | depends: TK-0007, TK-0030 | assignee: W2
-- TK-0035 | OSError, loại file, mã hóa Windows và dạng hooksPath | depends: TK-0034 | assignee: W2
-- TK-0018 | Ca biên và ca lách sau nguồn sửa | depends: TK-0006, TK-0007, TK-0032, TK-0034, TK-0035 | assignee: W3
-- TK-0027 | Kiểm hồi quy kiểm toán GitHub với tài khoản OWNER dùng chung | depends: TK-0008 | assignee: W2
+- Đã đóng (`04_control/gates/CYC-03_PASS.md`): TK-0006, TK-0007, TK-0008, TK-0032, TK-0034, TK-0035, TK-0018, TK-0027. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_03 -->
 <!-- ANCHOR: CYC_03_BATCHES -->
 ## CYC-03 batches
@@ -48,10 +42,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_03_BATCHES -->
 <!-- ANCHOR: CYC_04 -->
 ## CYC-04
-- TK-0009 | Kiểm schema và ràng buộc chéo của catalog và ma trận model | depends: none | assignee: W1
-- TK-0010 | Model đủ điều kiện, so cùng model, REVIEWER khác model thực tế | depends: TK-0009 | assignee: W1
-- TK-0019 | Đối chiếu model yêu cầu và thực tế trên bản ghi | depends: TK-0009 | assignee: W3
-- TK-0029 | Kiểm hồi quy phân biệt tuyến 9Router và model thực tế | depends: TK-0010, TK-0019 | assignee: W2
+- Đã đóng (`04_control/gates/CYC-04_PASS.md`): TK-0009, TK-0010, TK-0019, TK-0029. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_04 -->
 <!-- ANCHOR: CYC_04_BATCHES -->
 ## CYC-04 batches
@@ -61,10 +52,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_04_BATCHES -->
 <!-- ANCHOR: CYC_05 -->
 ## CYC-05
-- TK-0011 | Phân loại tên nhánh theo quy ước Git | depends: none | assignee: W1
-- TK-0012 | Kiểm thông điệp cuối phiên theo CHAT_UX | depends: none | assignee: W2
-- TK-0020 | Storage bất biến của CYC-01, CYC-02 và trace còn mở | depends: none | assignee: W3
-- TK-0021 | clean ở chế độ liệt kê | depends: none | assignee: W2
+- Đã đóng (`04_control/gates/CYC-05_PASS.md`): TK-0011, TK-0012, TK-0020, TK-0021. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_05 -->
 <!-- ANCHOR: CYC_05_BATCHES -->
 ## CYC-05 batches
@@ -72,10 +60,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_05_BATCHES -->
 <!-- ANCHOR: CYC_06 -->
 ## CYC-06
-- TK-0013 | Lõi scan: dấu hiệu, bốn mức, ký tự ẩn, đồng hình, HTML | depends: none | assignee: W1
-- TK-0014 | Scan: base64 lồng nhau và giới hạn xử lý | depends: TK-0013 | assignee: W1
-- TK-0022 | Cách ly có đối chiếu băm và thẻ EXTERNAL_DATA | depends: TK-0013 | assignee: W2
-- TK-0023 | Bộ test phản biện và dữ liệu lớn cho scan | depends: TK-0014, TK-0022 | assignee: W3
+- Đã đóng (`04_control/gates/CYC-06_PASS.md`): TK-0013, TK-0014, TK-0022, TK-0023. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_06 -->
 <!-- ANCHOR: CYC_06_BATCHES -->
 ## CYC-06 batches
@@ -85,13 +70,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_06_BATCHES -->
 <!-- ANCHOR: CYC_07 -->
 ## CYC-07
-- TK-0015 | Kiểm chia batch zero-overlap write_scope | depends: TK-0009 | assignee: W1
-- TK-0016 | Chứng minh mẫu pytest.ini chỉ thu thập tests/ | depends: none | assignee: W2
-- TK-0024 | Kiểm tương thích cấu hình pytest hiện có, không ghi đè | depends: none | assignee: W3
-- TK-0025 | Kiểm thử worktree và nền tích hợp tạm | depends: none | assignee: W2
-- TK-0026 | Tài liệu sử dụng tools/README.md | depends: TK-0006, TK-0007, TK-0008, TK-0009, TK-0010, TK-0011, TK-0012, TK-0013, TK-0014, TK-0015, TK-0016, TK-0018, TK-0019, TK-0020, TK-0021, TK-0022, TK-0023, TK-0024, TK-0025, TK-0027, TK-0029 | assignee: W2
-- TK-0028 | Kiểm kê thay đổi dry run để đề xuất chuyển về repo mẹ | depends: TK-0026, TK-0027 | assignee: W2
-- TK-0017 | Hồi quy toàn bộ trên Windows | depends: TK-0006, TK-0007, TK-0008, TK-0009, TK-0010, TK-0011, TK-0012, TK-0013, TK-0014, TK-0015, TK-0016, TK-0018, TK-0019, TK-0020, TK-0021, TK-0022, TK-0023, TK-0024, TK-0025, TK-0026, TK-0027, TK-0028, TK-0029 | assignee: W3
+- Đã đóng (`04_control/gates/CYC-07_PASS.md`): TK-0015, TK-0016, TK-0024, TK-0025, TK-0026, TK-0028, TK-0017. Mô tả thẻ: `git show 8915eec:01_plan/PLAN.md` (DEC-0082#CONSEQUENCES)
 <!-- END: CYC_07 -->
 <!-- ANCHOR: CYC_07_BATCHES -->
 ## CYC-07 batches
@@ -112,6 +91,18 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - B2 | tasks: TK-0037 | after: B1
 - B3 | tasks: TK-0038 | after: B2
 <!-- END: CYC_08_BATCHES -->
+<!-- ANCHOR: CYC_09 -->
+## CYC-09
+- TK-0089 | Lượt-1: preflight --env, 4 lỗi môi trường trả mã 2, HEAD tách rời báo rõ (DEC-0082, SRC-0010 §4.2) | depends: none | assignee: W1
+- TK-0092 | Lượt-2: gate --task đọc thẻ trong 02_work/tasks, SRC-0003 dự phòng; --frozen bắt buộc 12–64 hex (DEC-0082, SRC-0010 §4.2–§4.3) | depends: TK-0089 | assignee: W1
+- TK-0090 | Lượt-3: đưa K4 bước 1 đã che vào repo, verify tái lập 9/9 (DEC-0082 B9, SRC-0010 §8) | depends: TK-0092 | assignee: W1
+<!-- END: CYC_09 -->
+<!-- ANCHOR: CYC_09_BATCHES -->
+## CYC-09 batches
+- B1 | tasks: TK-0089 | after: none
+- B2 | tasks: TK-0092 | after: B1
+- B3 | tasks: TK-0090 | after: B2
+<!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
 - RSK-0001

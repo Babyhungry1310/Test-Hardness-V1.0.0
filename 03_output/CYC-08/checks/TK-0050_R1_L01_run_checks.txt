@@ -1,0 +1,9 @@
+Command: python -X utf8 tools/ci/run_checks.py --base ec82ad742638266a859aa1c307de7450662296b5 --head c27d5039e7e4bcb52e9c9946e01e0be3cc79b1af
+base git:ec82ad742638266a859aa1c307de7450662296b5 head git:c27d5039e7e4bcb52e9c9946e01e0be3cc79b1af
+checkout: shallow=false
+tools/hooks/pre-push: git:f278c17722ffd81cd4ad071d6655f5355719e49c sha256:53631ba7d81a06559ff2af9d4386fc09f2b1d8b26e961033ba37ed1fde0bf2ca (tu base)
+pre-push (base) exit 0
+tools/injection_scan.py: git:b3db949df9c916c403991d53326324b3793ee32c sha256:2838526a10b354f5c4bf6460967b488f80eb37d5ebdd125a79593117756f569c (tu base)
+injection_scan: quet 2, WARN 0, bo qua 0 (-), mot phan 0, loi doc 0
+RUN_CHECKS OK
+Exit: 0

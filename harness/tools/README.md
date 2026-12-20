@@ -115,7 +115,7 @@ Mỗi thẻ ở mục 2 có đúng bảy dòng nội dung. Thẻ `context`, `sca
 - **Does NOT:** Không merge; không tạo task; không mở lại task `BLOCKED`; không gọi model trực tiếp; không vượt `max_loops`; không chạy song song hai task có `write_scope` chồng nhau.
 - **Benefit:** Giảm việc tay của OWNER: một lệnh thay cho khoảng 3–6 thao tác trên Orca cho mỗi task; giảm rủi ro giao sai thứ tự.
 - **Theory:** THY-13, THY-54, THY-50, THY-01, THY-48.
-- **Manual fallback:** LEAD giao từng task cho một WORKER theo thứ tự trong plan bằng câu "Run TK-nnnn"; OWNER tạo worktree trên Orca (thao tác cụ thể: cần kiểm trên bản đang cài). Với kiểm định candidate có sẵn, task phải mang base commit, candidate tree và diff đọc được tại worktree WORKER kèm SHA-256 của diff; WORKER xác nhận base, digest và tree bằng `git write-tree` sau khi áp diff trước khi chạy gate. Thiếu đầu vào thì dừng trước gate và báo LEAD, không lấy `HEAD` của checkout đang mở làm candidate.
+- **Manual fallback:** LEAD giao từng task cho một WORKER theo thứ tự trong plan bằng câu "Run TK-nnnn"; OWNER tạo worktree trên Orca (thao tác cụ thể: cần kiểm trên bản đang cài).
 <!-- END: LOOP -->
 
 <!-- ANCHOR: STATE -->

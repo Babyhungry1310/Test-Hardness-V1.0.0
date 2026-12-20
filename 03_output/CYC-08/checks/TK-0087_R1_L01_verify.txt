@@ -1,0 +1,5 @@
+OS: Linux 6.18.64 x86_64
+Python: 3.12.16
+Command: /workspace/scratch/e04619df8a94/hv_venv/bin/python -X utf8 -m pytest -q tools/tests/test_luu_output.py
+Result: 13 passed in 3.82s
+Exit: 0

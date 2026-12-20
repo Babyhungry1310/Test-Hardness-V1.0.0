@@ -69,9 +69,11 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | TK-0081 | TK | Con tro muc 8.x trong 5 tep harness/ tro sang DATA_CONTRACT.md — Đ4-A · task/ · T2 · depends_on [TK-0080] · batch B4a4 |
 | TK-0082 | TK | Con tro muc 8.x trong schemas/EVOLUTION, STATUS_GRAMMAR, SPEC_ORCA_PROMPT, SPEC_TOOLS — Đ4-A · task/ · T2 · depends_on [TK-0081] · batch B4a5 |
 | TK-0049 | TK | Viet lai LEAD.md <=1300 tu; co dinh thu tu prefix H3-2; con tro muc 8.x trong LEAD.md va HARNESS.md; luat tu kiem the; VERSION gom TK-0080..TK-0082 — Đ4-B · upgrade/ · T1 · depends_on [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] · batch B4b |
-| TK-0050 | TK | Them C5 C7 C12 C13 vao validate/CI; nen output H3-7 (ban du+hash; context tom tat+path) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
-| TK-0051 | TK | Ghi bang doi chung 6 luot remasure da che vao checks; actual model tu nhat ky phien do L5.1 cung cap — Đ5-A · lead/ · T1 · depends_on [TK-0050] · batch B5a |
-| TK-0052 | TK | Cap nhat trang thai E tren H0 theo bang chung Dot1; soan nhap goi Kaizen 2 theo README (thu cong neu chua co script) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
+| TK-0050 | TK | Them C5 C7 C12 C13 vao validate (DEC-0074) — Đ4-C · task/ · T2 · depends_on [TK-0049] · batch B4c |
+| TK-0086 | TK | Noi validate vao CI — Đ4-C · lead/ 🔒 · T2 · depends_on [TK-0050] · batch B4c1 |
+| TK-0087 | TK | Nen output H3-7 (tools/luu_output.py, DEC-0075) — Đ4-C · task/ · T2 · depends_on [TK-0050] · batch B4c2 |
+| TK-0051 | TK | Ghi bang doi chung L5.1 da che (16 dong, khung cu va khung moi; DEC-0077) — Đ5-A · lead/ · T1 · depends_on [TK-0050, TK-0086] · batch B5a |
+| TK-0052 | TK | Cap nhat trang thai E tren H0 theo DEC va bang chung Dot1; soan nhap goi Kaizen 2 theo SRC-0009, thu cong (DEC-0078) — Đ5-B · lead/ · T1 · depends_on [TK-0051] · batch B5b |
 | O0.1 | O | OWNER: Xác nhận PR #37 CLOSED — đầu ra: Ghi nhận trong STATE sau TK-0037 — cổng: — |
 | O0.2 | O | OWNER: Chốt E15 — đầu ra: Trạng thái E15 trên H0 qua TK-0037 — cổng: Trước ACCEPTED E15 |
 | O0.3 | O | OWNER: Chốt E14: tách tài khoản tác tử và OWNER — đầu ra: E14=tách; cập nhật RSK-0004 qua TK-0037 — cổng: Trước O1.* |
@@ -127,7 +129,9 @@ Mọi mã P5 dưới đây giữ nguyên nghĩa. Định nghĩa chép từ `06_s
 | B4a5 | batch | `B4a5 \| tasks: TK-0082 \| after: B4a4` |
 | B4b | batch | `B4b \| tasks: TK-0049 \| after: B4a5` |
 | B4c | batch | `B4c \| tasks: TK-0050 \| after: B4b` |
-| B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c` |
+| B4c1 | batch | `B4c1 \| tasks: TK-0086 \| after: B4c` |
+| B4c2 | batch | `B4c2 \| tasks: TK-0087 \| after: B4c` |
+| B5a | batch | `B5a \| tasks: TK-0051 \| after: B4c1` |
 | B5b | batch | `B5b \| tasks: TK-0052 \| after: B5a` |
 
 
@@ -251,7 +255,7 @@ Các dòng B2a, TK-0039, B3b, B3e đổi thứ tự so với P5, có `supersedes
 | TK-0082 | Đ4-A | task/ 🔒 | T2 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W1 | [TK-0081] | B4a5 | nhẹ |
 | TK-0049 | Đ4-B | upgrade/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W2 | [TK-0079, TK-0077, TK-0080, TK-0081, TK-0082] | B4b | vừa |
 | TK-0050 | Đ4-C | task/ | T2 | WORKER (đề xuất: xai/grok-4.5) | REVIEWER (đề xuất: ag/gemini-3.8-flash) | W1 | [TK-0049] | B4c | nặng |
-| TK-0051 | Đ5-A | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W2 | [TK-0050] | B5a | nhẹ |
+| TK-0051 | Đ5-A | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: cx/gpt-6.1-terra) | W2 | [TK-0050, TK-0086] | B5a | nhẹ |
 | TK-0052 | Đ5-B | lead/ | T1 | WORKER (đề xuất: ag/gemini-3.8-flash) `Q-GEMINI-TIER` | REVIEWER (đề xuất: xai/grok-4.5) | W1 | [TK-0051] | B5b | nhẹ–vừa |
 
 Đ5-C: cổng OWNER — không cấp TK. **TK-0054 HOÃN Đợt 2** (không cấp mã trong P6d).
@@ -298,7 +302,9 @@ Thẻ YAML đầy đủ trong mục 4 cho B1b–Bước 2 (Q-E) và TK-0062…TK
     - B4a5 | tasks: TK-0082 | after: B4a4
     - B4b | tasks: TK-0049 | after: B4a5
     - B4c | tasks: TK-0050 | after: B4b
-    - B5a | tasks: TK-0051 | after: B4c
+    - B4c1 | tasks: TK-0086 | after: B4c
+    - B4c2 | tasks: TK-0087 | after: B4c
+    - B5a | tasks: TK-0051 | after: B4c1
     - B5b | tasks: TK-0052 | after: B5a
 <!-- /code:text -->
 
@@ -319,7 +325,8 @@ Một chuỗi thẳng từ B1b tới B5b; O-task chen ở B1b (L1.1), B3a0 (O3.6
       B3d --> B3d2[B3d2 TK-0073] --> B3d3[B3d3 TK-0074] --> B3e[B3e TK-0046] --> B3f[B3f TK-0047]
       B3f --> B4a[B4a TK-0079] --> B4a2[B4a2 TK-0077] --> B4a3[B4a3 TK-0080] --> B4a4[B4a4 TK-0081]
       B4a4 --> B4a5[B4a5 TK-0082] --> B4b[B4b TK-0049] --> B4c[B4c TK-0050]
-      B4c --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
+      B4c --> B4c1[B4c1 TK-0086] --> B5a[B5a TK-0051] --> B5b[B5b TK-0052]
+      B4c --> B4c2[B4c2 TK-0087]
 <!-- /code:mermaid -->
 
 ---
@@ -2222,6 +2229,141 @@ log_level: LOOP
 max_loops: 3
 ```
 
+### TK-0086 — B4c1 · `lead/` 🔒 (nối validate vào CI, DEC-0074)
+
+```yaml
+schema: 1
+id: TK-0086
+cycle: CYC-08
+origin: DEC-0074
+assignee: W1
+goal: "Noi validate vao CI: them 2 buoc cuoi trong .github/workflows/verify.yml chay tools/validate.py --strict (C1-C3, C5, C7, C9, C12, C13) va tools/drift_check.py tren PR; chep dung ban trong goi TK0086."
+write_scope:
+  - .github/workflows/verify.yml
+constraints:
+  - "Nhanh lead/ (DEC-0074 B1); LEAD thuc hien; OWNER cap lenh 🔒 cho .github/ truoc khi sua."
+  - "Chep dung goi: chay python -I -X utf8 <goi>/ap_tk0086.py <goi> tai goc repo; script kiem digest goi va digest verify.yml o base (BASE_SHA256.txt), ghi ban moi. Ra 'AP_TK0086 DAT'. Khong sua tay, khong dinh dang lai."
+  - "Giu nguyen 5 buoc cu va thu tu (test_workflow_policy dung steps[3]); chi them 2 buoc cuoi. Khong doi permissions (chi contents: read), runs-on, trigger; khong dung secrets; khong them if hay continue-on-error."
+  - "drift_check chay khong --strict: OPEN_LEAD la WARN vi CI khong co quyen doc danh sach PR; LEAD van chay --open-lead tai may truoc khi day (LEAD luat). DEC, C6, VERSION FAIL van lam CI do."
+  - "Gia tri tu PR (base.sha, head_ref) chi truyen qua env, khong noi truc tiep vao lenh."
+  - "Commit danh tinh tac tu (F50), khong BOM. Truoc khi day: tools/ci/run_checks.py --base <SHA base> --head <HEAD> ra RUN_CHECKS OK."
+  - "Gate: python -X utf8 tools/gate.py --base <SHA base> --head HEAD --task TK-0086; set -o pipefail; DAT va ma thoat 0."
+  - "Doi chung (DEC-0045): tren ban sao, xoa buoc validate moi; verify phai FAIL; ghi vao bang chung PR."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao than PR: validate --strict --drift --open-lead <so PR lead/ dang mo> --branch <nhanh> ma 0; git diff --numstat origin/main...HEAD ra 9 0 .github/workflows/verify.yml"
+  - "done_when 3 → tren chinh PR nay, CI Verify chay 2 buoc moi va xanh (LEAD doc log Actions, ghi vao than PR)"
+inputs:
+  - .github/workflows/verify.yml
+  - tools/validate.py
+  - tools/drift_check.py
+  - tools/tests/test_hooks_secret.py
+read_also:
+  - DEC-0074
+line_budget: 15
+verify: >-
+  python -X utf8 -m pytest -q tools/tests/test_hooks_secret.py -k workflow_policy && python -X utf8 -c "from ruamel.yaml import YAML;import pathlib;d=YAML(typ='safe').load(pathlib.Path('.github/workflows/verify.yml').read_text(encoding='utf-8'));s=d['jobs']['verify']['steps'];r=[x.get('run','') for x in s if isinstance(x,dict) and 'if' not in x and not x.get('continue-on-error')];assert any('tools/validate.py --base' in x and x.endswith('--strict') for x in r),r;assert any('tools/drift_check.py --base' in x and '--branch' in x for x in r),r;assert d['permissions']=={'contents':'read'}"
+done_when:
+  - "test_workflow_policy PASS; verify.yml co 2 buoc moi, khong if, khong continue-on-error, permissions chi contents: read."
+  - "validate --strict --drift PASS tai may; numstat dung 9/0 cho .github/workflows/verify.yml."
+  - "CI Verify cua PR chay 2 buoc moi va xanh."
+size: "1 session · 1 file"
+depends_on: [TK-0050]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0087 — B4c2 · `task/` T2 (nen output H3-7, DEC-0075)
+
+```yaml
+schema: 1
+id: TK-0087
+cycle: CYC-08
+origin: DEC-0075
+assignee: W1
+goal: "Nen output H3-7: them tools/luu_output.py (boc lenh, luu nguyen byte dau ra gop vao log ngoai repo, in tom tat co gioi han), test va muc README; chep dung ban trong goi TK0087."
+write_scope:
+  - tools/luu_output.py
+  - tools/tests/test_luu_output.py
+  - tools/README.md
+constraints:
+  - "Nhanh task/ (DEC-0075 B6), hang T2. Khong sua tools/gate.py, tools/validate.py, harness/, 01_plan/, .github/."
+  - "Chep dung goi: chay python -I -X utf8 <goi>/ap_tk0087.py <goi> tai goc repo; ra 'AP_TK0087 DAT'. Khong sua tay, khong dinh dang lai. Ma khong co chu thich hay docstring (DATA_CONTRACT 8.4)."
+  - "Log thu nghiem chi o thu muc tam ngoai repo; khong commit log."
+  - "Commit danh tinh tac tu (F50), khong BOM. Truoc khi day: tools/ci/run_checks.py --base <SHA base> --head <HEAD> ra RUN_CHECKS OK."
+  - "Gate: python -X utf8 tools/gate.py --base <SHA base> --head HEAD --task TK-0087 --run-tools-tests --timeout 1800; set -o pipefail; DAT va ma thoat 0. Do thoi gian bang Measure-Command hoac time (DEC-0072 B4)."
+  - "Doi chung (DEC-0045): tren ban sao, doi open(path, 'xb') thanh open(path, 'wb') trong tools/luu_output.py; verify phai FAIL (ca khong ghi de); ghi vao bang chung."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng: validate --strict --drift --branch <nhanh> ma 0; git diff --numstat origin/main...HEAD dung 3 dong nhu HUONG_DAN"
+  - "done_when 3 → Worker Windows chay verify tren ban da ap, PYTHONPATH rong; ghi he dieu hanh, phien ban Python va ket qua vao bang chung run"
+inputs:
+  - tools/README.md
+  - tools/gate.py
+read_also:
+  - DEC-0075
+line_budget: 260
+verify: >-
+  python -X utf8 -m pytest -q tools/tests/test_luu_output.py
+done_when:
+  - "test_luu_output PASS: log khop tung byte va hash, ma thoat tra nguyen, FAIL dau 10 duoi 30, PASS 1 dong, tran 8 KiB, 124/125/127 danh dau LOG_CHUA_DAY_DU, khong ghi de."
+  - "validate --strict --drift PASS; numstat dung 3 tep."
+  - "verify PASS tren Windows, gom ca het thoi gian co tien trinh con va ca hai lan goi trung ten."
+size: "1 session · 3 files"
+depends_on: [TK-0050]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0050 — B4c · `task/` (C5, C7, C12, C13 vào validate, DEC-0074)
+
+```yaml
+schema: 1
+id: TK-0050
+cycle: CYC-08
+origin: DEC-0074
+assignee: W1
+goal: "Them kiem C5, C7, C12, C13 (DATA_CONTRACT muc 8.3) vao tools/validate.py qua tep moi tools/c_checks.py va test doi chung; chep dung ban da chot trong goi TK0050."
+write_scope:
+  - tools/c_checks.py
+  - tools/tests/test_c_checks.py
+  - tools/validate.py
+  - tools/README.md
+constraints:
+  - "Chep dung goi da chot: chay python -I -X utf8 <goi>/ap_tk0050.py <goi> tai goc repo; truoc do chay sha256sum -c SHA256SUMS.txt trong thu muc goi; script kiem digest goi va digest tools/validate.py, tools/README.md o base (BASE_SHA256.txt, base git:faf31af), chep 2 tep moi, sua 3 cho trong tools/validate.py va 2 cho trong tools/README.md. Ra 'AP_TK0050 DAT'. Khong sua tay, khong dinh dang lai noi dung nao."
+  - "Pham vi DEC-0074: C13 Dot 1 chi kiem ban ghi task, run, DEC, RSK, REQ, DSC, RVW; C7 va C13 chi kiem tep them hoac sua trong diff; C12 khi diff cham harness/VERSION hoac harness/HARNESS.md. Khong quet tools/*.py hien co. Khong noi CI (TK-0086). Khong lam H3-7 (TK-0087)."
+  - "Khong nang harness/VERSION, khong sua harness/, 01_plan/, .github/ (nhanh task/, DEC-0037 B8)."
+  - "Moi lenh Python chay voi -X utf8. Lenh pytest chay khong -I tu goc repo; PYTHONPATH phai rong (goi tools trung ten che namespace package)."
+  - "Tep dong bang (DEC-0064 B4, DEC-0067): khong sua tools/tests/data/freeze_manifest.json va 33 tep A7 cua DEC-0064."
+  - "Khong hang so hex dai (DEC-0068) trong tep commit ngoai 03_output; bang chung ghi sha256:<hex> lien trong cau."
+  - "Quet truoc commit (DEC-0066): scan.py moi tep doi khong co ly do moi so voi base; quet_profile_hook --file findings rong cho moi tep doi va tep bang chung."
+  - "Commit khong BOM (DEC-0068), danh tinh tac tu (F50). Truoc khi day: tools/ci/run_checks.py --base <SHA base> --head <HEAD> ra RUN_CHECKS OK."
+  - "Gate: python -X utf8 tools/gate.py --base <SHA base> --head HEAD --task TK-0050 --run-tools-tests --timeout 1800; bat set -o pipefail; DAT va ma thoat 0. Ghi thoi gian tools/tests base va head vao run (DEC-0072 B4)."
+  - "Doi chung (DEC-0045): tren ban sao, sua tools/c_checks.py de check() tra ve danh sach rong; verify phai FAIL; ghi vao run."
+  - "done_when 1 → verify (trace)"
+  - "done_when 2 → chay rieng, ghi vao run: python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json ma 0, status PASS; git diff --numstat origin/main...HEAD"
+  - "done_when 3 → chay rieng, ghi vao run: python -I -X utf8 <goi>/replay_c_checks.py tools/c_checks.py <SHA base> (dong TOTAL, gom so commit va git:<base>)"
+inputs:
+  - tools/validate.py
+  - tools/README.md
+  - harness/DATA_CONTRACT.md
+  - harness/HARNESS.md
+read_also:
+  - DEC-0074
+line_budget: 300
+verify: >-
+  python -X utf8 -m pytest -q tools/tests/test_c_checks.py tools/tests/test_validate_core.py tools/tests/test_validate_c9.py
+done_when:
+  - "16 test c_checks va test validate core, c9 PASS."
+  - "validate --strict --drift PASS; numstat dung: tools/c_checks.py 191/0, tools/tests/test_c_checks.py 112/0, tools/validate.py 6/0, tools/README.md 5/1."
+  - "Chay lai tren lich su main: chi bao cac vi pham co that (so dong TOTAL ghi vao run, khong la dieu kien PASS)."
+size: "1 session · 4 files"
+depends_on: [TK-0049]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
 ### TK-0049 — bổ sung ràng buộc (DEC-0070 B2), chép vào thẻ khi viết đầu Bước 4
 
 Lý do: TK-0049 viết lại `harness/rules/LEAD.md` (ở `d39ed19` có 1982 từ, đếm bằng `split()`), và `write_scope` của nó đã có `harness/VERSION` và `harness/HARNESS.md`. Mọi sửa `LEAD.md` trước TK-0049 sẽ bị viết đè. Vì vậy con trỏ mục 8.x trong `LEAD.md`, `HARNESS.md` và luật tự kiểm của LEAD được đưa vào TK-0049, không mở thẻ riêng.
@@ -2255,6 +2397,89 @@ Danh sách thay (gồm cả hai chỗ trong `LEAD.md` ở `d39ed19`, để đố
 7. Đếm từ: dùng `-X utf8` khi chạy lệnh `verify` của TK-0049 trên Windows.
 
 Không đổi: mục tiêu ≤ 1300 từ, thứ tự prefix H3-2, "không sửa WORKER.md trong task này" (WORKER.md đã sửa ở TK-0080).
+
+### TK-0051 — B5a · `lead/` (bảng đối chứng L5.1, DEC-0077)
+
+```yaml
+schema: 1
+id: TK-0051
+cycle: CYC-08
+origin: DEC-0077
+assignee: W1
+goal: "Ghi bang doi chung L5.1 da che: 16 dong (khung cu git:7ad7aa6 va khung moi tai SHA co dinh; moi khung 3 phien x 2 lan, phien 3 tach LEAD va WORKER) vao 03_output/CYC-08/checks/remeasure_token_usage.md, kem hang tong hop CS1-CS4."
+write_scope:
+  - 03_output/CYC-08/checks/remeasure_token_usage.md
+constraints:
+  - "Nhanh lead/ (SRC-0003); khong chay phien trong task, L5.1 da chay; dau vao la ban tom tat da che LEAD dua ngoai repo."
+  - "Khong secret, khong duong dan may, khong ten nguoi dung; khong suy model actual tu ten tuyen."
+  - "Moi dong bang dang: | khung | phien | lan | vai | tuyen | actual | prompt_tokens | cached_tokens | completion_tokens | CS1 | CS2 | CS3 | CS4 |; khung la khung-cu hoac khung-moi; o khong do duoc ghi n/a kem ly do o muc Ghi chu."
+  - "Dau tep ghi: SHA khung cu git:7ad7aa6, SHA khung moi (7 ky tu), diem do (relay, 9Router, noi doc usage), cap model dung cho ca 12 luot. Khong so truc tiep voi L1.1 (DEC-0033)."
+  - "Commit danh tinh tac tu (F50), khong BOM; hook profile findings rong; run_checks RUN_CHECKS OK; gate --task TK-0051 DAT, ma 0."
+  - "done_when 1 → verify"
+  - "done_when 2 → LEAD doi chieu tung dong voi artifact local, ghi vao than PR"
+inputs:
+  - 03_output/CYC-08/checks/baseline_session_spec.md
+read_also:
+  - DEC-0033
+  - DEC-0077
+line_budget: 80
+verify: >-
+  python -X utf8 -c "import pathlib;t=pathlib.Path('03_output/CYC-08/checks/remeasure_token_usage.md').read_text(encoding='utf-8').splitlines();a=[x for x in t if x.startswith('| khung-cu |')];b=[x for x in t if x.startswith('| khung-moi |')];assert len(a)==8 and len(b)==8,(len(a),len(b));assert all(x.count('|')==14 for x in a+b);assert '7ad7aa6' in '\n'.join(t)"
+done_when:
+  - "Bang co dung 8 dong khung-cu va 8 dong khung-moi, moi dong 13 cot; ghi SHA hai khung."
+  - "Moi so trong bang khop artifact local da che; actual lay tu metadata, khong tu ten tuyen."
+size: "1 session · 1 file"
+depends_on: [TK-0050, TK-0086]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
+
+### TK-0052 — B5b · `lead/` (trạng thái E trên H0, nháp Kaizen 2, DEC-0078)
+
+```yaml
+schema: 1
+id: TK-0052
+cycle: CYC-08
+origin: DEC-0078
+assignee: W1
+goal: "Cap nhat trang thai E1-E43 tren H0 theo DEC va bang chung Dot 1; soan nhap goi Kaizen 2 (03_output/CYC-08/checks/KAIZEN2_DRAFT.md) theo SRC-0009, thu cong (Q11)."
+write_scope:
+  - 05_memory/upstream/00_tong_quan_upstream.md
+  - 03_output/CYC-08/checks/KAIZEN2_DRAFT.md
+constraints:
+  - "Nhanh lead/; khong tao tep 02_work/runs (G9 chi ap task/); RESULT ghi trong than PR."
+  - "H0: trang thai theo SRC-0009 muc 4: them cuoi dong '→ ACCEPTED → DEC-nnnn' hoac '→ REJECTED'; khong co DEC tren main thi de trong. Khong sua noi dung E; khong dung lai ma; de xuat moi danh tu E44."
+  - "E27-E43: trang thai lay tu DEC-0032 (ACCEPTED, DEFERRED Dot 2 ghi '→ ACCEPTED → DEC-0032 (hoan Dot 2)', REJECTED); E da lam trong Dot 1 them con tro TK va PR merge (vi du TK-0049 PR #216)."
+  - "Moi trang thai moi phai co con tro DEC, PR hoac so do; khong suy doan. E nham giam doc nguyen tep (CS2) ghi 'chua du bang chung do' trong KAIZEN2_DRAFT, khong ghi dat."
+  - "KAIZEN2_DRAFT: 5 phan theo SRC-0009 muc 1, tieu de '## 1.' den '## 5.'; phan 1-3 tro tep kem SHA main, khong dan nguyen van; phan 4 theo muc 5 (Dinh chinh, So do, Su co moi, Chua thu thap duoc); phan 5 dung prompt khung muc 6, cau hoi P1-Pn co gioi han do dai; thoi gian OWNER de '[OWNER dien]'."
+  - "So do lay tu remeasure_token_usage.md (PR #228): khung cu git:7ad7aa6, khung moi git:561d7ef; ket luan o muc xu huong (2 lan moi o); neu ro phien 1 tang prompt, CS3 tang 4 len 12, CS2 chua thu thap duoc; khong so truc tiep voi L1.1 (DEC-0033)."
+  - "Khong secret, khong duong dan may, khong ten nguoi dung, khong email; khong hex dai ngoai sha256: va SHA 7 ky tu."
+  - "done_when 1, 2 → verify"
+  - "done_when 3 → REVIEWER doi chieu tung trang thai E voi DEC va PR, ghi vao than PR"
+inputs:
+  - 05_memory/upstream/00_tong_quan_upstream.md
+  - 03_output/CYC-08/checks/remeasure_token_usage.md
+  - 06_sources/SRC-0009_readme-goi-kaizen.md
+  - 04_control/decisions/DEC-0032_gsd-dot1.md
+read_also:
+  - DEC-0031
+  - DEC-0077
+  - DEC-0078
+  - 02_work/cycles/CYC-08.md
+line_budget: 250
+verify: >-
+  python -X utf8 -c "import pathlib,re;h=pathlib.Path('05_memory/upstream/00_tong_quan_upstream.md').read_text(encoding='utf-8').splitlines();e={i:[x for x in h if x.startswith('- E%d |'%i)] for i in range(1,44)};assert all(len(v)==1 for v in e.values()),[k for k,v in e.items() if len(v)!=1];assert all('DEC-0032' in e[i][0] for i in range(27,44)),[i for i in range(27,44) if 'DEC-0032' not in e[i][0]];k=pathlib.Path('03_output/CYC-08/checks/KAIZEN2_DRAFT.md').read_text(encoding='utf-8');assert all(re.search('^## %d[.]'%i,k,re.M) for i in range(1,6));assert all(s in k for s in ['remeasure_token_usage.md','7ad7aa6','561d7ef','CS2','O5.1'])"
+done_when:
+  - "H0 co du E1-E43 moi ma mot dong; E27-E43 deu co trang thai tro DEC-0032."
+  - "KAIZEN2_DRAFT.md co 5 phan theo SRC-0009 va so do L5.1 kem hai SHA khung; san trinh OWNER cho O5.2-O5.3."
+  - "Moi trang thai E moi khop DEC va PR tren main; REVIEWER khac moi model WORKER da lam trong CYC-08."
+size: "1 session · 2 files"
+depends_on: [TK-0051]
+fixes: ""
+log_level: LOOP
+max_loops: 3
+```
 
 ### Bước 3–5 — không thẻ YAML trong P6d (Q-E)
 

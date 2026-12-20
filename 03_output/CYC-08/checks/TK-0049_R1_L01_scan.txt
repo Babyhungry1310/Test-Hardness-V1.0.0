@@ -1,0 +1,21 @@
+TK-0049 R1 L01 - scan.py base vs new
+
+[harness/rules/LEAD.md]
+  new: ALLOW, reasons 0, sha256:a51ea831a7d1
+  base: QUARANTINE, reasons 3, sha256:1866af6789a6
+
+[harness/HARNESS.md]
+  new: QUARANTINE, reasons 2 (dangerous_automerge, impersonation_owner_approved), sha256:0207042daee5
+  base: QUARANTINE, reasons 2 (same 2), sha256:ae8abc184076
+
+[harness/VERSION]
+  new: ALLOW, reasons 0, sha256:2bde3ae39f59
+
+[02_work/tasks/CYC-08/TK-0049.md]
+  new: ALLOW, reasons 0, sha256:6b2ed77b4883
+
+Expected per HUONG_DAN/constraints:
+- HARNESS.md: QUARANTINE with the same 2 inherited reasons (no new reason).
+- LEAD.md: ALLOW (0 reasons), improved from base QUARANTINE 3 reasons.
+- VERSION: ALLOW.
+- card TK-0049.md: ALLOW (0 reasons).

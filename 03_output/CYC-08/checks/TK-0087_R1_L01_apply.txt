@@ -1,0 +1,6 @@
+BASE=git:47c99f6
+Package=/workspace/scratch/e04619df8a94/batch1_inspect/tk87/goi
+sha256sum -c SHA256SUMS.txt: 4/4 OK
+Command: env -u PYTHONPATH python3.12 -I -X utf8 <package>/ap_tk0087.py <package>
+Output: AP_TK0087 DAT
+Exit: 0

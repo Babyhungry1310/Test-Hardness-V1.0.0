@@ -54,4 +54,13 @@ origin: "01_plan/PLAN.md#CYC_08"
 - TK-0080 | run: R2 | outcome: DONE | PR #202 @ 90f74a1
 - TK-0081 | run: R1 | outcome: DONE | PR #203 @ f2cb02c
 - TK-0083 | run: none | outcome: DONE | PR #207 @ bf0b17f
+- TK-0084 | run: R1 | outcome: DONE | PR #210 @ ad2f586
+- TK-0082 | run: R1 | outcome: DONE | PR #213 @ d584543
+- TK-0049 | run: R1 | outcome: DONE | PR #216 @ faf31af
+- TK-0050 | run: R1 | outcome: DONE | PR #220 @ fdc8529
+- TK-0086 | run: none | outcome: DONE | PR #223 @ 67cbb8e
+- TK-0087 | run: R1 | outcome: DONE | PR #224 @ eb5286e
+- TK-0048 | run: none | outcome: CANCELLED
+- TK-0051 | run: none | outcome: DONE | PR #228 @ bfb967a
+- TK-0052 | run: none | outcome: DONE | PR #231 @ 6fade76
 <!-- END: TASKS -->

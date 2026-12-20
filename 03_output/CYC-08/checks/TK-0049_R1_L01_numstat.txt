@@ -1,0 +1,12 @@
+TK-0049 R1 L01 - numstat (commit A content)
+
+$ git diff --numstat origin/main...HEAD
+5	5	harness/HARNESS.md
+1	1	harness/VERSION
+49	67	harness/rules/LEAD.md
+
+$ git diff --stat origin/main...HEAD
+harness/HARNESS.md    |  10 ++---
+ harness/VERSION       |   2 +-
+ harness/rules/LEAD.md | 116 +++++++++++++++++++++-----------------------------
+ 3 files changed, 55 insertions(+), 73 deletions(-)

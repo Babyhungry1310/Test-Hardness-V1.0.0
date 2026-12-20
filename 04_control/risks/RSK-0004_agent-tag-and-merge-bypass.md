@@ -7,6 +7,7 @@ related: [DEC-0011, CYC-01]
 keywords: [git-tag, credentials, owner-signature, agent-permissions]
 ---
 ## Status (newest first)
+- 2026-12-12 | OPEN | level: HIGH | due: 2026-12-31 | owner: OWNER
 - 2026-11-22 | OPEN | level: HIGH | due: 2026-11-26 | owner: OWNER | E14=tách; agent GitHub `conchonomoconmeo-AIAIAI`; OWNER `Babyhungry1310`; chờ xác nhận ruleset/luật thẻ/bypass và quyền collaborator (O1.1–O1.3)
 - 2026-11-14 | OPEN | level: HIGH | due: 2026-11-26 | owner: OWNER
 - 2026-11-13 | OPEN | level: HIGH | due: 2026-11-26 | owner: OWNER

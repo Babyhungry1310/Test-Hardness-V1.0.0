@@ -105,16 +105,16 @@ Mỗi vai một combo trên 9Router (bảng 1 dòng 7). Ba tên `lead`, `worker`
 |---|---|---|
 | `lead` | Phiên `ASK`, `CHANGE`, `DISCUSS` và điều phối | Model suy luận mạnh [HARNESS.md mục 3.1]; dự phòng cùng mức |
 | `worker` | Phiên `RUN` | Model làm code hoặc viết; dự phòng rẻ hơn được phép |
-| `reviewer` | Phiên kiểm định chu kỳ | Model khác mọi model trong `worker`, nên khác hãng [THY-23] |
+| reviewer | Phiên kiểm định chu kỳ | Phiên độc lập; model metadata không xác định tính độc lập |
 
-**Combo và tính độc lập của REVIEWER (từ DEC-0018):**
+**Combo và tính độc lập của REVIEWER:**
 
-1. Tính độc lập xét trên model thực tế của từng phiên theo `harness/MODEL_POLICY.md#REVIEWER_INDEPENDENCE`, không xét theo tên combo, tên tuyến hay nhóm.
-2. Vì 9Router có thể chuyển model giữa phiên (bảng 1 dòng 8) và tên tuyến có thể khác model trả về, phiên giao việc gọi tuyến của một model cụ thể. Combo chỉ được dùng khi mọi thành phần của nó đủ điều kiện cho vai đó; combo cho REVIEWER không chứa model nào các WORKER của phần được kiểm đã dùng.
+1. REVIEWER làm trong phiên độc lập, không tham gia tạo nội dung được kiểm; nhận xét PR ghi tham chiếu phiên không nhạy cảm, SHA đầy đủ của HEAD PR và bằng chứng không tham gia tạo nội dung.
+2. Đối chiếu HEAD PR ngay trước verdict; nếu SHA đổi, kiểm lại diff và bằng chứng. Không dùng HEAD của nhánh review thay HEAD PR.
 3. `lead` được trùng với `worker` hoặc `reviewer`; LEAD không nghiệm thu chu kỳ.
-4. Kiểm ở đầu mỗi phiên kiểm định: `PREFLIGHT.md` mục 2, dòng 13.
+4. LEAD áp dụng DEC ACTIVE tới khi thay thế đúng luật; PREFLIGHT kiểm bằng chứng reviewer độc lập và HEAD PR.
 
-LEAD chọn model cho từng lần giao theo `harness/MODEL_POLICY.md#ROLE_ORDER`; `04_control/MODEL_CATALOG.md` ghi model đã kiểm chạy được và tên tuyến của nó.
+Model catalog và matrix là metadata tham khảo nếu được duy trì; không tạo điều kiện đủ/không đủ vai. LEAD tuân mọi DEC ACTIVE.
 <!-- END: MODEL_GROUPS -->
 
 ### 3.2. Lấy model thực tế của một phiên
@@ -122,12 +122,12 @@ LEAD chọn model cho từng lần giao theo `harness/MODEL_POLICY.md#ROLE_ORDER
 <!-- ANCHOR: SESSION_MODEL -->
 | Cách | Phụ thuộc | Ai làm | Ghi vào |
 |---|---|---|---|
-| A. Tên model công cụ tác tử hiển thị trong phiên | Không | Tác tử, cuối phiên | `model` của run, `DSC`; `reviewer_model` của `RVW` |
+| A. Model hiển thị trong phiên (nếu có) | Không | Tác tử, cuối phiên | Metadata của run, DSC hoặc RVW; ghi UNKNOWN nếu không có nguồn phiên |
 | B. Usage Analytics trên Dashboard 9Router, lọc theo khoảng thời gian của phiên | Bảng 1 dòng 9 | OWNER, khi cần đối chiếu | Không ghi repo; sai khác với A thì LEAD ghi một `RSK` |
 | C. Nhật ký request của 9Router (`ENABLE_REQUEST_LOGS=true`) | Bảng 1 dòng 9 | OWNER, chỉ bật khi điều tra | Không ghi repo; nhật ký chứa nội dung prompt nên là Zone 2, xóa sau khi xem |
 | D. Script `budget` đọc nguồn B | Bảng 1 dòng 9 và `budget` đã có | Tác tử, cuối phiên | `model`, `usage` của run |
 
-Hiện dùng cách A. Model thực tế ghi theo cách A là căn cứ xét REVIEWER khác model với WORKER; không lấy được thì dừng và báo OWNER. Cách B–D để đối chiếu [DC-22].
+Ghi model hiển thị chỉ khi nguồn thuộc chính phiên; nếu không có nguồn, ghi UNKNOWN. Không suy actual từ catalog, route, requested model, tên agent hoặc cấu hình. Metadata không tự tạo gate; mọi DEC ACTIVE vẫn áp dụng. Cách B–D chỉ để đối chiếu.
 <!-- END: SESSION_MODEL -->
 
 ## 4. Luồng một phiên
