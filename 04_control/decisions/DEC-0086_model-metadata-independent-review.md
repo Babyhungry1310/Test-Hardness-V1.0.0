@@ -17,7 +17,7 @@ keywords: [model, metadata, independent-review, cyc-09]
 - 2026-12-20 | ACTIVE
 <!-- ANCHOR: CONTEXT -->
 ## Context
-Per OWNER confirmation, this scoped CYC-09 harness upgrade follows HARNESS.md section 11, including the DEC and STATE companion records. This confirms the section 11 upgrade and companion-record scope only. Whether the model-policy amendment also falls under LEAD rule 14 CHANGE, requiring a REQ-nnnn that is later resolved by this DEC, remains to be determined under that rule. No additional DEC is created, and this candidate does not preemptively create a REQ. If LEAD rule 14 applies, LEAD must create the REQ and have it resolved by this DEC before merge. This decision is prospective and takes effect only on valid merge; until then the base clauses control. The affected clauses are DEC-0082 B1 and Đ2 and DEC-0085 E3 and E7. DEC-0084 remains active and sets the transition until this DEC takes effect. The `affects` field records impact only and does not expand this scope.
+Per OWNER confirmation, this scoped CYC-09 harness upgrade follows HARNESS.md section 11, including the DEC and STATE companion records. The model-policy amendment is also a CHANGE under LEAD rule 14, recorded as REQ-0013 and resolved by this DEC in this PR. This decision is prospective and takes effect only on valid merge; until then the base clauses control. The affected clauses are DEC-0082 B1 and Đ2 and DEC-0085 E3 and E7. DEC-0084 remains active and sets the transition until this DEC takes effect. The `affects` field records impact only and does not expand this scope.
 <!-- END: CONTEXT -->
 <!-- ANCHOR: OPTIONS -->
 ## Options considered
