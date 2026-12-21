@@ -2,11 +2,11 @@ PHASE: EXECUTE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-20, main @ 5535354)
+## Handover board (updated: 2026-12-21, main @ 5c0a09f)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
-- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ2 trước cổng giữa kỳ | TK-0089 R1 BLOCKED (PR #241), R2 DONE (PR #243); TK-0092 R1 BLOCKED (PR #245 MERGED @ 5535354; run/evidence on main), R2 chưa bắt đầu; TK-0090 ASSIGNED
+- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ2 trước cổng giữa kỳ | TK-0089 R1 BLOCKED (PR #241), R2 DONE (PR #243); TK-0092 R1 BLOCKED (PR #245 MERGED @ 5535354), R2 DONE (PR #250 MERGED @ 5c0a09f; run/evidence trên main); TK-0090 ASSIGNED
 ### 2. Open risks
 - RSK-0004 | OPEN | HIGH | owner: OWNER | Tác tử có shell trên máy OWNER có thể tự đẩy thẻ git hoặc merge
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
@@ -25,8 +25,8 @@ PROFILE: SHORT
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ là neo ACCEPTANCE của DEC-0082. Một Run mở tại một thời điểm tới cổng; WORKER mạnh; OWNER đọc 100%; reviewer ở phiên độc lập, không tạo phần được kiểm.
-- Run kế: TK-0092 R2 chưa bắt đầu. PR #245 đã merge vào main @ 5535354 (2026-12-19) và run R1 BLOCKED cùng evidence L01-L03 đã có trên main; DEC-0085 ACTIVE, F01 đã ghi. Chờ preflight quyền/hook và reviewer độc lập dự kiến sẵn sàng; model metadata nếu có, nếu không UNKNOWN. Go OWNER có điều kiện đã phát; không xin lại mặc định. Chỉ tiếp tục khi E2 còn hạn và mọi điều kiện E7 còn lại đạt. Không kế thừa R1. Dừng --scope khi PR sản phẩm TK-0092 merge hoặc 2026-12-30T00:00+07:00, mốc sớm hơn.
-- Tiếp: PT-3 thẻ TK-0093 và TK-0088; Lượt-3 TK-0090 R1 sau khi TK-0092 merge, dùng `gate --task`. `BLOCKED` lần đầu: chạy lại một lần bằng Run mới có `Go`, không kèm ngoại lệ; lần hai: REPLAN bằng DEC (DEC-0082 B5).
+- Run kế: TK-0090 R1 sau TK-0092 R2 DONE và PR #250 merge; chưa giao đến khi đồng bộ CYC-09 có hiệu lực và xử lý xác nhận review độc lập trên head cuối cùng sai lệch thời điểm theo DEC-0085 E5. verify_default @ 5c0a09f đạt 23 test; kiểm lại nếu main đổi. Trước Run kiểm bundle PT-2 và checksum, quyền/hook, reviewer độc lập và Go còn hiệu lực cho TK-0090; dùng gate --task, ngoại lệ --scope TK-0092 đã hết. Không xin lại Go còn hiệu lực. `BLOCKED` lần đầu: chạy lại một lần bằng Run mới có `Go`, không kèm ngoại lệ; lần hai: REPLAN bằng DEC (DEC-0082 B5).
+- PT-3 chuẩn bị thẻ TK-0093 và TK-0088; đây không là phụ thuộc khởi động TK-0090. Thứ tự Run tiếp theo: TK-0090, TK-0093, TK-0088.
 - Không đổi cài đặt GitHub trước khi TK-0090 merge và DEC sau K4 được OWNER phê duyệt (DEC-0082 B9).
 - Tới khi TK-0093 xong: PR chạm `tools/` hoặc `MODEL_CATALOG.md`, kể cả `lead/`, chạy gate `--run-tools-tests`; Windows thêm `--timeout 1800` (DEC-0072 B3).
 - Số nền @ 8915eec (DEC-0082 B10, dữ kiện): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).
