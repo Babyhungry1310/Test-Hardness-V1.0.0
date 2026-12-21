@@ -53,6 +53,13 @@ def extract_card(src_text, task_id):
     return None
 
 
+def card_from_task_file(text, task_id):
+    match = re.match(r"\A---\r?\n(.*?)^---\s*$", text, flags=re.S | re.M)
+    if not match:
+        return None
+    return extract_card("```yaml\n" + match.group(1) + "```", task_id)
+
+
 def changed_files(g, base, head):
     rc, out = g.git("diff", "--name-status", "-M", f"{base}...{head}")
     if rc != 0:
@@ -302,7 +309,10 @@ def check_frozen(g, head, frozen):
         return
     bad = []
     for v in frozen:
-        path, _, want = v.partition("=")
+        path, sep, want = v.partition("=")
+        if not sep or not path or not re.fullmatch(r"[0-9a-f]{12,64}", want.lower()):
+            bad.append(f"{path}: tien to frozen khong hop le")
+            continue
         data = g.blob(head, path)
         got = hashlib.sha256(data).hexdigest() if data is not None else "không có file"
         if not got.startswith(want.lower()):
@@ -437,12 +447,29 @@ def run(args):
         print("không đọc được base hoặc head", file=sys.stderr)
         return 2
     card = None
+    card_source = None
     if args.task:
-        src = g.blob(base, SRC_CARD)
-        card = extract_card(src.decode("utf-8-sig"), args.task) if src else None
-        if card is None:
-            print(f"không thấy thẻ {args.task} trong {SRC_CARD} @ base", file=sys.stderr)
-            return 2
+        rc, listing = g.git("ls-tree", "-r", "--name-only", base, "02_work/tasks")
+        if rc:
+            raise RuntimeError("không liệt kê được thẻ tại base")
+        paths = [p for p in listing.splitlines() if Path(p).name == args.task + ".md"]
+        if len(paths) > 1:
+            raise RuntimeError(f"trùng thẻ {args.task} trong 02_work/tasks @ base")
+        if paths:
+            card_source = paths[0]
+            src = g.blob(base, card_source)
+            try:
+                card = card_from_task_file(src.decode("utf-8-sig"), args.task) if src else None
+            except UnicodeDecodeError:
+                card = None
+            if not card or not card["write_scope"] or not card["verify"]:
+                raise RuntimeError(f"thẻ hỏng {card_source} @ base")
+        else:
+            card_source = SRC_CARD
+            src = g.blob(base, SRC_CARD)
+            card = extract_card(src.decode("utf-8-sig"), args.task) if src else None
+            if card is None:
+                raise RuntimeError(f"không thấy thẻ {args.task} trong 02_work/tasks và {SRC_CARD} @ base")
     scope = args.scope if args.scope else (card["write_scope"] if card else None)
     files = changed_files(g, base, head)
     check_scope(g, files, scope, not args.no_worker_extras, args.limit)
@@ -466,7 +493,7 @@ def run(args):
         if i["level"] != "PASS":
             print(f"  {i['check']} {i['level']}: {i['msg']}")
     if args.json_out:
-        Path(args.json_out).write_text(json.dumps({"summary": line, "gate_version": GATE_VERSION, "base": base, "head": head, "items": g.items}, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+        Path(args.json_out).write_text(json.dumps({"summary": line, "gate_version": GATE_VERSION, "base": base, "head": head, "items": g.items, "card_source": card_source}, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     return 1 if fails and not args.warn_only else 0
 
 

@@ -1,0 +1,115 @@
+base: bea09f543a23dfb04eecb225ab281cf6ed1fc089
+tested: 91f57fe0f722d31cf69d8bb23e6036093692d423
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_gate.py
+exit: 0
+collected: 50
+FAILED: none
+---
+..................................................         [100%]
+50 passed, 14 subtests passed in 114.74s (0:01:54)
+
+Clean snapshot before gates
+snapshot_head=bea09f543a23dfb04eecb225ab281cf6ed1fc089
+patch_sha256=39a3781ae5ff4179127f9a8c38b8cecc19143faf4deb1e03ba220a8e94f8dcfe
+patch_scope=tools/gate.py,tools/tests/test_gate.py
+git apply --index exit=0
+git write-tree exit=0 tree=22146943b54081aaf03618653d712351edb38e50
+Product scan using the base scan rules
+tools/gate.py: ALLOW to ALLOW, 0 findings, decoded_skipped 0 to 0
+tools/tests/test_gate.py: WARN to WARN, 3 inherited findings, decoded_skipped 3 to 3
+
+Strict validation before the product commit
+Open PRs on GitHub at 2026-12-20T15:53:25Z: HTTP 200, total 0, lead/ 0.
+python -B -X utf8 strict_snapshot.py --source [redacted] --base bea09f543a23dfb04eecb225ab281cf6ed1fc089 --open-lead 0
+{"status": "PASS", "c9": "PASS", "issues": []}
+validate_exit=0
+base=bea09f543a23dfb04eecb225ab281cf6ed1fc089
+staged_tree=22146943b54081aaf03618653d712351edb38e50
+snapshot_commit=b63ef3d14772fb97af0d30210a67330f4819e742
+snapshot_tree=22146943b54081aaf03618653d712351edb38e50
+source_head_unchanged=true
+source_index_tree_unchanged=true
+product_commit_created=false
+strict_snapshot_exit=0
+Pre-commit recheck: source HEAD bea09f543a23dfb04eecb225ab281cf6ed1fc089; index tree 22146943b54081aaf03618653d712351edb38e50.
+Product commit 91f57fe0f722d31cf69d8bb23e6036093692d423; sole parent bea09f543a23dfb04eecb225ab281cf6ed1fc089; tree 22146943b54081aaf03618653d712351edb38e50.
+Commit identity: this worker's configured agent identity.
+Model metadata: UNKNOWN.
+
+Collection and provenance
+python -X utf8 -m pytest --collect-only -q tools/tests/test_gate.py
+exit=0; 50 collected; 40 old test definitions byte-for-byte unchanged.
+tools/tests/test_gate.py::TestTaskCard::test_front_matter_card_pure
+tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+tools/tests/test_gate.py::TestTaskCard::test_task_card_from_tasks_dir
+tools/tests/test_gate.py::TestTaskCard::test_task_card_missing_exit2
+tools/tests/test_gate.py::TestTaskCard::test_task_card_tasks_dir_wins_over_src
+tools/tests/test_gate.py::TestFrozenPrefix::test_frozen_empty_prefix_fails
+tools/tests/test_gate.py::TestFrozenPrefix::test_frozen_non_hex_fails
+tools/tests/test_gate.py::TestFrozenPrefix::test_frozen_short_prefix_fails
+tools/tests/test_gate.py::TestScopeLimit::test_run_and_checks_not_counted
+tools/tests/test_gate.py::TestScopeLimit::test_scope_five_paths_pass_six_fail
+
+Counterfactual in a separate checkout with task-directory lookup removed
+python -X utf8 -m pytest -vv -rf tools/tests/test_gate.py
+exit=1; collected 50 items
+SUBFAILED(case='duplicate') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 0 != 2
+SUBFAILED(case='broken') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+SUBFAILED(case='missing_verify') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+SUBFAILED(case='wrong_id') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+SUBFAILED(case='missing_scope') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2 - AssertionError: 1 != 2
+FAILED tools/tests/test_gate.py::TestTaskCard::test_task_card_from_tasks_dir - AssertionError: 2 != 0 : tasks_card
+SUBFAILED(source='tasks') tools/tests/test_gate.py::TestTaskCard::test_task_card_tasks_dir_wins_over_src - AssertionError: '06_sources/SRC-0003_kaizen-chi-tiet-dot1.md' != '02_work/tasks/CYC-99/TK-0099.md'
+========= 7 failed, 49 passed, 8 subtests passed in 107.49s (0:01:47) =========
+
+python -X utf8 tools/validate.py --base bea09f543a23dfb04eecb225ab281cf6ed1fc089 --strict --drift --open-lead 0 --json
+{"status": "PASS", "c9": "PASS", "issues": []}
+strict_validate_exit=0
+
+python -X utf8 tools/ci/run_checks.py --base bea09f543a23dfb04eecb225ab281cf6ed1fc089 --head 91f57fe0f722d31cf69d8bb23e6036093692d423
+base git:bea09f543a23dfb04eecb225ab281cf6ed1fc089 head git:91f57fe0f722d31cf69d8bb23e6036093692d423
+checkout: shallow=false
+tools/hooks/pre-push: git:f278c17722ffd81cd4ad071d6655f5355719e49c sha256:53631ba7d81a06559ff2af9d4386fc09f2b1d8b26e961033ba37ed1fde0bf2ca (tu base)
+pre-push (base) exit 0
+tools/injection_scan.py: git:b3db949df9c916c403991d53326324b3793ee32c sha256:2838526a10b354f5c4bf6460967b488f80eb37d5ebdd125a79593117756f569c (tu base)
+injection_scan: khong co file .md thay doi
+RUN_CHECKS OK
+run_checks_exit=0
+
+python -X utf8 tools/gate.py --base bea09f543a23dfb04eecb225ab281cf6ed1fc089 --head 91f57fe0f722d31cf69d8bb23e6036093692d423 --scope tools/gate.py tools/tests/test_gate.py --branch task/TK-0092-R2 --run-tools-tests --timeout 1800
+GATE - bea09f543a23..91f57fe0f722: ĐẠT · FAIL: - · WARN: -
+official_gate_exit=0
+
+python -X utf8 tools/gate.py --task TK-0092 --base bea09f543a23dfb04eecb225ab281cf6ed1fc089 --head 91f57fe0f722d31cf69d8bb23e6036093692d423 --branch task/TK-0092-R2 --json-out [redacted]
+GATE TK-0092 bea09f543a23..91f57fe0f722: KHÔNG ĐẠT · FAIL: G9 · WARN: G11
+card_source=02_work/tasks/CYC-09/TK-0092.md
+task_gate_exit=1
+Product-only G9 FAIL: no Run record in the base-to-product diff.
+L04 product verify PASS. The Run and evidence are submitted as a separate commit.
+The final-head gate results are captured in the handoff log after that commit.
+Evidence privacy grep exit=1 (no matches). Machine-specific paths are redacted.
+
+Run/evidence commit verification
+TK-0092 R2 L04 final HEAD
+base=bea09f543a23dfb04eecb225ab281cf6ed1fc089
+product_commit=91f57fe0f722d31cf69d8bb23e6036093692d423
+product_tree=22146943b54081aaf03618653d712351edb38e50
+head=067306ea0b377885abb3b8adbf12ffd388e106a1
+head_tree=4ae594c0b4aa9cd3cb89ea4bf131035a5a660b70
+open_lead=0
+status=clean
+L04 pytest verify exit=0, collected=50, passed=50 on product commit
+strict_snapshot final committed HEAD exit=1: Source HEAD must be base before the first product commit
+strict_snapshot disposable product replay exit=0
+snapshot_commit=e7c7651e532e6b2d65495efdef38b1f8669cf986
+snapshot_tree=22146943b54081aaf03618653d712351edb38e50
+strict validation final HEAD exit=0, PASS
+run_checks final HEAD exit=0, RUN_CHECKS OK
+official scope gate final HEAD exit=0
+GATE - bea09f543a23..067306ea0b37: ĐẠT · FAIL: - · WARN: -
+task gate final HEAD exit=0, G9 PASS, G10 PASS
+GATE TK-0092 bea09f543a23..067306ea0b37: ĐẠT · FAIL: - · WARN: G11
+card_source=02_work/tasks/CYC-09/TK-0092.md
+The task-gate G11 warning reflects its command flags. The separate official scope
+gate ran the full tools suite and returned exit=0 with no warnings.
+Evidence privacy grep exit=1 (no matches). Machine-specific paths are redacted.

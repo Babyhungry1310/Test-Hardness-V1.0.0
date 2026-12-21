@@ -1,0 +1,5 @@
+command: python -X utf8 tools/gate.py --base bea09f543a23dfb04eecb225ab281cf6ed1fc089 --head 4cdd5481158caa84d7f79c50cda73cb0b8fe72a9 --scope tools/gate.py tools/tests/test_gate.py --branch task/TK-0092-R2 --run-tools-tests --timeout 1800
+exit: 0
+elapsed_seconds: 203.698
+---
+GATE - bea09f543a23..4cdd5481158c: ĐẠT · FAIL: - · WARN: -
