@@ -88,3 +88,28 @@ Product-only G9 FAIL: no Run record in the base-to-product diff.
 L04 product verify PASS. The Run and evidence are submitted as a separate commit.
 The final-head gate results are captured in the handoff log after that commit.
 Evidence privacy grep exit=1 (no matches). Machine-specific paths are redacted.
+
+Run/evidence commit verification
+TK-0092 R2 L04 final HEAD
+base=bea09f543a23dfb04eecb225ab281cf6ed1fc089
+product_commit=91f57fe0f722d31cf69d8bb23e6036093692d423
+product_tree=22146943b54081aaf03618653d712351edb38e50
+head=067306ea0b377885abb3b8adbf12ffd388e106a1
+head_tree=4ae594c0b4aa9cd3cb89ea4bf131035a5a660b70
+open_lead=0
+status=clean
+L04 pytest verify exit=0, collected=50, passed=50 on product commit
+strict_snapshot final committed HEAD exit=1: Source HEAD must be base before the first product commit
+strict_snapshot disposable product replay exit=0
+snapshot_commit=e7c7651e532e6b2d65495efdef38b1f8669cf986
+snapshot_tree=22146943b54081aaf03618653d712351edb38e50
+strict validation final HEAD exit=0, PASS
+run_checks final HEAD exit=0, RUN_CHECKS OK
+official scope gate final HEAD exit=0
+GATE - bea09f543a23..067306ea0b37: ĐẠT · FAIL: - · WARN: -
+task gate final HEAD exit=0, G9 PASS, G10 PASS
+GATE TK-0092 bea09f543a23..067306ea0b37: ĐẠT · FAIL: - · WARN: G11
+card_source=02_work/tasks/CYC-09/TK-0092.md
+The task-gate G11 warning reflects its command flags. The separate official scope
+gate ran the full tools suite and returned exit=0 with no warnings.
+Evidence privacy grep exit=1 (no matches). Machine-specific paths are redacted.
