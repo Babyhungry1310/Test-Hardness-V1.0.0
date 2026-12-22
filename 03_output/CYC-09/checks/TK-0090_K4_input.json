@@ -1,0 +1,237 @@
+{
+  "files": {
+    "branch_main.json": {
+      "name": "main",
+      "protected": true
+    },
+    "codeowners.txt": "/AGENTS.md @Babyhungry1310\n/CLAUDE.md @Babyhungry1310\n/GEMINI.md @Babyhungry1310\n/harness.yaml @Babyhungry1310\n/.github/ @Babyhungry1310\n/harness/ @Babyhungry1310\n/00_brief/ @Babyhungry1310\n/01_plan/ @Babyhungry1310\n/04_control/decisions/ @Babyhungry1310\n/04_control/gates/ @Babyhungry1310\n/04_control/MODEL_CATALOG.md @Babyhungry1310\n/04_control/MODEL_MATRIX.md @Babyhungry1310\n/06_sources/ @Babyhungry1310\n",
+    "collaborators.json": [
+      {
+        "login": "Babyhungry1310",
+        "role_name": "admin"
+      },
+      {
+        "login": "conchonomoconmeo-AIAIAI",
+        "role_name": "write"
+      }
+    ],
+    "manifest.json": {
+      "commands": [
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0",
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/branches/main",
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/branches/main/protection",
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets?per_page=100",
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876813",
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876910",
+        "gh api --method GET user",
+        "gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/collaborators?affiliation=all&per_page=100",
+        "git show HEAD:.github/CODEOWNERS",
+        "git ls-files (protected_paths)"
+      ],
+      "fetched_at": "2026-12-13T08:22:46Z",
+      "git_version": "git version 2.55.0.windows.5",
+      "http_status": {
+        "branch_main": 200,
+        "collaborators": 200,
+        "protection": 404,
+        "repo": 200,
+        "ruleset_27876813": 200,
+        "ruleset_27876910": 200,
+        "rulesets": 200,
+        "user": 200
+      },
+      "platform": "Windows",
+      "repo_head": "git:8915eec"
+    },
+    "protected_paths.txt": "/AGENTS.md\n/CLAUDE.md\n/GEMINI.md\n/harness.yaml\n/.github/CODEOWNERS\n/harness/CHAT_UX.md\n/00_brief/BRIEF.md\n/01_plan/ACCEPTANCE.md\n/04_control/decisions/DEC-0002_json-bank.md\n/04_control/gates/.gitkeep\n/04_control/MODEL_CATALOG.md\n/04_control/MODEL_MATRIX.md\n/06_sources/KE_HOACH_KAIZEN_DOT_1.md\n",
+    "protection.json": {
+      "http_status": 404,
+      "message": "Branch not protected"
+    },
+    "repo.json": {
+      "allow_auto_merge": false,
+      "allow_merge_commit": false,
+      "allow_rebase_merge": false,
+      "allow_squash_merge": true,
+      "default_branch": "main",
+      "delete_branch_on_merge": false,
+      "owner": {
+        "id": 101156151,
+        "login": "Babyhungry1310",
+        "type": "User"
+      },
+      "security_and_analysis": {
+        "dependabot_security_updates": {
+          "status": "disabled"
+        },
+        "secret_scanning": {
+          "status": "enabled"
+        },
+        "secret_scanning_non_provider_patterns": {
+          "status": "disabled"
+        },
+        "secret_scanning_push_protection": {
+          "status": "enabled"
+        },
+        "secret_scanning_validity_checks": {
+          "status": "disabled"
+        }
+      },
+      "visibility": "public"
+    },
+    "ruleset_27876813.json": {
+      "_links": {
+        "html": {
+          "href": "https://github.com/Babyhungry1310/Test-Hardness-V1.0.0/rules/27876813"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876813"
+        }
+      },
+      "bypass_actors": [
+        {
+          "actor_id": 101156151,
+          "actor_type": "User",
+          "bypass_mode": "always"
+        }
+      ],
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/main"
+          ]
+        }
+      },
+      "created_at": "2026-11-23T12:40:55.178+07:00",
+      "current_user_can_bypass": "always",
+      "enforcement": "active",
+      "id": 27876813,
+      "name": "Protect-Main",
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5WujfrzgGpXc0",
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "parameters": {
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ],
+            "dismiss_stale_reviews_on_push": false,
+            "require_code_owner_review": false,
+            "require_extra_approval_for_unattributed_changes": true,
+            "require_last_push_approval": false,
+            "required_approving_review_count": 0,
+            "required_review_thread_resolution": false,
+            "required_reviewers": []
+          },
+          "type": "pull_request"
+        }
+      ],
+      "source": "Babyhungry1310/Test-Hardness-V1.0.0",
+      "source_type": "Repository",
+      "target": "branch",
+      "updated_at": "2026-11-23T12:40:55.235+07:00"
+    },
+    "ruleset_27876910.json": {
+      "_links": {
+        "html": {
+          "href": "https://github.com/Babyhungry1310/Test-Hardness-V1.0.0/rules/27876910"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876910"
+        }
+      },
+      "bypass_actors": [
+        {
+          "actor_id": 101156151,
+          "actor_type": "User",
+          "bypass_mode": "always"
+        }
+      ],
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~ALL"
+          ]
+        }
+      },
+      "created_at": "2026-11-23T12:44:12.716+07:00",
+      "current_user_can_bypass": "always",
+      "enforcement": "active",
+      "id": 27876910,
+      "name": "protect-tags-cycle",
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5WujfrzgGpXi4",
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "creation"
+        },
+        {
+          "type": "update"
+        }
+      ],
+      "source": "Babyhungry1310/Test-Hardness-V1.0.0",
+      "source_type": "Repository",
+      "target": "tag",
+      "updated_at": "2026-11-23T13:35:11.178+07:00"
+    },
+    "rulesets.json": [
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Babyhungry1310/Test-Hardness-V1.0.0/rules/27876813"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876813"
+          }
+        },
+        "created_at": "2026-11-23T12:40:55.178+07:00",
+        "enforcement": "active",
+        "id": 27876813,
+        "name": "Protect-Main",
+        "node_id": "RRS_lACqUmVwb3NpdG9yec5WujfrzgGpXc0",
+        "source": "Babyhungry1310/Test-Hardness-V1.0.0",
+        "source_type": "Repository",
+        "target": "branch",
+        "updated_at": "2026-11-23T12:40:55.235+07:00"
+      },
+      {
+        "_links": {
+          "html": {
+            "href": "https://github.com/Babyhungry1310/Test-Hardness-V1.0.0/rules/27876910"
+          },
+          "self": {
+            "href": "https://api.github.com/repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876910"
+          }
+        },
+        "created_at": "2026-11-23T12:44:12.716+07:00",
+        "enforcement": "active",
+        "id": 27876910,
+        "name": "protect-tags-cycle",
+        "node_id": "RRS_lACqUmVwb3NpdG9yec5WujfrzgGpXi4",
+        "source": "Babyhungry1310/Test-Hardness-V1.0.0",
+        "source_type": "Repository",
+        "target": "tag",
+        "updated_at": "2026-11-23T13:35:11.178+07:00"
+      }
+    ],
+    "user.json": {
+      "login": "Babyhungry1310",
+      "type": "User"
+    }
+  },
+  "format": "k4-bundle-1"
+}
