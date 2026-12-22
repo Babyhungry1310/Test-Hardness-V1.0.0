@@ -1,0 +1,19 @@
+base: 2036aa408238f179de89622db809c52e9e4f1636
+tested: da193af2a433adc1de6d91204c41b66808036f68
+cmd: python -X utf8 -c "import json,shutil,subprocess,sys,tempfile,pathlib as P; c='03_output/CYC-09/checks/'; d=json.loads(P.Path(c+'TK-0090_K4_input.json').read_text(encoding='utf-8')); nm=sorted(d['files']); tn=nm==['branch_main.json','codeowners.txt','collaborators.json','manifest.json','protected_paths.txt','protection.json','repo.json','ruleset_27876813.json','ruleset_27876910.json','rulesets.json','user.json']; tn or sys.exit(print('LECH ten', nm) or 1); t=P.Path(tempfile.mkdtemp()); [(t/n).write_text(v if isinstance(v,str) else json.dumps(v,ensure_ascii=False,indent=2)+chr(10),encoding='utf-8',newline=chr(10)) for n,v in d['files'].items()]; o=subprocess.run([sys.executable,'-X','utf8','tools/github_audit.py',str(t),'--json'],capture_output=True,text=True,encoding='utf-8'); shutil.rmtree(t,ignore_errors=True); g=[[str(x['n']),x['result']] for x in json.loads(o.stdout)['lines']]; r=[l.split()[:2] for l in P.Path(c+'TK-0090_K4_github_audit.txt').read_text(encoding='utf-8').split('results:')[1].split('limits:')[0].strip().splitlines()]; k9=g==r and len(g)==9; k=k9 and o.returncode==1; print('KHOP 9/9' if k else 'LECH', 'dong9', 'OK' if k9 else 'LECH', 'rc_audit', o.returncode, g, r); sys.exit(0 if k else 1)"
+exit: 0
+collected: khong ap dung
+FAILED none
+---
+verify snapshot (cmd above), exit 0:
+KHOP 9/9 dong9 OK rc_audit 1 [['1', 'PASS'], ['2', 'PASS'], ['3', 'FAIL'], ['4', 'UNKNOWN'], ['5', 'PASS'], ['6', 'PASS'], ['7', 'PASS'], ['8', 'PASS'], ['9', 'PASS']] [['1', 'PASS'], ['2', 'PASS'], ['3', 'FAIL'], ['4', 'UNKNOWN'], ['5', 'PASS'], ['6', 'PASS'], ['7', 'PASS'], ['8', 'PASS'], ['9', 'PASS']]
+Counterproof in isolated copy: audit line '3 FAIL' changed to '3 PASS'; ran cmd above; exit 1:
+LECH dong9 LECH rc_audit 1 [['1', 'PASS'], ['2', 'PASS'], ['3', 'FAIL'], ['4', 'UNKNOWN'], ['5', 'PASS'], ['6', 'PASS'], ['7', 'PASS'], ['8', 'PASS'], ['9', 'PASS']] [['1', 'PASS'], ['2', 'PASS'], ['3', 'PASS'], ['4', 'UNKNOWN'], ['5', 'PASS'], ['6', 'PASS'], ['7', 'PASS'], ['8', 'PASS'], ['9', 'PASS']]
+Counterproof gate command: python -X utf8 tools/gate.py --base 2036aa408238f179de89622db809c52e9e4f1636 --head c774c906e9d389e3127d0e9f30d1ff0050212f57 --scope 03_output/CYC-09/checks/TK-0090_K4_input.json 03_output/CYC-09/checks/TK-0090_K4_github_audit.txt 03_output/CYC-09/checks/TK-0090_K4_checks.md --branch task/TK-0090-R2 --frozen 03_output/CYC-09/checks/TK-0090_K4_github_audit.txt=24da0f277b89 --json-out <outside-repo>
+Counterproof gate exit 1:
+GATE - 2036aa408238..c774c906e9d3: KHÔNG ĐẠT · FAIL: G6 · WARN: -
+G6 FAIL: 03_output/CYC-09/checks/TK-0090_K4_github_audit.txt: 894f021af5df ≠ 24da0f277b89
+strict snapshot command: python -X utf8 tools/validate.py --base 2036aa408238f179de89622db809c52e9e4f1636 --strict --drift --open-lead 0 --branch task/TK-0090-R2 --json
+strict snapshot exit 0: {"status": "PASS", "c9": "PASS", "issues": []}
+strict product command: python -X utf8 tools/validate.py --base 2036aa408238f179de89622db809c52e9e4f1636 --strict --drift --open-lead 0 --branch task/TK-0090-R2 --json
+strict product exit 0: {"status": "PASS", "c9": "PASS", "issues": []}
