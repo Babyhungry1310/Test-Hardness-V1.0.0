@@ -1,0 +1,28 @@
+base: 763c670679bcc39b1b7ebbcc406c1fbe0057513b
+tested: 763c670679bcc39b1b7ebbcc406c1fbe0057513b
+cmd: python -X utf8 -c "import json,shutil,subprocess,sys,tempfile,pathlib as P; c='03_output/CYC-09/checks/'; d=json.loads(P.Path(c+'TK-0090_K4_input.json').read_text(encoding='utf-8')); nm=sorted(d['files']); tn=nm==['branch_main.json','codeowners.txt','collaborators.json','manifest.json','protected_paths.txt','protection.json','repo.json','ruleset_27876813.json','ruleset_27876910.json','rulesets.json','user.json']; tn or sys.exit(print('LECH ten', nm) or 1); t=P.Path(tempfile.mkdtemp()); [(t/n).write_text(v if isinstance(v,str) else json.dumps(v,ensure_ascii=False,indent=2)+chr(10),encoding='utf-8',newline=chr(10)) for n,v in d['files'].items()]; o=subprocess.run([sys.executable,'-X','utf8','tools/github_audit.py',str(t),'--json'],capture_output=True,text=True,encoding='utf-8'); shutil.rmtree(t,ignore_errors=True); g=[[str(x['n']),x['result']] for x in json.loads(o.stdout)['lines']]; r=[l.split()[:2] for l in P.Path(c+'TK-0090_K4_github_audit.txt').read_text(encoding='utf-8').split('results:')[1].split('limits:')[0].strip().splitlines()]; k9=g==r and len(g)==9; k=k9 and o.returncode==1; print('KHOP 9/9' if k else 'LECH', 'dong9', 'OK' if k9 else 'LECH', 'rc_audit', o.returncode, g, r); sys.exit(0 if k else 1)"
+exit: 0
+collected: không áp dụng
+FAILED none
+env: Microsoft Windows 11 Pro; Python 3.14.5; Git 2.55.0.windows.5
+---
+Task verify baseline in product worktree: KHOP 9/9, dong9 OK, rc_audit 1, command exit 0.
+OWNER diagnostic counterexample from outside-repository evidence; actor/source: OWNER. Sanitized paths; original OWNER files remain unchanged. Temporary copy only: `3 FAIL` replaced with `3 PASS` in the audit report; mutated-copy SHA-256 894f021af5df8abeb79792a63178dc6fa86f9b29ff4da7bdab800b9b52932c6d. OWNER verify exit 1 printed `LECH dong9 LECH rc_audit 1`. Frozen G6 failed in the OWNER diagnostic clone as expected because audit digest 894f021af5df differs from frozen prefix 24da0f277b89. Clone-only G2/G6/G7/G9 are not product gate results.
+Prior invocation failures, not counterexample results: Orca CreateProcess policy rejection before PowerShell started; PowerShell parser failure before a counterexample result; Orca CreateProcess policy rejection of temporary Python-script invocation before PowerShell started.
+Evidence normalization SHA-256: before a8ed6fcd7bc15c337c5671d6af342d58e5f534dbaaafd18d697fa91359445164; after exact BOM-removal/CRLF-to-LF transform 74823c1be28a3583ee41aee120c653d69efe110fd368f5a3389d445853e62aee; byte comparison passed, UTF-8 valid, BOM absent, LF only.
+Strict validation: `python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --json --task TK-0090` was rejected by argparse (exit 2; unsupported --task). Supported command `python -X utf8 tools/validate.py --base origin/main --strict --drift --open-lead 0 --branch task/TK-0090-R1 --json` exited 0 with `{"status": "PASS", "c9": "PASS", "issues": []}`; this result preceded the frozen-candidate snapshot and is superseded by snapshot validation.
+Scanner commands `python -X utf8 tools/scan.py <file> --json` exited 0 ALLOW for all five changed files. Product artifact hashes matched the approved manifest; Run/evidence hashes were recorded by scan output in the session.
+Installed hook path: `tools/hooks/pre-push`; SHA-256 53631ba7d81a06559ff2af9d4386fc09f2b1d8b26e961033ba37ed1fde0bf2ca; BASE blob f278c17722ffd81cd4ad071d6655f5355719e49c; BASE content SHA-256 matches. Hook behavior will be tested only through the authorized local simulated-remote runner; real GitHub push behavior is untested and LEAD must confirm before any separately authorized future push.
+---
+ADDENDUM 2026-12-22. Written by LEAD (Linux) from checkpoint reports. Nothing above was re-run. Text above is kept except two inserted line breaks: before "Strict validation:" and at the end of the former last line.
+Outcome: R1 is BLOCKED. This file is not product acceptance.
+Objects (reported): base 763c670679bcc39b1b7ebbcc406c1fbe0057513b; unpublished product commit aada7eb68da8e96ccbcdddfd298bdc2081919c59; its tree a68c9e331d37eeef045f240f383e5e33ecd3d190.
+Strict on source worktree: validate.py --base origin/main --strict --drift --open-lead 0 --branch task/TK-0090-R1 --json; exit 0 PASS. validate.py reads committed HEAD only, so this did not check the candidate. It is not snapshot evidence.
+Strict on snapshot (reported): WARN, C9 PASS, C6_UNKNOWN, exit 1. Original command and output not retained.
+Strict on committed HEAD (reported): WARN, C9 PASS, C6_UNKNOWN. One reported exit 0 is unexplained. Original command and output not retained.
+Temporary strict commit (reported): 18b7eb62d13a33324c885e2fa3181bed5c7dc0f7, parent base, tree as above.
+Sequence deviation: the product commit was created although strict had not returned PASS. It is not published and not legitimized.
+Old scans: the five-file scan above covers the unpublished product commit files, not the bytes of this record pair.
+Local hook: run_checks.py was reported exit 0 against a local bare repository using the base hook. That is a simulation. The real GitHub pre-push path was not tested.
+Counterexample: actor OWNER, temporary copy, result exit 1 with LECH dong9 LECH rc_audit 1, as reported above. Its exact command line and full raw output were not retained. It was not reconstructed or re-run.
+Product gate gate.py --task TK-0090 with --run-verify and --frozen: not run.
