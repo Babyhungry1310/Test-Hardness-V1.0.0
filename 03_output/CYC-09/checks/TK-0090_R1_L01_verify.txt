@@ -26,3 +26,6 @@ Old scans: the five-file scan above covers the unpublished product commit files,
 Local hook: run_checks.py was reported exit 0 against a local bare repository using the base hook. That is a simulation. The real GitHub pre-push path was not tested.
 Counterexample: actor OWNER, temporary copy, result exit 1 with LECH dong9 LECH rc_audit 1, as reported above. Its exact command line and full raw output were not retained. It was not reconstructed or re-run.
 Product gate gate.py --task TK-0090 with --run-verify and --frozen: not run.
+LIMITATION 2026-12-22 (raised in review of PR 252). The base tree 763c670679bcc39b1b7ebbcc406c1fbe0057513b does not contain the three TK-0090_K4_* input files that the verify command reads.
+The L01 result therefore came from a worktree with uncommitted files (the body above says product worktree). The tree actually tested was not recorded.
+The fields tested: and loops sha= name the base commit as reported; they do not identify the content tested. No SHA is inferred. L01 is not acceptance evidence for any tree. R1 stays BLOCKED.
