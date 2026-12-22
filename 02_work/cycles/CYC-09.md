@@ -11,7 +11,10 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0090 | run: none | outcome: ASSIGNED
 - TK-0089 | run: R1 | outcome: BLOCKED | PR #241 @ 920fd3f
 - TK-0089 | run: R2 | PR #243 reviewed head 816e65db226f6ea5e935d6ec669e5f6cad3e9943 | Đ3 snapshot 70494aca76bd7e4a27d0a3c9e450c237f75c5d10: verify 76 passed exit 0; đối chứng 51 collected exit 1 node test_env_pythonpath_set_exit2 AssertionError: env_pythonpath; diff đúng một Run | bằng chứng: PR #243, TK-0089_R2_L03_verify.txt | review: PR #243 comment 7798955258
+- TK-0089 | run: R2 | outcome: DONE | PR #243 MERGED @ 0cf3031
 - TK-0092 | run: R1 | outcome: BLOCKED | PR #245 CLOSED @ 7d372c05faacd8838b8889a0b56f41d544df0fdc, chưa merge
 - TK-0092 | run: R1 | outcome: BLOCKED | PR #245 MERGED @ 5535354; dòng trước ghi trạng thái trước merge
 - TK-0092 | run: R2 | outcome: DONE | PR #250 MERGED @ 5c0a09f; L04 PASS | ba kiểm bù @ 4cdd548: verify exit 0, 50 passed; đối chứng exit 1 node test_task_card_from_tasks_dir, tasks_card; đúng một Run mới | bằng chứng: PR #250 và TK-0092_R2_L04_verify.txt | review độc lập PASS @ 4cdd548; xác nhận độc lập trên head cuối 30cee2d chưa tìm thấy | đồng bộ sau merge; chưa thấy duyệt riêng thay thời điểm theo DEC-0085 E5
+- TK-0090 | run: R1 | outcome: BLOCKED | PR #252 MERGED @ 86b5c8e; hồ sơ, không nghiệm thu sản phẩm; tree đã kiểm của L01 không xác định | bằng chứng: TK-0090_R1_L01_verify.txt
+- TK-0093 | run: none | outcome: ASSIGNED
 <!-- END: TASKS -->

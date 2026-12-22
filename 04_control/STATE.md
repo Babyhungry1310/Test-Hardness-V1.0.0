@@ -2,7 +2,7 @@ PHASE: EXECUTE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-22, main @ 86b5c8e)
+## Handover board (updated: 2026-12-22, main @ 6f1bf65)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
@@ -25,7 +25,7 @@ PROFILE: SHORT
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ là neo ACCEPTANCE của DEC-0082. Một Run mở tại một thời điểm tới cổng; WORKER mạnh; OWNER đọc 100%; reviewer ở phiên độc lập, không tạo phần được kiểm.
-- Run kế: TK-0090 R2, lần chạy lại duy nhất (DEC-0082 B5). Chờ PR thẻ TK-0090 merge và OWNER `Go`; chưa giao khi thẻ còn bản R1. Chạy lại `BLOCKED` thì REPLAN bằng DEC.
+- Run kế: TK-0090 R2, lần chạy lại duy nhất (DEC-0082 B5), chờ OWNER `Go`; chạy lại `BLOCKED` thì REPLAN bằng DEC. Trước Run: gói PT-2 và checksum, môi trường có đủ PyYAML, jsonschema, quyền/hook, reviewer độc lập. verify_default trên main hiện hành (DEC-0087). Gate `--task`, không ngoại lệ, G10 phải PASS. Không chạy Run khác trước khi TK-0090 DONE và merge.
 - PT-3 tách hai phần (DEC-0088): phần 1 thẻ TK-0093; phần 2 thẻ TK-0088, merge trước Run TK-0093. Thứ tự Run: TK-0090, TK-0093, TK-0088. TK-0093 chạm `.github/` (🔒): cần lệnh OWNER riêng trước Run.
 - Không đổi cài đặt GitHub trước khi TK-0090 merge và DEC sau K4 được OWNER phê duyệt (DEC-0082 B9).
 - Tới khi TK-0093 xong: PR chạm `tools/` hoặc `MODEL_CATALOG.md`, kể cả `lead/`, chạy gate `--run-tools-tests`; Windows thêm `--timeout 1800` (DEC-0072 B3).
