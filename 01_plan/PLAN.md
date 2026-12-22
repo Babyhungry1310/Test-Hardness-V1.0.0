@@ -2,9 +2,10 @@
 schema: 1
 id: PLAN
 date: 2026-11-12
-based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082]
+based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088]
 ---
 ## Status (newest first)
+- 2026-12-22 | ACTIVE | version: 14
 - 2026-12-16 | ACTIVE | version: 13
 - 2026-11-27 | ACTIVE | version: 12
 - 2026-11-23 | ACTIVE | version: 11
@@ -93,15 +94,16 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_08_BATCHES -->
 <!-- ANCHOR: CYC_09 -->
 ## CYC-09
-- TK-0089 | Lượt-1: preflight --env, 4 lỗi môi trường trả mã 2, HEAD tách rời báo rõ (DEC-0082, SRC-0010 §4.2) | depends: none | assignee: W1
-- TK-0092 | Lượt-2: gate --task đọc thẻ trong 02_work/tasks, SRC-0003 dự phòng; --frozen bắt buộc 12–64 hex (DEC-0082, SRC-0010 §4.2–§4.3) | depends: TK-0089 | assignee: W1
+- Đã DONE (DEC-0082 Đ9): TK-0089, TK-0092. Mô tả thẻ: `git show 86b5c8e:01_plan/PLAN.md`
 - TK-0090 | Lượt-3: đưa K4 bước 1 đã che vào repo, verify tái lập 9/9 (DEC-0082 B9, SRC-0010 §8) | depends: TK-0092 | assignee: W1
+- TK-0093 | Lượt-4: CI chạy tools/tests khi PR chạm tools/ hoặc catalog, và trên main (PT-3 phần 1, DEC-0088; TK-0088 lập lịch ở PR thẻ sau, trước Run TK-0093) | depends: TK-0090 | assignee: W1
 <!-- END: CYC_09 -->
 <!-- ANCHOR: CYC_09_BATCHES -->
 ## CYC-09 batches
 - B1 | tasks: TK-0089 | after: none
 - B2 | tasks: TK-0092 | after: B1
 - B3 | tasks: TK-0090 | after: B2
+- B4 | tasks: TK-0093 | after: B3
 <!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
