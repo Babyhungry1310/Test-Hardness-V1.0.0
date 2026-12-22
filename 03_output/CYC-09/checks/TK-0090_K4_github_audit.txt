@@ -1,0 +1,32 @@
+TK-0008 github audit
+fetched_at: 2026-12-13T08:22:46Z
+platform: Windows
+git_version: git version 2.55.0.windows.5
+commands:
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/branches/main
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/branches/main/protection
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets?per_page=100
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876813
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/rulesets/27876910
+- gh api --method GET user
+- gh api --method GET repos/Babyhungry1310/Test-Hardness-V1.0.0/collaborators?affiliation=all&per_page=100
+- git show HEAD:.github/CODEOWNERS
+- git ls-files (protected_paths)
+results:
+1 PASS ruleset bắt buộc qua PR
+2 PASS ruleset cấm ép đẩy và cấm xóa main
+3 FAIL ruleset cho phép bỏ qua luật, kể cả bypass_mode pull_request
+4 UNKNOWN cần GET repos/{owner}/{repo}/branches/main/protection, quyền đọc luật nhánh, có thể cần quản trị trường require_code_owner_reviews; cảnh báo: tự duyệt PR cùng tài khoản không khả thi
+5 PASS ruleset cycle/* chỉ OWNER được tạo, sửa, xóa; actor_type User trùng owner.id; bypass_mode cho phép tạo, sửa, xóa
+6 PASS chỉ squash; merge commit tắt; rebase tắt
+7 PASS auto-merge tắt
+8 PASS giá trị quan sát tắt; OWNER quyết; không đổi cài đặt
+9 PASS đang dùng tài khoản OWNER; trùng CODEOWNERS hữu hiệu; không phân biệt được OWNER với tác tử
+limits:
+- Chỉ đọc cấu hình, không chứng minh máy chủ từ chối một lượt đẩy thật.
+- Tác tử không đẩy thử vào main hay thẻ. Phần máy chủ từ chối lượt đẩy thật: chưa kiểm, do OWNER tự kiểm.
+- Dùng chung tài khoản với OWNER thì luật không phân biệt được hai bên.
+- Quyền cần: đọc repo; đọc chi tiết luật nhánh có thể cần quyền quản trị, thiếu thì dòng đó là UNKNOWN.
+- Bật luật: quyền quản trị, chỉ OWNER. Lần kiểm này không đổi cài đặt.
+- Không lớp nào được mô tả là chặn tuyệt đối.
