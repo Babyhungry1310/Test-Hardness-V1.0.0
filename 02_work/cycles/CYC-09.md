@@ -19,4 +19,5 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0093 | run: none | outcome: ASSIGNED
 - TK-0090 | run: R2 | outcome: DONE | PR #255 MERGED @ 2c84e4d | bằng chứng: TK-0090_R2_L02_verify.txt
 - TK-0088 | run: none | outcome: ASSIGNED
+- TK-0094 | run: none | outcome: ASSIGNED
 <!-- END: TASKS -->
