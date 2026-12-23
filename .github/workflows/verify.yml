@@ -16,6 +16,24 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r tools/requirements.txt
       - run: python -m pytest -q --tb=line tools/tests/test_hooks_secret.py
+      - name: checkout-sha
+        run: git rev-parse HEAD
+      - id: scope
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git -c core.quotepath=false diff --name-only --no-renames "$BASE_SHA...HEAD" > changed-files.txt; then
+            exit 1
+          fi
+          if grep -Eq '(^|/)tools/|^04_control/MODEL_CATALOG\.md$' changed-files.txt; then
+            echo "tools=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tools=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: tools-tests
+        if: steps.scope.outputs.tools == 'true'
+        run: python -X utf8 -m pytest -q -rf tools/tests
       - run: python tools/ci/run_checks.py
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

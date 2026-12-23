@@ -1,11 +1,23 @@
 name: test
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 permissions:
   contents: read
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  tools-tests:
+    runs-on: windows-latest
     steps:
-      - name: placeholder
-        run: exit 0
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install-tools-requirements
+        run: python -m pip install -r tools/requirements.txt
+      - name: checkout-sha
+        run: git rev-parse HEAD
+      - name: tools-tests
+        run: python -X utf8 -m pytest -q -rf tools/tests

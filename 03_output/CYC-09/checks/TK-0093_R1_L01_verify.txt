@@ -1,0 +1,12 @@
+base: 9ee7cd84952aeb9a157cb4234a8bb2e6d3c93b5d
+tested: 36a281efc5a4f6278842b3923741a1110b0bded7
+cmd: python -X utf8 -c "import pathlib as P,subprocess,sys; from ruamel.yaml import YAML; L=lambda n: YAML(typ='safe').load(P.Path('.github/workflows/'+n).read_text(encoding='utf-8')); cmd='python -X utf8 -m pytest -q -rf tools/tests'; v=L('verify.yml'); t=L('test.yml'); s=v['jobs']['verify']['steps']; i=[n for n,x in enumerate(s) if x.get('name')=='tools-tests']; j=[n for n,x in enumerate(s) if x.get('id')=='scope']; a=list(v['jobs'])==['verify'] and len(i)==1 and len(j)==1 and 3<j[0]<i[0] and s[i[0]].get('run')==cmd and s[i[0]].get('if')==chr(115)+'teps.scope.outputs.tools == '+chr(39)+'true'+chr(39) and not s[i[0]].get('continue-on-error') and not v['jobs']['verify'].get('continue-on-error') and all(any(f in str(x.get('run')) for x in s) for f in ('tools/ci/run_checks.py','tools/validate.py','tools/drift_check.py')); k=t['jobs'].get('tools-tests',{}); m=[x for x in k.get('steps',[]) if x.get('run')==cmd]; b=t['on']=={'push':{'branches':['main']}} and t['permissions']=={'contents':'read'} and k.get('runs-on')=='windows-latest' and list(t['jobs'])==['tools-tests'] and 'permissions' not in k and any(str(x.get('uses')).startswith('actions/checkout@') and x.get('with',{}).get('fetch-depth')==0 for x in k['steps']) and any('tools/requirements.txt' in str(x.get('run')) for x in k['steps']) and len(m)==1 and not any(y in z for z in [k]+m for y in ('if','continue-on-error')) and 'secrets' not in str(t); r=subprocess.run([sys.executable,'-m','pytest','-q','--tb=line','tools/tests/test_hooks_secret.py']).returncode; print('verify.yml', a, 'test.yml', b, 'hooks_rc', r); sys.exit(0 if a and b and r==0 else 1)"
+exit: 0
+collected: 10
+FAILED baseline verify.yml.workflow_contract - verify.yml False (scope/tools-tests absent); test.yml False (push/main tools-tests missing, placeholder remains).
+---
+Base counterexample, tested 9ee7cd84952aeb9a157cb4234a8bb2e6d3c93b5d: exit 1; verify.yml False; test.yml False; hooks_rc 0.
+Base test_hooks_secret: 10 passed in 98.18s.
+Candidate, tested snapshot commit 36a281efc5a4f6278842b3923741a1110b0bded7: exit 0; verify.yml True; test.yml True; hooks_rc 0.
+Candidate test_hooks_secret: 10 passed in 98.18s.
+Strict on workflow snapshot 36a281efc5a4f6278842b3923741a1110b0bded7: exit 0; {"status":"PASS","c9":"PASS","issues":[]}.
