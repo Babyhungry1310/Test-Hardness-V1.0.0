@@ -17,4 +17,6 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0092 | run: R2 | outcome: DONE | PR #250 MERGED @ 5c0a09f; L04 PASS | ba kiểm bù @ 4cdd548: verify exit 0, 50 passed; đối chứng exit 1 node test_task_card_from_tasks_dir, tasks_card; đúng một Run mới | bằng chứng: PR #250 và TK-0092_R2_L04_verify.txt | review độc lập PASS @ 4cdd548; xác nhận độc lập trên head cuối 30cee2d chưa tìm thấy | đồng bộ sau merge; chưa thấy duyệt riêng thay thời điểm theo DEC-0085 E5
 - TK-0090 | run: R1 | outcome: BLOCKED | PR #252 MERGED @ 86b5c8e; hồ sơ, không nghiệm thu sản phẩm; tree đã kiểm của L01 không xác định | bằng chứng: TK-0090_R1_L01_verify.txt
 - TK-0093 | run: none | outcome: ASSIGNED
+- TK-0090 | run: R2 | outcome: DONE | PR #255 MERGED @ 2c84e4d | bằng chứng: TK-0090_R2_L02_verify.txt
+- TK-0088 | run: none | outcome: ASSIGNED
 <!-- END: TASKS -->
