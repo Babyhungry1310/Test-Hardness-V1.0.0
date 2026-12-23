@@ -10,3 +10,4 @@ Base test_hooks_secret: 10 passed in 98.18s.
 Candidate, tested snapshot commit 36a281efc5a4f6278842b3923741a1110b0bded7: exit 0; verify.yml True; test.yml True; hooks_rc 0.
 Candidate test_hooks_secret: 10 passed in 98.18s.
 Strict on workflow snapshot 36a281efc5a4f6278842b3923741a1110b0bded7: exit 0; {"status":"PASS","c9":"PASS","issues":[]}.
+Correction: Strict before commit 406f477 ran on the worktree, not an isolated snapshot; the two 98.18s test_hooks_secret durations have not been cross-checked against original logs.
