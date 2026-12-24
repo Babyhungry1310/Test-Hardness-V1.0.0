@@ -1,0 +1,168 @@
+Bang chung Linux cua goi TK0087 V2.6 (cho TK-0088)
+Gio xuat: 2026-12-24 16:08 UTC
+Ban phan phoi: Ubuntu 24.04.5 LTS; kernel 6.18.44
+Python: 3.13.18
+pytest: 9.1.1
+git: 2.43.0
+SHA main: 6fa9244e4dc53602926594e44beb37ed4bc2dcbf (ban clone tam; khong commit, khong push)
+SHA-256 goi TK0087_V2_6.zip: 50a60a72bc450e5a98dec46a0d7d527b965484baa853f38be459ad810ef013e5
+PHIEN_BAN: TK0087 V2.6
+PYTHONUNBUFFERED: khong dat
+Model: UNKNOWN
+Phien chay: khong tao goi V2.6. Phien nay da review goi truoc do va da soan khung the TK-0088.
+
+SHA-256 ba tep sau khi ap:
+4b6ed5aad9496e6cb59c635260d1122db10acb5eeff94de70024ef15022ed0d7  tools/luu_output.py
+e582054382594247f8ca4abb40d78b81b31259044eb2433d9e9a41a27fd19035  tools/tests/test_luu_output.py
+e9eef9f582bb9dcd9a5c58ea16f5fb7991e779d40ed9b1edeaa2f192999e7040  tools/README.md
+
+Kiem truoc khi giai nen: scan zip QUARANTINE, ly do duy nhat binary_file; muc luc khong co duong dan tuyet doi, '..' hay symlink.
+SHA256SUMS.txt: 8/8 OK.
+Scan tung tep: ALLOW, tru tools/README.md WARN dangerous_git_push_describe; base cung duong dan co dung quy tac nay, so hit 1 o ca base va sau khi ap, khong co quy tac moi.
+Ap goi: python -I -X utf8 <goi>/ap_tk0087_v26.py <goi> -> AP_TK0087_V2.6 DAT, exit 0
+
+Verify: python -X utf8 -m pytest -q -rf -p no:cacheprovider tools/tests/test_luu_output.py -> exit 0
+48 passed in 22.01s
+
+Doi chung: python -I -X utf8 <goi>/doi_chung.py <goc repo> -> exit 0
+M0 ma goc phai xanh | DUNG KY VONG | 48 passed in 18.43s
+M1 khong ghi de | DUNG KY VONG | 2 failed, 46 passed in 18.69s
+    test_same_name_never_overwrites <- LOG_TRUNG_TEN
+    test_unit_open_log_numbers_and_never_overwrites <- LOG_TRUNG_TEN
+M2-posix chi dung tien trinh cha | DUNG KY VONG | 4 failed, 44 passed in 38.73s
+    test_timeout_kills_tree <- CON_CHAU_CON_SONG_SAU_TIMEOUT
+    test_timeout_kills_orphan_grandchild <- CHAU_MO_COI_CON_SONG_SAU_TIMEOUT
+    test_job_exception_keeps_timeout_and_stops_tree <- CHAU_CON_SONG_KHI_JOB_LOI
+    test_reader_thread_not_started_stops_tree <- CHAU_CON_SONG_KHI_THIEU_LUONG
+M2-windows khong dung job | KHONG CHAY o he nay
+M2-taskkill bo /T | DUNG KY VONG | 1 failed, 47 passed in 18.65s
+    test_unit_kill_tree_reports_problems <- TASKKILL_THIEU_T
+M3 bo dong LOG_CHUA_DAY_DU | DUNG KY VONG | 5 failed, 43 passed in 18.51s
+    test_log_folder_unwritable <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_unit_main_create_log_error_has_marker <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_unit_main_read_back_error_has_marker <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_log_fault_in_real_process_no_traceback[tao] <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_log_fault_in_real_process_no_traceback[doc] <- THIEU_DAU_LOG_CHUA_DAY_DU
+M4 bo bat loi doc log | DUNG KY VONG | 2 failed, 46 passed in 18.45s
+    test_unit_main_read_back_error_has_marker <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_log_fault_in_real_process_no_traceback[doc] <- TRACEBACK_NGOAI_KIEM_SOAT
+M5 dau FAIL sai so dong | DUNG KY VONG | 2 failed, 46 passed in 18.45s
+    test_unit_excerpt_rules <- SAI_SO_DONG_TRICH: 42
+    test_fail_excerpt_head_tail <- SAI_SO_DONG_TRICH: 42
+M6 bo tran trich | DUNG KY VONG | 2 failed, 46 passed in 18.41s
+    test_unit_excerpt_rules <- VUOT_TRAN_TRICH
+    test_excerpt_cap <- VUOT_TRAN_TRICH
+M7 bo kiem ma taskkill | DUNG KY VONG | 1 failed, 47 passed in 18.35s
+    test_unit_kill_tree_reports_problems <- THIEU_LY_DO: tien trinh cha
+M8 khong tra nguyen ma thoat | DUNG KY VONG | 22 failed, 26 passed in 18.42s
+    test_log_bytes_identical_and_hash[3] <- SAI_MA_THOAT: 0
+    test_exit_code_passthrough[1] <- SAI_MA_THOAT: 0
+    test_exit_code_passthrough[3] <- SAI_MA_THOAT: 0
+    test_not_found_marked_incomplete[khong_co] <- SAI_MA_THOAT: 0
+    test_not_found_marked_incomplete[thu_muc] <- SAI_MA_THOAT: 0
+    test_child_exit_125_is_not_wrapper_error[124] <- SAI_MA_THOAT: 0
+    test_child_exit_125_is_not_wrapper_error[125] <- SAI_MA_THOAT: 0
+    test_child_exit_125_is_not_wrapper_error[127] <- SAI_MA_THOAT: 0
+    test_slow_write_with_full_pipe_keeps_all_bytes <- SAI_MA_THOAT: 0
+    test_reader_thread_not_started_stops_tree <- THIEU_LUONG_KHONG_RA_125: 0
+    test_timeout_kills_tree <- HET_GIO_PHAI_LA_124: 0
+    test_timeout_with_write_error_keeps_124 <- HET_GIO_PHAI_LA_124: 0
+    test_timeout_kills_orphan_grandchild <- HET_GIO_PHAI_LA_124: 0
+    test_job_exception_keeps_timeout_and_stops_tree <- HET_GIO_PHAI_LA_124: 0
+    test_console_not_utf8_keeps_exit_code[3] <- SAI_MA_THOAT: 0
+    test_pipe_read_error_marks_125 <- LOI_DOC_PIPE_KHONG_RA_125: 0
+    test_fsync_error_marks_125 <- LOI_FSYNC_KHONG_RA_125: 0
+    test_close_error_has_marker <- LOI_DONG_KHONG_RA_125: 0
+    test_log_fault_in_real_process_no_traceback[dong] <- LOI_LOG_KHONG_RA_125: 0
+    test_write_error_midway_marks_125[0] <- LOI_GHI_KHONG_RA_125: 0
+    test_write_error_midway_marks_125[3] <- LOI_GHI_KHONG_RA_125: 0
+    test_background_child_holding_pipe_is_bounded <- PIPE_CHUA_DONG_KHONG_RA_125: 0
+M9 log bi doi 1 byte sau khi chay | DUNG KY VONG | 3 failed, 45 passed in 18.41s
+    test_log_bytes_identical_and_hash[0] <- LOG_KHAC_BYTE_GOC
+    test_log_bytes_identical_and_hash[3] <- LOG_KHAC_BYTE_GOC
+    test_slow_write_with_full_pipe_keeps_all_bytes <- LOG_THIEU_KHI_GHI_CHAM
+M10 duoi 0 lap output | DUNG KY VONG | 1 failed, 47 passed in 18.45s
+    test_unit_excerpt_rules <- DUOI_0_LAP_OUTPUT
+M11 cat tran mat duoi | DUNG KY VONG | 1 failed, 47 passed in 18.42s
+    test_unit_excerpt_rules <- MAT_DONG_CUOI
+M12 bo ghi nhan loi write | DUNG KY VONG | 3 failed, 45 passed in 18.39s
+    test_write_error_midway_marks_125[0] <- LOI_GHI_KHONG_RA_125: 0
+    test_write_error_midway_marks_125[3] <- LOI_GHI_KHONG_RA_125: 3
+    test_timeout_with_write_error_keeps_124 <- THIEU_LY_DO
+M13 bo vong lap ghi thieu | DUNG KY VONG | 1 failed, 47 passed in 18.41s
+    test_short_write_keeps_all_bytes <- WRAPPER_KHONG_GHI_LAP
+M14 bo han join | DUNG KY VONG | 1 failed, 47 passed in 32.49s
+    test_background_child_holding_pipe_is_bounded <- QUA_HAN_CHO_PIPE
+M15 ngung doc pipe sau loi ghi | DUNG KY VONG | 2 failed, 46 passed in 18.50s
+    test_write_error_midway_marks_125[0] <- LENH_CON_BI_CAT_NGANG
+    test_write_error_midway_marks_125[3] <- LENH_CON_BI_CAT_NGANG
+M16 loi ghi de len ma 124 | DUNG KY VONG | 1 failed, 47 passed in 18.47s
+    test_timeout_with_write_error_keeps_124 <- HET_GIO_PHAI_LA_124
+M17 bo bat loi dong log | DUNG KY VONG | 2 failed, 46 passed in 18.46s
+    test_close_error_has_marker <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_log_fault_in_real_process_no_traceback[dong] <- TRACEBACK_NGOAI_KIEM_SOAT
+M18 bo bat loi goi taskkill | DUNG KY VONG | 2 failed, 46 passed in 18.48s
+    test_unit_kill_tree_oserror_is_reported[khong_goi_duoc] <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_unit_kill_tree_oserror_is_reported[treo] <- TRACEBACK_NGOAI_KIEM_SOAT
+M19 bo bat loi tao log | DUNG KY VONG | 3 failed, 45 passed in 18.40s
+    test_unit_main_create_log_error_has_marker <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_log_fault_in_real_process_no_traceback[tao] <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_log_folder_unwritable <- TRACEBACK_NGOAI_KIEM_SOAT
+M20 sai so byte | DUNG KY VONG | 2 failed, 46 passed in 18.40s
+    test_log_bytes_identical_and_hash[0] <- SAI_SO_BYTE
+    test_log_bytes_identical_and_hash[3] <- SAI_SO_BYTE
+M21 sai sha256 | DUNG KY VONG | 2 failed, 46 passed in 18.41s
+    test_log_bytes_identical_and_hash[0] <- SAI_SHA256
+    test_log_bytes_identical_and_hash[3] <- SAI_SHA256
+M22 bo dau khi lenh da chay | DUNG KY VONG | 14 failed, 34 passed in 18.48s
+    test_not_found_marked_incomplete[khong_co] <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_not_found_marked_incomplete[thu_muc] <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_reader_thread_not_started_stops_tree <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_timeout_kills_tree <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_timeout_kills_orphan_grandchild <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_job_exception_keeps_timeout_and_stops_tree <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_pipe_read_error_marks_125 <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_fsync_error_marks_125 <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_timeout_with_write_error_keeps_124 <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_close_error_has_marker <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_log_fault_in_real_process_no_traceback[dong] <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_write_error_midway_marks_125[0] <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_write_error_midway_marks_125[3] <- THIEU_DAU_LOG_CHUA_DAY_DU
+    test_background_child_holding_pipe_is_bounded <- THIEU_DAU_LOG_CHUA_DAY_DU
+M23 pipe chua dong khong bi bao | DUNG KY VONG | 1 failed, 47 passed in 18.52s
+    test_background_child_holding_pipe_is_bounded <- PIPE_CHUA_DONG_KHONG_RA_125: 0
+M24 bo dat stdout UTF-8 | DUNG KY VONG | 3 failed, 45 passed in 18.32s
+    test_console_not_utf8_keeps_exit_code[0] <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_console_not_utf8_keeps_exit_code[3] <- TRACEBACK_NGOAI_KIEM_SOAT
+    test_unit_main_create_log_error_has_marker <- TRACEBACK_NGOAI_KIEM_SOAT
+M25 stdout UTF-8 nhung strict | DUNG KY VONG | 1 failed, 47 passed in 18.40s
+    test_unit_main_create_log_error_has_marker <- TRACEBACK_NGOAI_KIEM_SOAT
+M26 bo ghi nhan loi doc pipe | DUNG KY VONG | 1 failed, 47 passed in 18.46s
+    test_pipe_read_error_marks_125 <- LOI_DOC_PIPE_KHONG_RA_125: 0
+M27 bo fsync | DUNG KY VONG | 1 failed, 47 passed in 18.41s
+    test_fsync_error_marks_125 <- LOI_FSYNC_KHONG_RA_125: 0
+M28 nhan timeout bat ky | DUNG KY VONG | 1 failed, 47 passed in 18.52s
+    test_rejects_bad_timeout <- NHAN_TIMEOUT_SAI: inf
+M29 khong bao loi gan job | DUNG KY VONG | 1 failed, 47 passed in 18.56s
+    test_unit_job_failure_is_reported[gan] <- THIEU_LY_DO_JOB
+M30 khong bao loi dung job | DUNG KY VONG | 1 failed, 47 passed in 18.45s
+    test_unit_job_failure_is_reported[dung] <- THIEU_LY_DO_JOB
+M31 doi han pipe mac dinh | DUNG KY VONG | 1 failed, 47 passed in 17.50s
+    test_background_child_holding_pipe_is_bounded <- HAN_PIPE_KHAC_10_GIAY: 20
+M32 tao job chi bat OSError | DUNG KY VONG | 1 failed, 47 passed in 14.67s
+    test_job_exception_keeps_timeout_and_stops_tree <- TRACEBACK_NGOAI_KIEM_SOAT
+M33 dung job chi bat OSError | DUNG KY VONG | 1 failed, 47 passed in 18.52s
+    test_unit_stop_job_exception_is_reported <- TRACEBACK_NGOAI_KIEM_SOAT
+M34 khong khoi chay duoc tra 125 | DUNG KY VONG | 1 failed, 47 passed in 18.47s
+    test_not_found_marked_incomplete[thu_muc] <- SAI_MA_THOAT: 125
+M35 bo bat loi khoi dong luong | DUNG KY VONG | 1 failed, 47 passed in 17.42s
+    test_reader_thread_not_started_stops_tree <- TRACEBACK_NGOAI_KIEM_SOAT
+M36 thieu luong ma khong dung cay | DUNG KY VONG | 1 failed, 47 passed in 18.67s
+    test_reader_thread_not_started_stops_tree <- CHAU_CON_SONG_KHI_THIEU_LUONG
+M37 bo han cho taskkill | DUNG KY VONG | 2 failed, 46 passed in 18.68s
+    test_unit_kill_tree_oserror_is_reported[khong_goi_duoc] <- TASKKILL_KHONG_CO_HAN
+    test_unit_kill_tree_oserror_is_reported[treo] <- TASKKILL_KHONG_CO_HAN
+M38 khong bat taskkill treo | DUNG KY VONG | 1 failed, 47 passed in 18.59s
+    test_unit_kill_tree_oserror_is_reported[treo] <- TRACEBACK_NGOAI_KIEM_SOAT
+2 luong, 404 s
+DOI_CHUNG DAT (40 ca)
