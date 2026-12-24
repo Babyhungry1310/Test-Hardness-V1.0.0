@@ -13,7 +13,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
-- DEC-0092 | ACTIVE | CYC-09: ghi nhận TK-0093/0094, chuẩn bị PT-5 TK-0091; điều kiện 5 chưa đạt, chờ OWNER quyết định chứng cứ chạy bù
+- DEC-0092 | ACTIVE | CYC-09: ghi nhận TK-0093/0094 và chuẩn bị PT-5 TK-0091
 - DEC-0091 | ACTIVE | CYC-09: sửa thẻ TK-0094 trước Run (khai E20, nguyên nhân, nghiệm thu CI)
 - DEC-0090 | ACTIVE | CYC-09: thẻ TK-0094 sửa test_gate và thứ tự trước Run TK-0088
 - DEC-0089 | ACTIVE | CYC-09: thẻ TK-0088, gói TK0087 V2.6 và bốn ca nghiệm thu
