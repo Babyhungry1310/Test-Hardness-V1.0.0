@@ -56,6 +56,8 @@ class GateBase(unittest.TestCase):
         self.repo = Path(self.tmp.name) / "repo"
         self.repo.mkdir()
         self.git("init", "-q", "-b", "main")
+        self.git("config", "user.name", AGENT)
+        self.git("config", "user.email", AGENT)
         self.write("tools/scan.py", FAKE_SCAN)
         self.write("tools/check_a.py", CHECK_A)
         self.write("06_sources/SRC-0003_kaizen-chi-tiet-dot1.md", SRC)
