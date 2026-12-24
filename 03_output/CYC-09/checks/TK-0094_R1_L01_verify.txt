@@ -1,0 +1,35 @@
+base: c8162a7574a31043a08be6a8516511c0798c0fc9
+tested: 72c8185f2011ce63ca263df8dbaff73e72d099f7
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_gate.py::TestTaskCard
+exit: 0
+collected: 5
+FAILED none
+---
+.....                                                             [100%]
+5 passed, 7 subtests passed in 11.67s
+Verify: 2026-12-24 15:43:11 +0700 -> 2026-12-24 15:43:24 +0700.
+Moi truong: win32; python 3.14.5; pytest 9.1.1; git version 2.56.1.windows.2; sh trong PATH.
+Doi chung: bo GIT_AUTHOR_*, GIT_COMMITTER_*, EMAIL; GIT_CONFIG_GLOBAL tro tep rong; GIT_CONFIG_NOSYSTEM=1; GIT_CONFIG_COUNT=1; GIT_CONFIG_KEY_0=user.useConfigOnly; GIT_CONFIG_VALUE_0=true. Verify, doi chung va gate cuoi dat GIT_TEMPLATE_DIR=<thu muc tam> gom info/exclude va config core.autocrlf=true; ba loai luot nay cung them /cmd vao dau PATH. Chi chep dong SUBFAILED/FAILED (bo ly do sau ' - ') va dong tong; khong tinh la loop.
+Doi chung base (tested c8162a7574a31043a08be6a8516511c0798c0fc9), python -X utf8 -m pytest -q -rf tools/tests/test_gate.py::TestTaskCard, exit 1, 2026-12-24 15:30:20 +0700 -> 2026-12-24 15:30:30 +0700:
+SUBFAILED(case='broken') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(case='missing_verify') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(case='wrong_id') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(case='missing_scope') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(source='tasks') tools/tests/test_gate.py::TestTaskCard::test_task_card_tasks_dir_wins_over_src
+5 failed, 5 passed, 2 subtests passed in 8.65s
+Doi chung base (tested c8162a7574a31043a08be6a8516511c0798c0fc9), python -X utf8 -m pytest -q -rf tools/tests, exit 1, 2026-12-24 15:30:30 +0700 -> 2026-12-24 15:43:08 +0700:
+SUBFAILED(case='broken') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(case='missing_verify') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(case='wrong_id') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(case='missing_scope') tools/tests/test_gate.py::TestTaskCard::test_task_card_duplicate_exit2
+SUBFAILED(source='tasks') tools/tests/test_gate.py::TestTaskCard::test_task_card_tasks_dir_wins_over_src
+5 failed, 693 passed, 2 skipped, 9 subtests passed in 757.44s (0:12:37)
+Doi chung head (tested 72c8185f2011ce63ca263df8dbaff73e72d099f7), python -X utf8 -m pytest -q -rf tools/tests/test_gate.py::TestTaskCard, exit 0, 2026-12-24 15:43:24 +0700 -> 2026-12-24 15:43:36 +0700:
+5 passed, 7 subtests passed in 11.47s
+Doi chung head (tested 72c8185f2011ce63ca263df8dbaff73e72d099f7), python -X utf8 -m pytest -q -rf tools/tests, exit 0, 2026-12-24 15:43:36 +0700 -> 2026-12-24 15:56:37 +0700:
+693 passed, 2 skipped, 14 subtests passed in 779.62s (0:12:59)
+Diff cua Worker sha256 e46f15fa6b5f476aa809be58a3d46f5f63533d6da12913d784c0b98d8a7dd8f4; script sinh ho so do phien LEAD cloud cung cap.
+Strict tren snapshot cach ly (cha c8162a7574a31043a08be6a8516511c0798c0fc9, cay 6d1e1575be4cd06f8f0a635f4acdb80945b166bd), 2026-12-24 15:56:37 +0700 -> 2026-12-24 15:56:47 +0700: python -X utf8 tools/validate.py --base c8162a7574a31043a08be6a8516511c0798c0fc9 --branch task/TK-0094-R1 --strict --drift --open-lead 0 --json; exit 0; {"status": "PASS", "c9": "PASS", "issues": []}
+N=0 do LEAD xac minh luc 2026-12-24 11:47 +0700; nguon: LEAD Sonnet cloud xem trang PR cong khai cua repo, Open 0.
+Gate so bo tren commit tam bfe05dfc9f1fb5fdf0f04abfb88335724c769eae, khong --agent, khong --run-verify, khong --run-tools-tests: GATE TK-0094 c8162a7574a3..bfe05dfc9f1f: ĐẠT · FAIL: - · WARN: G11; exit 0; G10 PASS. Commit tam chi khac HEAD cuoi o dong nay va dong sau.
+Gate day du tren HEAD cuoi chay sau khi tep nay dong bang; ket qua nam o than PR.
