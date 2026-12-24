@@ -2,9 +2,10 @@
 schema: 1
 id: PLAN
 date: 2026-11-12
-based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090]
+based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092]
 ---
 ## Status (newest first)
+- 2026-12-24 | ACTIVE | version: 17
 - 2026-12-23 | ACTIVE | version: 16
 - 2026-12-23 | ACTIVE | version: 15
 - 2026-12-22 | ACTIVE | version: 14
@@ -96,10 +97,9 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_08_BATCHES -->
 <!-- ANCHOR: CYC_09 -->
 ## CYC-09
-- Đã DONE (DEC-0082 Đ9): TK-0089, TK-0092, TK-0090. Mô tả thẻ: `git show 86b5c8e:01_plan/PLAN.md`
-- TK-0093 | Lượt-4: CI chạy tools/tests khi PR chạm tools/ hoặc catalog, và trên main (PT-3 phần 1, DEC-0088; TK-0088 lập lịch ở PR thẻ sau, trước Run TK-0093) | depends: TK-0090 | assignee: W1
-- TK-0094 | Lượt-4b: sửa TestTaskCard trong tools/tests/test_gate.py để tools-tests xanh trên runner (DEC-0090) | depends: TK-0093 | assignee: W1
+- Đã DONE (DEC-0082 Đ9, DEC-0092): TK-0089, TK-0092, TK-0090, TK-0093 (PR #257), TK-0094 (PR #260). Mô tả thẻ gốc: `git show e2cf6a2:01_plan/PLAN.md`
 - TK-0088 | Lượt-5: luu_output ghi log hỏng giữa chừng thì mã 125 kèm dấu chưa đủ (PT-3 phần 2, DEC-0089; Go cần TK-0094 DONE, DEC-0090) | depends: TK-0093, TK-0094 | assignee: W1
+- TK-0091 | Lượt-6: batch_check báo WAIT_EXTRA cho thẻ thiếu lịch và được validate gọi (PT-5, SRC-0010 §5.2; Go cần thẻ CYC-09 khác chưa xong, DEC-0092) | depends: TK-0088 | assignee: W1
 <!-- END: CYC_09 -->
 <!-- ANCHOR: CYC_09_BATCHES -->
 ## CYC-09 batches
@@ -109,6 +109,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - B4 | tasks: TK-0093 | after: B3
 - B5 | tasks: TK-0088 | after: B6
 - B6 | tasks: TK-0094 | after: B4
+- B7 | tasks: TK-0091 | after: B5
 <!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
