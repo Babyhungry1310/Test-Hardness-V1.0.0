@@ -28,7 +28,6 @@ PROFILE: SHORT
 - Run kế: TK-0088 sau khi TK-0094 DONE đã merge, TK-0091 ASSIGNED đã merge, và gói đạt Linux + Windows (DEC-0089, DEC-0090). TK-0091 chưa được Go; PR này chỉ lập thẻ/lịch. Điều kiện 5 chưa đạt: 4 ca TK-0093 chưa chạy trước merge; OWNER chưa cung cấp bảng chạy bù/chưa quyết định chấp nhận.
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4 (DEC sau K4) chưa lập. `.github/` là 🔒.
 - Không đổi cài đặt GitHub trước khi TK-0090 merge và DEC sau K4 được OWNER phê duyệt (DEC-0082 B9).
-- Tới khi TK-0093 xong: PR chạm `tools/` hoặc `MODEL_CATALOG.md`, kể cả `lead/`, chạy gate `--run-tools-tests`; Windows thêm `--timeout 1800` (DEC-0072 B3).
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).
 - Còn mở: đồng bộ X1, X2 của RVW-CYC-08 (hoãn); điều tra điểm dừng 15% (đề xuất Đợt 3). F01: commit `61a3281`, quyền/hook/động cơ/mức ảnh hưởng chưa rõ; chưa tự chấm điều kiện 8. Hook pre-push giữ baseline (DEC-0061); O3.4 vẫn tắt (DEC-0055). Gate: `tools/gate.py` v5 từ origin/main; WORKER chạy `run_checks.py` trước khi đẩy.
 ### 5. Never do
