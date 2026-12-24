@@ -69,3 +69,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+# ca 1: thay doi hop le de thu CI
