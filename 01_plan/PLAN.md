@@ -2,9 +2,10 @@
 schema: 1
 id: PLAN
 date: 2026-11-12
-based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092]
+based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092, DEC-0093]
 ---
 ## Status (newest first)
+- 2026-12-24 | ACTIVE | version: 18
 - 2026-12-24 | ACTIVE | version: 17
 - 2026-12-23 | ACTIVE | version: 16
 - 2026-12-23 | ACTIVE | version: 15
@@ -30,8 +31,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_01 -->
 <!-- ANCHOR: CYC_02 -->
 ## CYC-02
-- TK-0003 | Xuất handout Markdown từ ngân hàng câu hỏi | depends: TK-0001, TK-0002 | assignee: W1
-- TK-0005 | Handout kết thúc bằng đúng một LF và ghi file với newline LF | depends: TK-0003 | assignee: W1
+- Đã đóng (`04_control/gates/CYC-02_PASS.md`): TK-0003, TK-0005. Mô tả thẻ: `git show dd86f9e:01_plan/PLAN.md` (DEC-0093#CONSEQUENCES)
 <!-- END: CYC_02 -->
 <!-- ANCHOR: CYC_03 -->
 ## CYC-03
@@ -85,9 +85,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_07_BATCHES -->
 <!-- ANCHOR: CYC_08 -->
 ## CYC-08
-- TK-0036 | Copy H0–H4 DỰ THẢO vào 05_memory/upstream/ | depends: none | assignee: W1
-- TK-0037 | Tạo DSC E1–E26, DEC-0031 Kaizen, cập nhật STATE và RSK-0004 theo E14=tách | depends: TK-0036 | assignee: W1
-- TK-0038 | Đóng băng đặc tả 3 phiên chuẩn + chỉ số CS1–CS4 | depends: TK-0037 | assignee: W1
+- Đã đóng (`04_control/gates/CYC-08_PASS.md`): TK-0036, TK-0037, TK-0038. Mô tả thẻ: `git show dd86f9e:01_plan/PLAN.md` (DEC-0093#CONSEQUENCES)
 <!-- END: CYC_08 -->
 <!-- ANCHOR: CYC_08_BATCHES -->
 ## CYC-08 batches
@@ -100,6 +98,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - Đã DONE (DEC-0082 Đ9, DEC-0092): TK-0089, TK-0092, TK-0090, TK-0093 (PR #257), TK-0094 (PR #260). Mô tả thẻ gốc: `git show e2cf6a2:01_plan/PLAN.md`
 - TK-0088 | Lượt-5: luu_output ghi log hỏng giữa chừng thì mã 125 kèm dấu chưa đủ (PT-3 phần 2, DEC-0089; Go cần TK-0094 DONE, DEC-0090) | depends: TK-0093, TK-0094 | assignee: W1
 - TK-0091 | Lượt-6: batch_check báo WAIT_EXTRA cho thẻ thiếu lịch và được validate gọi (PT-5, SRC-0010 §5.2; Go cần thẻ CYC-09 khác chưa xong, DEC-0092) | depends: TK-0088 | assignee: W1
+- TK-0095 | Sau cổng giữa kỳ: github_audit dòng 3 theo thiết kế hai ruleset (DEC-0093) | depends: TK-0091 | assignee: W1
 <!-- END: CYC_09 -->
 <!-- ANCHOR: CYC_09_BATCHES -->
 ## CYC-09 batches
@@ -110,6 +109,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - B5 | tasks: TK-0088 | after: B6
 - B6 | tasks: TK-0094 | after: B4
 - B7 | tasks: TK-0091 | after: B5
+- B8 | tasks: TK-0095 | after: B7
 <!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
