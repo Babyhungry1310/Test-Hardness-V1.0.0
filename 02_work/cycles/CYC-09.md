@@ -20,4 +20,7 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0090 | run: R2 | outcome: DONE | PR #255 MERGED @ 2c84e4d | bằng chứng: TK-0090_R2_L02_verify.txt
 - TK-0088 | run: none | outcome: ASSIGNED
 - TK-0094 | run: none | outcome: ASSIGNED
+- TK-0093 | run: R1 | outcome: DONE | PR #257 MERGED @ a2c2182 | 4 ca CI trước merge chưa chạy; `test` trên merge SHA đỏ (5 failed, 693 passed, 2 skipped, 9 subtests) | DEC-0092
+- TK-0094 | run: R1 | outcome: DONE | PR #260 MERGED @ e2cf6a2 | `test` trên merge SHA xanh; Run khai GIT_TEMPLATE_DIR tạm và /cmd | DEC-0092
+- TK-0091 | run: none | outcome: ASSIGNED
 <!-- END: TASKS -->
