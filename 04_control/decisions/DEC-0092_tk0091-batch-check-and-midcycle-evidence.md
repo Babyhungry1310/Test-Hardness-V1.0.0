@@ -21,7 +21,7 @@ keywords: [cyc-09, tk-0091, batch-check, tk-0093, tk-0094, midcycle-gate]
 - PR #260 merged at `2026-12-24T11:09:58Z`, squash merge SHA `e2cf6a2e090497bf5e28e6148273b3d804dea289` (M). Its `test` job on M succeeded (run [51572483444](https://github.com/Babyhungry1310/Test-Hardness-V1.0.0/actions/runs/51572483444), job [159394317835](https://github.com/Babyhungry1310/Test-Hardness-V1.0.0/actions/runs/51572483444/job/159394317835)): `693 passed, 2 skipped, 14 subtests passed in 637.10s`. The `test` job on `a2c2182` was red; this record does not call it green.
 - PR #257 records Linux simulations of the four cases as not substituting for GitHub CI. Its current body and comments do not contain an OWNER backfill-results table.
 - TK-0093 R1 strict before commit ran on the worktree, not an isolated snapshot. DEC-0090#RATIONALE item 6 assigned recording this deviation in CYC-09 and carrying the four-case backfill table in the PR for TK-0091.
-- For DEC-0082#ACCEPTANCE condition 4, PR #260 head `854e10d99a3fb5b1bf91318a5e681a1fe1e7f261` is not an ancestor of `origin/main` (`git merge-base --is-ancestor` exit 1) because #260 was squash-merged. M's tree is `a3336af36ec119623b0a64f675d4618139f4b4f4`. This records the ancestry and tree facts without claiming when the tree comparison occurred relative to backfill runs.
+- Ancestry record for TK-0094: PR #260 head `854e10d99a3fb5b1bf91318a5e681a1fe1e7f261` is not an ancestor of `origin/main` (`git merge-base --is-ancestor` exit 1) because #260 was squash-merged. M's tree is `a3336af36ec119623b0a64f675d4618139f4b4f4`. This records the ancestry and tree facts without claiming when the tree comparison occurred relative to backfill runs.
 - Four post-merge backfill cases ran against base M. PRs #261–#264 were all closed without merge; in each run, head equaled checkout SHA:
 
 | Case | PR / run | Base M; head = checkout | `verify` / `tools-tests` | Expected red nodes | Exact pytest summary | Run updated UTC | Result |
@@ -43,9 +43,10 @@ keywords: [cyc-09, tk-0091, batch-check, tk-0093, tk-0094, midcycle-gate]
 ## Decision and rationale
 1. Record TK-0093 R1 as DONE at PR #257 and TK-0094 R1 as DONE at PR #260 in `CYC-09.md`, including the missed pre-merge cases, the failed job at `a2c2182`, the green job at `e2cf6a2`, and TK-0094's documented environment additions.
 2. Keep DEC-0082#ACCEPTANCE condition 5 verbatim and record that it was unmet as written when PR #257 merged: the four cases had not run before merge, and the `test` job on `a2c2182` was red.
-3. Add TK-0091 to PLAN version 17 as B7 after B5/TK-0088, matching DEC-0082#RATIONALE and SRC-0010 §4.2. Create the task to make `batch_check` report `WAIT_EXTRA` for an unscheduled task card and make `validate` call it.
+3. Add TK-0091 to PLAN version 17 as B7 after B5/TK-0088, matching DEC-0082#RATIONALE and SRC-0010 §4.2. Create the task to make `batch_check` report `WAIT_EXTRA` for an unscheduled task card and make `validate` call it. The check covers only cycles that have a `CYC_nn_BATCHES` anchor and no `04_control/gates/CYC-nn_PASS.md`; closed CYC-03 (2 cards) and CYC-08 (10 cards) have unscheduled cards and are not rescheduled.
 4. Per DEC-0090#RATIONALE item 6, this PR records the TK-0093 strict-on-worktree deviation and the four-case backfill table. Apply OWNER's option A: accept the results on M and the green `test` job on M as substitute evidence for TK-0093 only. This does not claim that the cases ran before PR #257 merged or that the job on `a2c2182` was green.
 5. The acceptance is limited to TK-0093 R1, creates no precedent, changes no text in DEC-0082, and does not waive or alter any other acceptance condition.
+6. TK-0091 is currently the last CYC-09 card. Once TK-0088 and TK-0091 are both DONE, `drift_check` returns `C6_UNKNOWN` and strict fails. Therefore `Go` for TK-0091 R1 also requires another real CYC-09 card on `main`, not DONE or CANCELLED, with its task file, PLAN line and batch line. LEAD adds it in a separate `lead/` PR. This does not relax strict or any gate.
 <!-- END: RATIONALE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
