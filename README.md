@@ -54,3 +54,5 @@ Mỗi thư mục `00`–`06` có một `README.md` nêu chứa gì, ai được 
 - Kịch bản chạy thử cho OWNER: [`harness/templates/examples/DRY_RUN.md`](harness/templates/examples/DRY_RUN.md)
 - Danh mục script và đề xuất việc viết code: [`harness/tools/README.md`](harness/tools/README.md) · [`harness/tools/BUILD_TASKS.md`](harness/tools/BUILD_TASKS.md)
 - Phần mở rộng: [`harness/extensions/README.md`](harness/extensions/README.md)
+
+Ca 4: dong van ban de thu CI.
