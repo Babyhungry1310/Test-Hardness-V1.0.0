@@ -2,7 +2,7 @@ PHASE: EXECUTE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-23, main @ a2c2182)
+## Handover board (updated: 2026-12-23, main @ cc95a63)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
@@ -13,6 +13,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0091 | ACTIVE | CYC-09: sửa thẻ TK-0094 trước Run (khai E20, nguyên nhân, nghiệm thu CI)
 - DEC-0090 | ACTIVE | CYC-09: thẻ TK-0094 sửa test_gate và thứ tự trước Run TK-0088
 - DEC-0089 | ACTIVE | CYC-09: thẻ TK-0088, gói TK0087 V2.6 và bốn ca nghiệm thu
 - DEC-0088 | ACTIVE | CYC-09: cập nhật PLAN, tách PT-3 và phạm vi workflow của TK-0093
@@ -21,7 +22,6 @@ PROFILE: SHORT
 - DEC-0085 | ACTIVE | Xử lý TK-0092 R1 BLOCKED và kiểm soát R2
 - DEC-0083 | ACTIVE | Sau TK-0089 R1 BLOCKED: ngoại lệ --scope cho TK-0089 R2, gia hạn ngoại lệ, sửa thẻ TK-0089 và TK-0092
 - DEC-0082 | ACTIVE | Mở CYC-09 (Kaizen Đợt 2) theo phương án A+ của SRC-0010: thứ tự, ngoại lệ gate, chạy lại, cổng giữa kỳ, N/T/M
-- DEC-0081 | ACTIVE | Ghi nhận đóng CYC-08: thẻ cycle/CYC-08 và Q7 CONDITIONAL
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ là neo ACCEPTANCE của DEC-0082. Một Run mở tại một thời điểm tới cổng; WORKER mạnh; OWNER đọc 100%; reviewer ở phiên độc lập, không tạo phần được kiểm.
