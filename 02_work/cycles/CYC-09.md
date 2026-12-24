@@ -23,4 +23,5 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0093 | run: R1 | outcome: DONE | PR #257 MERGED @ a2c2182 | 4 ca CI trước merge chưa chạy; strict trước commit chạy trên worktree, không phải snapshot cách ly; `test` trên merge SHA đỏ (5 failed, 693 passed, 2 skipped, 9 subtests); backfill #261–#264 được OWNER chấp nhận thay thế chỉ cho TK-0093 | DEC-0092
 - TK-0094 | run: R1 | outcome: DONE | PR #260 MERGED @ e2cf6a2 | `test` trên merge SHA xanh; Run khai GIT_TEMPLATE_DIR tạm và /cmd | DEC-0092
 - TK-0091 | run: none | outcome: ASSIGNED
+- TK-0095 | run: none | outcome: ASSIGNED
 <!-- END: TASKS -->
