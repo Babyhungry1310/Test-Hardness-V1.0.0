@@ -24,7 +24,7 @@ def classify(name):
     if not isinstance(name, str) or name == "" or name != name.strip() or "\\" in name:
         return "unknown"
     if name == "main":
-        return "main"
+        return "unknown"
     if TASK.fullmatch(name):
         return "task"
     if LEAD.fullmatch(name):
