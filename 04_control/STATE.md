@@ -22,12 +22,10 @@ PROFILE: SHORT
 - DEC-0086 | ACTIVE | Model metadata and independent review: scoped CYC-09 amendments
 - DEC-0085 | ACTIVE | Xử lý TK-0092 R1 BLOCKED và kiểm soát R2
 - DEC-0083 | ACTIVE | Sau TK-0089 R1 BLOCKED: ngoại lệ --scope cho TK-0089 R2, gia hạn ngoại lệ, sửa thẻ TK-0089 và TK-0092
-- DEC-0082 | ACTIVE | Mở CYC-09 (Kaizen Đợt 2) theo phương án A+ của SRC-0010
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ theo DEC-0082#ACCEPTANCE. Một Run mở tại một thời điểm tới cổng; OWNER đọc 100%; reviewer ở phiên độc lập.
-- Run kế: TK-0088 sau khi TK-0094 DONE đã merge, TK-0091 ASSIGNED đã merge, và gói đạt Linux + Windows (DEC-0089, DEC-0090). TK-0091 chưa được Go; PR này chỉ lập thẻ/lịch.
-- Điều kiện 5 của cổng giữa kỳ chưa đạt theo nguyên văn: 4 ca TK-0093 chưa chạy trước merge; OWNER chưa cung cấp bảng chạy bù/chưa quyết định chấp nhận.
+- Run kế: TK-0088 sau khi TK-0094 DONE đã merge, TK-0091 ASSIGNED đã merge, và gói đạt Linux + Windows (DEC-0089, DEC-0090). TK-0091 chưa được Go; PR này chỉ lập thẻ/lịch. Điều kiện 5 chưa đạt: 4 ca TK-0093 chưa chạy trước merge; OWNER chưa cung cấp bảng chạy bù/chưa quyết định chấp nhận.
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4 (DEC sau K4) chưa lập. `.github/` là 🔒.
 - Không đổi cài đặt GitHub trước khi TK-0090 merge và DEC sau K4 được OWNER phê duyệt (DEC-0082 B9).
 - Tới khi TK-0093 xong: PR chạm `tools/` hoặc `MODEL_CATALOG.md`, kể cả `lead/`, chạy gate `--run-tools-tests`; Windows thêm `--timeout 1800` (DEC-0072 B3).
@@ -37,4 +35,5 @@ PROFILE: SHORT
 - Không xuất PDF.
 - Không dùng tên học viên thật trong dữ liệu thử.
 - Không sửa `harness/` trong các chu kỳ thử khung; không chọn phương án của RFC-0001.
-- Không sửa sản phẩm và bằng chứng của CYC-01, CYC-02; không tuyên bố `scan` chặn được mọi prompt injection.
+- Không sửa sản phẩm và bằng chứng của CYC-01, CYC-02.
+- Không tuyên bố `scan` chặn được mọi prompt injection.
