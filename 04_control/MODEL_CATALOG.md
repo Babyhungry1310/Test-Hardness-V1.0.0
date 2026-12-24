@@ -61,7 +61,7 @@ models:
     capability_source: none
     price_source: none
     availability: confirmed
-    availability_evidence: 02_work/runs/TK-0001_R1_BLOCKED.md
+    availability_evidence: 02_work/runs/TK-0001_R1_KHONG_CO.md
     updated: "2026-11-14"
   - code: "gemini-3.8-flash-n"
     provider: unverified
