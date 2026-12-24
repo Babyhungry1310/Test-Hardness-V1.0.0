@@ -47,3 +47,10 @@ LEAD chép từ ba tệp OWNER xuất và gửi trong phiên; `Protect-Main` là
 ## 5. Còn thiếu
 
 OWNER merge PR chứa tệp này bằng cấu hình mới. Merge được thì phép kiểm đạt; kết quả ghi ở PR `lead/` sau. Nếu bị chặn: ghi nguyên văn thông báo, không nới quyền khi chưa có quyết định.
+
+## 6. Kết quả phép thử và đóng RSK-0004 (ghi thêm sau PR #267)
+
+- PR #267 (head `git:3b191387faf7e172fbcc6ece038df885e01260c5`) do `Babyhungry1310` merge lúc 2026-12-24T15:52:50Z, `main` = `git:bc1fabe5f8d1eafe79934d0a8b9f5114d7bf29bf` (GET `pulls/267`). Phép kiểm ở mục 5 **đạt**; kết luận ở đầu tệp và mục 5 được thay bằng mục này.
+- Trước khi merge, GET bằng tài khoản tác tử báo `mergeStateStatus: BLOCKED` dù 4/4 kiểm đạt. Tác tử không thử merge.
+- OWNER quyết đóng RSK-0004 ngày 2026-12-24.
+- Rủi ro quay lại nếu thông tin đăng nhập hoặc phiên trình duyệt của OWNER xuất hiện lại trên máy chạy tác tử, có thêm máy chạy tác tử chưa kiểm, hoặc ruleset bị nới. Khi đó mở RSK mới.
