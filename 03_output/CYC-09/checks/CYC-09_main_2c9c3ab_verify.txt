@@ -1,0 +1,6 @@
+command: python -m pytest -q --tb=line (verify_default)
+commit: 2c9c3ab98dd1510f9e3c43b1c4f404dbb04e91ea
+run: 2026-12-26, máy LEAD, sau merge PR #286
+exit: 0
+
+23 passed in 4.82s

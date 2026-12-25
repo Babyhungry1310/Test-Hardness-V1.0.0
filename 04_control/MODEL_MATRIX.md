@@ -32,6 +32,7 @@ roles:
 ---
 <!-- ANCHOR: ASSIGNMENTS -->
 ## Assignments
+- CYC-09 | REVIEWER | assigned | requested: claude-opus-5-6 | actual: pending | record: RVW-CYC-09 | match: pending | route: tác tử con của phiên LEAD | basis: OWNER giao Opus review (2026-12-25); cùng model với WORKER của TK-0088, 0091, 0095, 0096, 0097, 0099 và cùng dòng Claude với Worker ba thẻ K5; Worker TK-0092, 0093, 0094 ghi UNKNOWN; chỉ ghi nhận (MODEL_POLICY mục 4, RSK-0006); phiên độc lập
 - CYC-03 | WORKER | requested: gpt-6.1-sol | actual: gpt-6.1-sol | record: TK-0018 R1 | match: yes | route: cx/gpt-6.1-sol | basis: OWNER selects GPT; confirmed tools; B2 zero-overlap; quota unverified
 - CYC-03 | WORKER | requested: gpt-6.1-sol | actual: gpt-6.1-sol | record: TK-0027 R1 | match: yes | route: cx/gpt-6.1-sol | basis: OWNER selects GPT; confirmed tools; B2 zero-overlap; quota unverified
 - CYC-03 | WORKER | requested: grok-4.7 | actual: pending | record: 02_work/runs/TK-0030_R1_DONE.md | match: pending | route: xai/grok-4.7 | basis: actual chưa được kiểm độc lập
