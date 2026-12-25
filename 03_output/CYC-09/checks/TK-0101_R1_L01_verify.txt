@@ -1,0 +1,11 @@
+base: ac7e4e5ad70ec422650e07a68bd73e99df12bc6e
+tested: cd8d833357f0c0cd808ffe076b66942b7634722e (tree fed6f76217aed55a3105400a0c6fc2d309d835a4)
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_usage_9router.py
+exit: 0
+collected: 4
+FAILED none
+---
+....                                                                     [100%]
+4 passed in 4.85s
+Env: win32; Git Bash; Python 3.14.5; COLUMNS not set.
+Verify: 2026-12-25 23:19:54 +0700 -> 2026-12-25 23:20:01 +0700.

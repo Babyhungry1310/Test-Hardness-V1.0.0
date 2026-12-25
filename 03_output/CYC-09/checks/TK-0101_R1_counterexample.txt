@@ -1,0 +1,226 @@
+base: ac7e4e5ad70ec422650e07a68bd73e99df12bc6e
+tested: cd8d833357f0c0cd808ffe076b66942b7634722e (commit TK-0101 R1 code, tree fed6f76217aed55a3105400a0c6fc2d309d835a4)
+cmd: COLUMNS=300 python -X utf8 -m pytest -q -rf tools/tests/test_usage_9router.py
+state: unchanged tool at ac7e4e5ad70ec422650e07a68bd73e99df12bc6e (before the fix)
+exit: 1
+collected: 4
+FAILED 3 (tokens_not_object)
+---
+FFF.                                                                                                                                                                                                                                                                                                 [100%]
+================================================================================================================================================ FAILURES =================================================================================================================================================
+______________________________________________________________________________________________________________________________ test_tokens_not_object_counts_as_empty[null] _______________________________________________________________________________________________________________________________
+
+path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_0/data.sqlite'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC4606E0>
+
+    def read(path, capsys):
+        try:
+>           code = main(["--db", str(path), *WINDOW])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools\tests\test_usage_9router.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\usage_9router.py:121: in main
+    rows = load_rows(args.db, parse_time(args.start), parse_time(args.end), args.model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_0/data.sqlite'), start = datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc), end = datetime.datetime(2026, 1, 2, 1, 0, tzinfo=datetime.timezone.utc), model = None
+
+    def load_rows(db: Path, start: datetime, end: datetime, model: str | None) -> list[dict]:
+        if not db.is_file():
+            raise FileNotFoundError(f"không thấy DB 9Router: {db}")
+        uri = f"file:{db.as_posix()}?mode=ro"
+        con = sqlite3.connect(uri, uri=True)
+        try:
+            cols = {r[1] for r in con.execute("PRAGMA table_info(usageHistory)")}
+            if not cols:
+                raise RuntimeError("DB không có bảng usageHistory (phiên bản 9Router cũ dùng usage.json?)")
+            rows = con.execute(
+                "SELECT timestamp, provider, model, promptTokens, completionTokens, tokens, status, endpoint "
+                "FROM usageHistory WHERE timestamp >= ? AND timestamp <= ? ORDER BY timestamp",
+                (start.strftime("%Y-%m-%dT%H:%M:%S.000Z"), end.strftime("%Y-%m-%dT%H:%M:%S.999Z")),
+            ).fetchall()
+        finally:
+            con.close()
+        out = []
+        for ts, provider, mdl, p_tok, c_tok, tokens_json, status, endpoint in rows:
+            if model and model.lower() not in (mdl or "").lower():
+                continue
+            try:
+                tok = json.loads(tokens_json or "{}")
+            except json.JSONDecodeError:
+                tok = {}
+>           cached = tok.get("cached_tokens") or tok.get("cache_read_input_tokens") or 0
+                     ^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'get'
+
+tools\usage_9router.py:73: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_0'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC4606E0>, value = 'null'
+
+    @pytest.mark.parametrize("value", ["null", "[]", "5"], ids=["null", "list", "number"])
+    def test_tokens_not_object_counts_as_empty(tmp_path, capsys, value):
+>       code, rows = read(database(tmp_path, '{"cached_tokens": 4}', value), capsys)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools\tests\test_usage_9router.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_0/data.sqlite'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC4606E0>
+
+    def read(path, capsys):
+        try:
+            code = main(["--db", str(path), *WINDOW])
+        except AttributeError as exc:
+>           pytest.fail(f"tokens_not_object: {exc}")
+E           Failed: tokens_not_object: 'NoneType' object has no attribute 'get'
+
+tools\tests\test_usage_9router.py:28: Failed
+______________________________________________________________________________________________________________________________ test_tokens_not_object_counts_as_empty[list] _______________________________________________________________________________________________________________________________
+
+path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_1/data.sqlite'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC528190>
+
+    def read(path, capsys):
+        try:
+>           code = main(["--db", str(path), *WINDOW])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools\tests\test_usage_9router.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\usage_9router.py:121: in main
+    rows = load_rows(args.db, parse_time(args.start), parse_time(args.end), args.model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_1/data.sqlite'), start = datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc), end = datetime.datetime(2026, 1, 2, 1, 0, tzinfo=datetime.timezone.utc), model = None
+
+    def load_rows(db: Path, start: datetime, end: datetime, model: str | None) -> list[dict]:
+        if not db.is_file():
+            raise FileNotFoundError(f"không thấy DB 9Router: {db}")
+        uri = f"file:{db.as_posix()}?mode=ro"
+        con = sqlite3.connect(uri, uri=True)
+        try:
+            cols = {r[1] for r in con.execute("PRAGMA table_info(usageHistory)")}
+            if not cols:
+                raise RuntimeError("DB không có bảng usageHistory (phiên bản 9Router cũ dùng usage.json?)")
+            rows = con.execute(
+                "SELECT timestamp, provider, model, promptTokens, completionTokens, tokens, status, endpoint "
+                "FROM usageHistory WHERE timestamp >= ? AND timestamp <= ? ORDER BY timestamp",
+                (start.strftime("%Y-%m-%dT%H:%M:%S.000Z"), end.strftime("%Y-%m-%dT%H:%M:%S.999Z")),
+            ).fetchall()
+        finally:
+            con.close()
+        out = []
+        for ts, provider, mdl, p_tok, c_tok, tokens_json, status, endpoint in rows:
+            if model and model.lower() not in (mdl or "").lower():
+                continue
+            try:
+                tok = json.loads(tokens_json or "{}")
+            except json.JSONDecodeError:
+                tok = {}
+>           cached = tok.get("cached_tokens") or tok.get("cache_read_input_tokens") or 0
+                     ^^^^^^^
+E           AttributeError: 'list' object has no attribute 'get'
+
+tools\usage_9router.py:73: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_1'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC528190>, value = '[]'
+
+    @pytest.mark.parametrize("value", ["null", "[]", "5"], ids=["null", "list", "number"])
+    def test_tokens_not_object_counts_as_empty(tmp_path, capsys, value):
+>       code, rows = read(database(tmp_path, '{"cached_tokens": 4}', value), capsys)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools\tests\test_usage_9router.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_1/data.sqlite'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC528190>
+
+    def read(path, capsys):
+        try:
+            code = main(["--db", str(path), *WINDOW])
+        except AttributeError as exc:
+>           pytest.fail(f"tokens_not_object: {exc}")
+E           Failed: tokens_not_object: 'list' object has no attribute 'get'
+
+tools\tests\test_usage_9router.py:28: Failed
+_____________________________________________________________________________________________________________________________ test_tokens_not_object_counts_as_empty[number] ______________________________________________________________________________________________________________________________
+
+path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_2/data.sqlite'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC528CD0>
+
+    def read(path, capsys):
+        try:
+>           code = main(["--db", str(path), *WINDOW])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools\tests\test_usage_9router.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\usage_9router.py:121: in main
+    rows = load_rows(args.db, parse_time(args.start), parse_time(args.end), args.model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+db = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_2/data.sqlite'), start = datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc), end = datetime.datetime(2026, 1, 2, 1, 0, tzinfo=datetime.timezone.utc), model = None
+
+    def load_rows(db: Path, start: datetime, end: datetime, model: str | None) -> list[dict]:
+        if not db.is_file():
+            raise FileNotFoundError(f"không thấy DB 9Router: {db}")
+        uri = f"file:{db.as_posix()}?mode=ro"
+        con = sqlite3.connect(uri, uri=True)
+        try:
+            cols = {r[1] for r in con.execute("PRAGMA table_info(usageHistory)")}
+            if not cols:
+                raise RuntimeError("DB không có bảng usageHistory (phiên bản 9Router cũ dùng usage.json?)")
+            rows = con.execute(
+                "SELECT timestamp, provider, model, promptTokens, completionTokens, tokens, status, endpoint "
+                "FROM usageHistory WHERE timestamp >= ? AND timestamp <= ? ORDER BY timestamp",
+                (start.strftime("%Y-%m-%dT%H:%M:%S.000Z"), end.strftime("%Y-%m-%dT%H:%M:%S.999Z")),
+            ).fetchall()
+        finally:
+            con.close()
+        out = []
+        for ts, provider, mdl, p_tok, c_tok, tokens_json, status, endpoint in rows:
+            if model and model.lower() not in (mdl or "").lower():
+                continue
+            try:
+                tok = json.loads(tokens_json or "{}")
+            except json.JSONDecodeError:
+                tok = {}
+>           cached = tok.get("cached_tokens") or tok.get("cache_read_input_tokens") or 0
+                     ^^^^^^^
+E           AttributeError: 'int' object has no attribute 'get'
+
+tools\usage_9router.py:73: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_2'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC528CD0>, value = '5'
+
+    @pytest.mark.parametrize("value", ["null", "[]", "5"], ids=["null", "list", "number"])
+    def test_tokens_not_object_counts_as_empty(tmp_path, capsys, value):
+>       code, rows = read(database(tmp_path, '{"cached_tokens": 4}', value), capsys)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools\tests\test_usage_9router.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<path>/AppData/Local/Temp/pytest-of-<user>/pytest-1422/test_tokens_not_object_counts_2/data.sqlite'), capsys = <_pytest.capture.CaptureFixture object at 0x000001F8AC528CD0>
+
+    def read(path, capsys):
+        try:
+            code = main(["--db", str(path), *WINDOW])
+        except AttributeError as exc:
+>           pytest.fail(f"tokens_not_object: {exc}")
+E           Failed: tokens_not_object: 'int' object has no attribute 'get'
+
+tools\tests\test_usage_9router.py:28: Failed
+========================================================================================================================================= short test summary info =========================================================================================================================================
+FAILED tools/tests/test_usage_9router.py::test_tokens_not_object_counts_as_empty[null] - Failed: tokens_not_object: 'NoneType' object has no attribute 'get'
+FAILED tools/tests/test_usage_9router.py::test_tokens_not_object_counts_as_empty[list] - Failed: tokens_not_object: 'list' object has no attribute 'get'
+FAILED tools/tests/test_usage_9router.py::test_tokens_not_object_counts_as_empty[number] - Failed: tokens_not_object: 'int' object has no attribute 'get'
+3 failed, 1 passed in 0.73s
+exit: 1

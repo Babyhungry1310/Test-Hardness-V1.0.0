@@ -70,7 +70,9 @@ def load_rows(db: Path, start: datetime, end: datetime, model: str | None) -> li
             tok = json.loads(tokens_json or "{}")
         except json.JSONDecodeError:
             tok = {}
-        cached = tok.get("cached_tokens") or tok.get("cache_read_input_tokens") or 0
+        if not isinstance(tok, dict):
+            tok = {}
+        cached =tok.get("cached_tokens") or tok.get("cache_read_input_tokens") or 0
         if not cached and isinstance(tok.get("prompt_tokens_details"), dict):
             cached = tok["prompt_tokens_details"].get("cached_tokens") or 0
         local = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone()
