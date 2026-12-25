@@ -438,7 +438,7 @@ def main(argv=None):
         return 2
     try:
         data = check_plan(plan, tasks, args.cycle)
-    except (OSError, UnicodeError, ValueError) as exc:
+    except (OSError, UnicodeError, ValueError, YAMLError) as exc:
         data = {"ok": False, "error": str(exc), "violations": [], "sequential": []}
         if args.json_output:
             print(json.dumps(data, ensure_ascii=False))

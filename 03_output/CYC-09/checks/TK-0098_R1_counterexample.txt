@@ -1,0 +1,46 @@
+FFF..............                                                                                                                                                                                                                                                                                    [100%]
+================================================================================================================================================ FAILURES =================================================================================================================================================
+________________________________________________________________________________________________________________________________ test_broken_plan_yaml_json[duplicate_key] ________________________________________________________________________________________________________________________________
+
+tmp_path = WindowsPath('<python>, name = 'duplicate_key'
+
+    @pytest.mark.parametrize("name", sorted(BROKEN))
+    def test_broken_plan_yaml_json(tmp_path, name):
+        done = run(tmp_path, BROKEN[name], "--json")
+>       assert done.returncode == 2, "plan_yaml_error"
+E       AssertionError: plan_yaml_error
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['<python>', '-X', 'utf8', 'too...d: PLAN\n    ^ (line: 3)\n\nTo suppress this check see:\n    https://yaml.dev/doc/ruamel.yaml/api/#Duplicate_keys\n\n').returncode
+
+tools\tests\test_batch_check_plan_yaml.py:30: AssertionError
+________________________________________________________________________________________________________________________________ test_broken_plan_yaml_json[unclosed_list] ________________________________________________________________________________________________________________________________
+
+tmp_path = WindowsPath('<python>, name = 'unclosed_list'
+
+    @pytest.mark.parametrize("name", sorted(BROKEN))
+    def test_broken_plan_yaml_json(tmp_path, name):
+        done = run(tmp_path, BROKEN[name], "--json")
+>       assert done.returncode == 2, "plan_yaml_error"
+E       AssertionError: plan_yaml_error
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['<python>', '-X', 'utf8', 'too...]\', but got \'<stream end>\'\n  in "<unicode string>", line 2, column 10:\n    id: [PLAN\n             ^ (line: 2)\n').returncode
+
+tools\tests\test_batch_check_plan_yaml.py:30: AssertionError
+_______________________________________________________________________________________________________________________________________ test_broken_plan_yaml_text ________________________________________________________________________________________________________________________________________
+
+tmp_path = WindowsPath('<python>
+
+    def test_broken_plan_yaml_text(tmp_path):
+        done = run(tmp_path, BROKEN["unclosed_list"])
+>       assert done.returncode == 2, "plan_yaml_error"
+E       AssertionError: plan_yaml_error
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['<python>', '-X', 'utf8', 'too...]\', but got \'<stream end>\'\n  in "<unicode string>", line 2, column 10:\n    id: [PLAN\n             ^ (line: 2)\n').returncode
+
+tools\tests\test_batch_check_plan_yaml.py:41: AssertionError
+========================================================================================================================================= short test summary info =========================================================================================================================================
+FAILED tools/tests/test_batch_check_plan_yaml.py::test_broken_plan_yaml_json[duplicate_key] - AssertionError: plan_yaml_error
+FAILED tools/tests/test_batch_check_plan_yaml.py::test_broken_plan_yaml_json[unclosed_list] - AssertionError: plan_yaml_error
+FAILED tools/tests/test_batch_check_plan_yaml.py::test_broken_plan_yaml_text - AssertionError: plan_yaml_error
+3 failed, 14 passed in 24.17s
+exit 1
