@@ -1,0 +1,12 @@
+base: ac7e4e5ad70ec422650e07a68bd73e99df12bc6e
+tested: c573ce621875d190e254c68fa7c1ec5b3076d268
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_validate_model_metadata.py tools/tests/test_validate_core.py
+exit: 0
+collected: 66
+FAILED none
+---
+..................................................................  [100%]
+66 passed in 267.37s (0:04:27)
+Moi truong: win32; Git Bash; python 3.14.5; pytest 9.1.1; COLUMNS=300; PYTHONDONTWRITEBYTECODE=1.
+Verify: 2026-12-25T23:20:23+07:00 -> 2026-12-25T23:24:52+07:00.
+Test khoa: sha256 5541998fe69397fac0df88036e2fcfb97d9e3c9ec90e2f82239159cd06338a0b, LF.
