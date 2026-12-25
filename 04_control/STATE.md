@@ -2,7 +2,7 @@ PHASE: EXECUTE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-25, main @ 6157f85)
+## Handover board (updated: 2026-12-25, main @ 5ef8d78)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0096 | ACTIVE | CYC-09: sửa dòng E20 của thẻ TK-0095 và xử lý lượt R1 dừng trước khi nộp
 - DEC-0095 | ACTIVE | CYC-09: bảng D2 sang TK sau cổng giữa kỳ
 - DEC-0094 | ACTIVE | CYC-09: cổng giữa kỳ, kết luận GO
 - DEC-0093 | ACTIVE | CYC-09: DEC sau K4, giữ quyền merge cho OWNER bằng hai ruleset
@@ -20,11 +21,10 @@ PROFILE: SHORT
 - DEC-0090 | ACTIVE | CYC-09: thẻ TK-0094 sửa test_gate và thứ tự trước Run TK-0088
 - DEC-0089 | ACTIVE | CYC-09: thẻ TK-0088, gói TK0087 V2.6 và bốn ca nghiệm thu
 - DEC-0088 | ACTIVE | CYC-09: cập nhật PLAN, tách PT-3 và phạm vi workflow của TK-0093
-- DEC-0087 | ACTIVE | TK-0092 R2: ghi nhận sai lệch và khắc phục hồ sơ
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự theo DEC-0095 mục 2; cổng giữa kỳ theo DEC-0082#ACCEPTANCE. Cổng giữa kỳ GO (DEC-0094); reviewer ở phiên độc lập.
-- Run kế: TK-0095 đủ điều kiện để OWNER xét `Go`; chưa có `Go`. Sau đó LEAD viết SPEC_ROUTE_QUALIFICATION và thẻ TK-0097 (bảng D2: DEC-0095), rồi TK-0096. D2-01 còn một PR `upgrade/`. Thử K5 cần DEC riêng. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. OWNER còn phải bỏ scope `workflow` của token tác tử (DEC-0093 mục 8).
+- Run kế: TK-0095 R1 làm lại sau khi DEC-0096 merge, cần `Go` mới. Sau đó LEAD viết SPEC_ROUTE_QUALIFICATION và thẻ TK-0097 (bảng D2: DEC-0095), rồi TK-0096. D2-01 còn một PR `upgrade/`. Thử K5 cần DEC riêng. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4: DEC-0093 đã lập, TK-0095 đã lập; O-1 đã làm 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`; phép kiểm OWNER merge đạt (PR #267); RSK-0004 `CLOSED`. `.github/` là 🔒.
 - Không đổi cài đặt GitHub ngoài DEC-0093 (DEC-0082 B9); tác tử không merge được `main`, chỉ OWNER merge.
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).

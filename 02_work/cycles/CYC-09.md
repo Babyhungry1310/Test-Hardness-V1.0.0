@@ -27,4 +27,5 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0088 | run: R1 | outcome: DONE | PR #269 MERGED @ d9cebd4 | verify 48 passed, đối chứng DOI_CHUNG DAT 40 ca (Windows) @ ef4a485; reviewer chạy lại đạt @ 285033b; tệp Linux: 48 passed, 40 ca; `tools-tests` trên merge SHA xanh (728 passed, 2 skipped) | bằng chứng: TK-0088_R1_L01_verify.txt, TK-0088_R1_linux.txt | review độc lập PASS: PR #269 comment 8049437526 | tệp Linux ghi giờ xuất 2026-12-24 23:08 +0700, sau giờ Run bắt đầu 23:06:35, không ghi giờ chạy; trong repo chưa có bằng chứng gói đạt Linux trước `Go` (DEC-0089 mục 8), chờ OWNER kết luận
 - TK-0091 | run: R1 | outcome: DONE | PR #271 MERGED @ eaa715f | verify 13 passed, đối chứng 1 failed đúng node (Worker, @ 3863d92); reviewer chạy lại đạt @ 285b61d | bằng chứng: TK-0091_R1_L01_verify.txt | review độc lập PASS: PR #271 comment 8053492863 | cổng giữa kỳ: DEC-0094
 - TK-0096 | run: none | outcome: ASSIGNED
+- TK-0095 | run: R1 | outcome: ASSIGNED | dừng trước khi nộp do câu E20 của thẻ, chưa đẩy, không tính BLOCKED (DEC-0096); L01 verify 41 passed; 0 loop FAIL; số đo cộng vào dòng kết quả sau
 <!-- END: TASKS -->
