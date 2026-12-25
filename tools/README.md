@@ -120,6 +120,12 @@ Chạy `python -X utf8 tools/preflight_main.py --role worker --stage session --e
 - Lệnh mẫu: `python tools/pytest_ini_check.py . --template harness/templates/pytest.ini` (mã thoát: 0). Mã thoát: 0 `absent`/`same`, 1 `differs`/`shadowed`, 2 lỗi đọc/cú pháp.
 - Đầu vào / Đầu ra: Vào thư mục dự án, `--template <path>`, `--json`. Ra trạng thái (`status`), tùy chọn cấu hình, khác biệt hoặc JSON.
 - Không làm: Không ghi đè hay sửa file cấu hình pytest của dự án.
+### `tools/route_preflight.py`
+- Mục đích: Từ tuyến chính và tuyến dự phòng do LEAD khai, trả dùng tuyến chính, dùng dự phòng hoặc dừng.
+- Lệnh mẫu: `python -X utf8 tools/route_preflight.py <input.json>`. Mã thoát: 0 `USE_PRIMARY`/`USE_BACKUP`, 1 `BLOCKED`, 2 `INPUT_ERROR`, 3 `UNKNOWN`.
+- Đầu vào: `{"primary": {"route": "a", "quota": "OK", "circuit": "CLOSED"}, "backup": null}`; `quota` là `OK`, `LOW`, `EXHAUSTED` hoặc `UNKNOWN`; `circuit` là `CLOSED` hoặc `OPEN`; `backup` cùng dạng với `primary` hoặc `null`.
+- Đầu ra: Một dòng JSON gồm `status`, `route`, `reason`; `route` là `null` khi mã thoát khác 0.
+- Không làm: Không suy model từ tên tuyến, không đọc catalog, không gọi mạng, không ghi tệp.
 ### `tools/scan.py`
 - Mục đích: Quét văn bản phát hiện dấu hiệu prompt injection, ký tự ẩn, đồng hình, che giấu HTML và base64 lồng nhau theo bộ luật.
 - Lệnh mẫu: `python tools/scan.py tools/scan_rules.json` (mã thoát: 0). Mã thoát: 0 cho ALLOW/WARN, 1 cho QUARANTINE/BLOCK, 2 lỗi đối số/luật/file.
