@@ -31,7 +31,7 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - `python tools/validate.py --base origin/main --drift --open-lead 0 --json` tích hợp các finding drift. Công cụ không gọi mạng.
 ### `tools/validate.py`
 - Kiểm C1–C3, C5, C7, C9, C12, C13 (qua `tools/c_checks.py`), SAME_MODEL, CLAIM_MISMATCH và E20 trên diff giữa base và HEAD đã commit; đọc bằng chứng từ HEAD.
-- `python tools/validate.py --base origin/main --json`; mặc định mã 0 kèm WARN nếu có phát hiện, `--strict` trả mã 1 khi có phát hiện; mã 2 là lỗi dùng hoặc môi trường.
+- `python tools/validate.py --base origin/main --json`; mặc định mã 0 kèm WARN nếu có phát hiện, `--strict` trả mã 1 khi có phát hiện; mã 2 là lỗi dùng hoặc môi trường. `MODEL_UNKNOWN` và `SAME_MODEL` chỉ để ghi nhận: vẫn in ra, không đổi trạng thái và mã thoát (DEC-0100).
 - Theo DEC-0039 B3, actual model không được chấm trong Đợt 1. E40 báo khi chứng cứ PASS vắng, hoặc claim FAIL cho tiêu chí đúng dạng `file exists: <path>` và file tồn tại. Nội dung hay hành vi chưa có phép kiểm gắn rõ giữ UNKNOWN.
 - Công cụ chỉ đọc, không gọi mạng; thay đổi chưa commit không ảnh hưởng kết quả.
 - C9 (DEC-0036 B5, DEC-0056): neo `TASKS`/`CONTEXT` hợp lệ khi mỗi marker đứng một dòng, đúng một lần, `ANCHOR` trước `END` (cycle, DEC, PLAN). Task mở (không `DONE`/`CANCELLED` trong neo hợp lệ trên base) cần `origin` `DEC` `ACTIVE` hoặc `01_plan/PLAN.md#CYC_nn`, và mọi `DEC` trong `constraints` `ACTIVE`; thiếu `DEC` ở `decisions/` và `superseded/` là FAIL. Task đã đóng mà PR không đụng thì không chấm.
