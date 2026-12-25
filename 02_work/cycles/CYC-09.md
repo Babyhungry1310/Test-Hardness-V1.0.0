@@ -34,4 +34,8 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0098 | run: none | outcome: ASSIGNED
 - TK-0100 | run: none | outcome: ASSIGNED
 - TK-0101 | run: none | outcome: ASSIGNED
+- TK-0098 | run: none | outcome: ASSIGNED | sửa thẻ trước Run: phần tools/tests của G11 lấy từ CI (DEC-0099)
+- TK-0100 | run: none | outcome: ASSIGNED | sửa thẻ trước Run: phần tools/tests của G11 lấy từ CI (DEC-0099)
+- TK-0101 | run: none | outcome: ASSIGNED | sửa thẻ trước Run: phần tools/tests của G11 lấy từ CI (DEC-0099)
+- TK-0097 | run: R1 | outcome: DONE | PR #279 MERGED @ 2d4689f | verify 6 passed, đối chứng 2 failed 4 passed có `test_window_boundary` window_boundary; reviewer chạy lại đạt @ 6db665a; CI `verify` 743 passed, 2 skipped | bằng chứng: TK-0097_R1_L01_verify.txt | review độc lập PASS ở phiên riêng (cùng model claude-opus-5-6 với Worker): PR #279 comment 8067828345, đăng sau merge | loop FAIL: MA 0, MOI_TRUONG 0 | gate trên máy Worker ĐẠT ngay lượt đầu, khoảng 57 phút; `tools/tests` head 1730 s, base 1669 s | token vào/ra/cache đọc/cache ghi (nhật ký subagent, claude-opus-5-6): Worker 40/18129/1561008/294210; reviewer 18/9509/553453/57253; không gồm phiên LEAD | phút OWNER: UNKNOWN
 <!-- END: TASKS -->
