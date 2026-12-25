@@ -1,0 +1,21 @@
+base: b2bfebbc7cf7fb29b8a311329434e4db3a2f8f1a
+tested: 9e8b51e90c62b86030dc53fced906253219ffa04
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_route_preflight.py
+exit: 0
+collected: 6
+FAILED none
+---
+......  [100%]
+6 passed in 34.45s
+Moi truong: win32; Git Bash; python 3.14.5; pytest 9.1.1; COLUMNS=300; PYTHONDONTWRITEBYTECODE=1.
+Verify: 2026-12-25 14:36:25 +0700 -> 2026-12-25 14:37:02 +0700.
+Doi chung: ban sao cach ly cua 9e8b51e90c62b86030dc53fced906253219ffa04, chi bo kiem circuit OPEN trong route_state; cung lenh verify; exit 1; thu thap 6.
+FAILED tools/tests/test_route_preflight.py::test_blocked_primary_uses_backup - AssertionError: blocked_primary
+FAILED tools/tests/test_route_preflight.py::test_no_usable_route_exit1 - AssertionError: assert (0, 'USE_BACKUP', 'b') == (1, 'BLOCKED', None)
+FAILED tools/tests/test_route_preflight.py::test_unknown_quota_exit3 - AssertionError: assert (0, 'USE_PRIMARY', 'a') == (3, 'UNKNOWN', None)
+3 failed, 3 passed in 13.45s
+Khoi phuc cong cu trong cung ban sao: cung lenh verify; exit 0; 6 passed in 15.50s.
+Dot bien them, moi lan bo mot kiem: EXHAUSTED 4 failed; UNKNOWN 2 failed; dang cua backup 1 failed; khoa trung 1 failed.
+Strict tren cay 30d61dabdebda512f003345b40a2f24bc6f3aadc (chua co tep Run va bang chung): exit 0, PASS; khong duoc tinh theo DEC-0096 muc 5.
+Strict duoc tinh: chay tren cay nop co du tep Run va bang chung; ma cay va ket qua ghi o than PR theo DEC-0096 muc 5.
+N=0 do LEAD xac minh.
