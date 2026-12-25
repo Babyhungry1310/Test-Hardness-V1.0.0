@@ -24,4 +24,5 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0094 | run: R1 | outcome: DONE | PR #260 MERGED @ e2cf6a2 | `test` trên merge SHA xanh; Run khai GIT_TEMPLATE_DIR tạm và /cmd | DEC-0092
 - TK-0091 | run: none | outcome: ASSIGNED
 - TK-0095 | run: none | outcome: ASSIGNED
+- TK-0088 | run: R1 | outcome: DONE | PR #269 MERGED @ d9cebd4 | verify 48 passed, đối chứng DOI_CHUNG DAT 40 ca (Windows) @ ef4a485; reviewer chạy lại đạt @ 285033b; tệp Linux: 48 passed, 40 ca; `tools-tests` trên merge SHA xanh (728 passed, 2 skipped) | bằng chứng: TK-0088_R1_L01_verify.txt, TK-0088_R1_linux.txt | review độc lập PASS: PR #269 comment 8049437526 | tệp Linux ghi giờ xuất 2026-12-24 23:08 +0700, sau giờ Run bắt đầu 23:06:35, không ghi giờ chạy; trong repo chưa có bằng chứng gói đạt Linux trước `Go` (DEC-0089 mục 8), chờ OWNER kết luận
 <!-- END: TASKS -->
