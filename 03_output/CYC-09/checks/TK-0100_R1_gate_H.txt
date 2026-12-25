@@ -1,0 +1,5 @@
+command: python -X utf8 tools/gate.py --base b98f18b5ac9773da4e2c6f386c81e616d55c38bc --head 72368cd15c4947749648a2e7b145d4cbe36a00fc --task TK-0100 --branch task/TK-0100-R1 --run-verify --frozen tools/tests/test_chat_blocks_fence.py=98efb2e53e84 --timeout 1800
+commit: 72368cd15c4947749648a2e7b145d4cbe36a00fc (single parent b98f18b5ac9773da4e2c6f386c81e616d55c38bc)
+time: 2026-12-25 22:29 (+07), exit 0
+GATE TK-0100 b98f18b5ac97..72368cd15c49: ĐẠT · FAIL: - · WARN: G11
+  G11 WARN: PR chạm ['tools/chat_blocks.py', 'tools/tests/test_chat_blocks_fence.py'] nhưng chưa chạy tools/tests (thêm --run-tools-tests)
