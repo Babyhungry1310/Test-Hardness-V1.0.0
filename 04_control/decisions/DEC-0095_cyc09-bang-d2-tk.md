@@ -10,7 +10,7 @@ origin: "DEC-0094#RATIONALE"
 supersedes: ""
 cancels: []
 waives: []
-affects: [DEC-0094, TK-0095, TK-0096, CYC-09, 01_plan/PLAN.md, 04_control/STATE.md]
+affects: [DEC-0082, DEC-0094, TK-0095, TK-0096, CYC-09, 01_plan/PLAN.md, 04_control/STATE.md]
 keywords: [cyc-09, d2, gd3, k5]
 ---
 ## Status (newest first)
@@ -38,17 +38,17 @@ keywords: [cyc-09, d2, gd3, k5]
 | 02 | Bỏ | trái MODEL_POLICY mục 2 và DEC-0086: model metadata không chặn giao việc |
 | 03 | Hoãn sang Đợt 3 | cần đổi schema 🔒; chưa cần cho thử K5 |
 | 04 | Coi đã xong | lõi CLAIM_MISMATCH đã làm ở TK-0043; phần đối chiếu commit và lệnh chưa làm, hoãn |
-| 05 | LEAD viết `01_plan/SPEC_ROUTE_QUALIFICATION.md` bằng PR `lead/` | DEC-0082 đòi trước K5 |
+| 05 | LEAD viết `01_plan/SPEC_ROUTE_QUALIFICATION.md` bằng PR `lead/`; bỏ index và hai fixture mẫu của SRC-0004 | DEC-0082 đòi trước K5 |
 | 06 | TK-0096, bản thu gọn | bỏ ELIGIBILITY, xác minh mã model và hạng; hạng chờ D2-03 |
 | 07 | TK-0097, bản thu gọn | ngưỡng truyền qua đối số, không ghi cứng |
 | 08 | LEAD ghi một tệp kết quả sau khi thử K5 | không cần thẻ riêng |
 | 09 | Hoãn sang Đợt 3 | LEAD luật 34, 38 đã bắt `scan` trước khi thêm nguồn |
 | 10 | LEAD ghi số đo khi đóng theo bốn nhóm của DEC-0082 B8 | không cần thẻ |
 
-2. Mã dự kiến và thứ tự, mỗi thẻ một batch, một Run mở: TK-0095 (B8), TK-0096 (B9), TK-0097 (B10), TK-0098 là thẻ K5 (B11), TK-0099 sửa `validate` để `MODEL_UNKNOWN` và `SAME_MODEL` thôi chặn theo MODEL_POLICY 2.0.0 (B12), TK-0100 là thẻ K5 dự phòng (B13). Chỉ TK-0096 được tạo ở PR này; thẻ sau vào PLAN cùng tệp thẻ, không cần DEC riêng nếu đúng bảng này.
-3. TK-0096 và TK-0097 được xét `Go` khi đủ điều kiện ghi trong thẻ. Đây là phần mở thêm so với phạm vi GĐ3 của DEC-0094 mục 7. `SPEC_ROUTE_QUALIFICATION` phải có trên `main` trước `Go` TK-0096.
+2. Mã dự kiến và thứ tự, mỗi thẻ một batch, một Run mở: TK-0095 (B8), TK-0096 (B9), TK-0097 (B10), TK-0098 là thẻ K5 (B11), TK-0099 sửa `validate` để `MODEL_UNKNOWN` và `SAME_MODEL` thôi chặn theo MODEL_POLICY 2.0.0 (B12), TK-0100 là thẻ K5 dự phòng (B13). Chỉ TK-0096 được tạo ở PR này; mỗi PR thêm thẻ sau vẫn kèm DEC theo LEAD luật 24, trỏ về bảng này.
+3. TK-0096 và TK-0097 được xét `Go` khi đủ điều kiện ghi trong thẻ. Đây là phần mở thêm so với phạm vi GĐ3 của DEC-0094 mục 7. `SPEC_ROUTE_QUALIFICATION` phải có trên `main` trước `Go` TK-0096. `Go` cho TK-0098 đến TK-0100 mở bằng DEC đi kèm PR thẻ của chúng. SPEC trên `main`, TK-0096 và TK-0097 DONE được tính là D2-05, D2-06, D2-07 DONE theo DEC-0082.
 4. Thử K5 chưa được phép; cần một DEC riêng trước Run đầu. Tham số OWNER đã chọn để DEC đó ghi: Worker là Haiku; một thẻ T0 trước rồi mới xét thẻ thứ hai; LEAD viết test trước và khóa `--frozen`; ngắt khi 3 lỗi trong 30 phút, nghỉ 60 phút.
-5. Chưa có kết quả K5 hợp lệ thì giữ CYC-09 mở, không đóng theo Đ15, không tạo `CYC-09_PASS`. OWNER đổi được bằng DEC sau.
+5. Chưa có kết quả K5 hợp lệ thì giữ CYC-09 mở, không đóng theo Đ15, không tạo `CYC-09_PASS`. Riêng CYC-09, mục này thay Đ15 của DEC-0082 ở phần đóng khi chưa đạt T. OWNER đổi được bằng DEC sau.
 6. PLAN: gom TK-0088, TK-0091 vào dòng đã DONE; bỏ các dòng batch của CYC-03 đến CYC-08 (chu kỳ đã đóng), giữ neo và tiêu đề. Bản cũ: `git show 6157f85:01_plan/PLAN.md`.
 <!-- END: RATIONALE -->
 <!-- ANCHOR: CONSEQUENCES -->
