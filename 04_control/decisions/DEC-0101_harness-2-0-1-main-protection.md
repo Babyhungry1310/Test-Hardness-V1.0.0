@@ -10,7 +10,7 @@ origin: "DEC-0095#RATIONALE"
 supersedes: ""
 cancels: []
 waives: []
-affects: [DEC-0019, DEC-0031, DEC-0093, DEC-0095, harness/MAIN_PROTECTION.md, harness/HARNESS.md, harness/VERSION, 04_control/STATE.md]
+affects: [DEC-0019, DEC-0031, DEC-0093, DEC-0095, harness/MAIN_PROTECTION.md, harness/HARNESS.md, harness/VERSION, harness/tools/PREFLIGHT.md, 04_control/STATE.md]
 keywords: [harness, main-protection, ruleset, upgrade, cyc-09]
 ---
 ## Status (newest first)
@@ -29,11 +29,11 @@ keywords: [harness, main-protection, ruleset, upgrade, cyc-09]
 <!-- END: OPTIONS -->
 <!-- ANCHOR: RATIONALE -->
 ## Decision and rationale
-OWNER chốt ngày 2026-12-25 ba điểm: số 2.0.1; ngoại lệ cho câu cấm sửa `harness/` của BRIEF, chỉ cho ba tệp của PR này; sửa luôn các dòng còn nói dùng chung tài khoản.
+OWNER chốt ngày 2026-12-25 ba điểm: số 2.0.1; ngoại lệ cho câu cấm sửa `harness/` của BRIEF, cho ba tệp `harness/HARNESS.md`, `harness/MAIN_PROTECTION.md`, `harness/VERSION`; sửa luôn các dòng còn nói dùng chung tài khoản. Ngày 2026-12-26, sau khi review thấy `harness/tools/PREFLIGHT.md` còn hai dòng theo tài khoản chung, OWNER cho mở ngoại lệ thêm tệp đó.
 1. Khung lên 2.0.1.
 2. `harness/MAIN_PROTECTION.md`: sửa quy tắc 3; thêm mục 6.1 mô tả hai ruleset, điều kiện để chúng có tác dụng và cách gỡ khi bị kẹt; bổ sung cột "Chặn được" của lớp 1; sửa ghi chú quy tắc 4 và quy tắc 9 theo hai tài khoản riêng. Số thứ tự chín quy tắc giữ nguyên vì `github_audit` chấm theo số này.
 3. `harness/HARNESS.md`: dòng phiên bản; dòng ở mục 3.1 và lớp 3 của mục 10.1 đổi theo hai tài khoản riêng.
-4. `harness/VERSION` đổi cùng số.
+4. `harness/VERSION` đổi cùng số. `harness/tools/PREFLIGHT.md`: dòng 10 của mục 2 và dòng 5 của mục 4 đổi theo tài khoản tác tử riêng.
 5. Không đổi cài đặt GitHub, `.github/`, `tools/`, tệp luật của vai nào hay thẻ nào.
 6. D2-01 xong khi PR này merge.
 <!-- END: RATIONALE -->
