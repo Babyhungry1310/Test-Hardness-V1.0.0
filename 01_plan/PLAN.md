@@ -2,9 +2,10 @@
 schema: 1
 id: PLAN
 date: 2026-11-12
-based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092, DEC-0093, DEC-0094, DEC-0095, DEC-0097, DEC-0098, DEC-0099]
+based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092, DEC-0093, DEC-0094, DEC-0095, DEC-0097, DEC-0098, DEC-0099, DEC-0100]
 ---
 ## Status (newest first)
+- 2026-12-25 | ACTIVE | version: 24
 - 2026-12-25 | ACTIVE | version: 23
 - 2026-12-25 | ACTIVE | version: 22
 - 2026-12-25 | ACTIVE | version: 21
@@ -88,6 +89,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - TK-0098 | Thẻ K5 1: batch_check báo mã 2 khi front matter của PLAN là YAML hỏng (DEC-0098) | depends: TK-0097 | assignee: W1
 - TK-0100 | Thẻ K5 2: chat_blocks chỉ đóng khối mã bằng dòng rào khớp (DEC-0098) | depends: TK-0097 | assignee: W1
 - TK-0101 | Thẻ K5 3: usage_9router giữ báo cáo khi cột tokens không phải object (DEC-0098) | depends: TK-0097 | assignee: W1
+- TK-0099 | validate chỉ ghi nhận MODEL_UNKNOWN và SAME_MODEL, không chặn (DEC-0100) | depends: TK-0091 | assignee: W1
 <!-- END: CYC_09 -->
 <!-- ANCHOR: CYC_09_BATCHES -->
 ## CYC-09 batches
@@ -104,6 +106,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - B11 | tasks: TK-0098 | after: B10
 - B12 | tasks: TK-0100 | after: B11
 - B13 | tasks: TK-0101 | after: B12
+- B14 | tasks: TK-0099 | after: B13
 <!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
