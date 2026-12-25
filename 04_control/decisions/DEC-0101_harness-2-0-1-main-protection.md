@@ -10,7 +10,7 @@ origin: "DEC-0095#RATIONALE"
 supersedes: ""
 cancels: []
 waives: []
-affects: [DEC-0093, DEC-0095, harness/MAIN_PROTECTION.md, harness/HARNESS.md, harness/VERSION, 04_control/STATE.md]
+affects: [DEC-0019, DEC-0031, DEC-0093, DEC-0095, harness/MAIN_PROTECTION.md, harness/HARNESS.md, harness/VERSION, 04_control/STATE.md]
 keywords: [harness, main-protection, ruleset, upgrade, cyc-09]
 ---
 ## Status (newest first)
@@ -18,7 +18,7 @@ keywords: [harness, main-protection, ruleset, upgrade, cyc-09]
 <!-- ANCHOR: CONTEXT -->
 ## Context
 - DEC-0093 mục 9: thiết kế hai ruleset thay quy tắc 3 của `MAIN_PROTECTION.md#GITHUB_RULES` cho `main`; tệp trong `harness/` sửa sau bằng PR `upgrade/`. DEC-0095 giao phần này cho LEAD (D2-01).
-- Ruleset đã áp ngày 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`. `tools/github_audit.py` đã theo thiết kế mới từ TK-0095.
+- Ruleset đã áp ngày 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`. Dòng 3 của `tools/github_audit.py` đã theo thiết kế mới từ TK-0095; dòng 9 còn trả FAIL khi tài khoản đang dùng khác OWNER.
 - Quy tắc 3 còn ghi không ai được bỏ qua luật, và nhiều dòng còn ghi OWNER và tác tử dùng chung một tài khoản GitHub, trong khi DEC-0031 đã tách tài khoản.
 - `00_brief/BRIEF.md` cấm sửa `harness/` trong chu kỳ thử khung. DEC-0093 mục 9 và DEC-0095 mục 1 đã cho riêng việc này.
 <!-- END: CONTEXT -->
@@ -39,5 +39,5 @@ OWNER chốt ngày 2026-12-25 ba điểm: số 2.0.1; ngoại lệ cho câu cấ
 <!-- END: RATIONALE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
-Hiệu lực khi OWNER merge. DEC này không cấp `Go`, không nới gate, test hay review. BRIEF không đổi. `.github/README.md` còn câu về tài khoản chung: ngoài phạm vi PR này. STATE bỏ DEC-0092 khỏi danh sách gần đây, DEC đó không đổi hiệu lực.
+Hiệu lực khi OWNER merge. DEC này không cấp `Go`, không nới gate, test hay review. BRIEF không đổi. `.github/README.md` còn câu về tài khoản chung và `tools/github_audit.py` dòng 9 còn theo mô hình tài khoản chung: ngoài phạm vi PR này, để việc sau. STATE bỏ DEC-0092 khỏi danh sách gần đây, DEC đó không đổi hiệu lực.
 <!-- END: CONSEQUENCES -->

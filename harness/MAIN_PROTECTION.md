@@ -83,7 +83,7 @@ Khi script `doctor` có, nó làm các dòng đầu phiên; ba dòng còn lại 
 |:---:|---|---|---|
 | 1 | Luật cho nhánh `main`: bắt buộc qua PR | Bật | Lớp chính |
 | 2 | Luật cho nhánh `main`: cấm ép đẩy, cấm xóa nhánh | Bật | |
-| 3 | Luật cho nhánh `main`: không cho ai bỏ qua luật, kể cả quản trị; ngoại lệ duy nhất là OWNER ở ruleset quyền, chỉ qua PR | Hai ruleset theo mục 6.1 | Không dùng chế độ bypass `always` hay `exempt`: khi đó tài khoản được bypass vẫn đẩy thẳng được |
+| 3 | Luật cho nhánh `main`: không cho ai bỏ qua luật, kể cả quản trị; ngoại lệ duy nhất là OWNER ở ruleset quyền, chỉ qua PR | Hai ruleset theo mục 6.1 | Không dùng chế độ bypass `always` hay `exempt`: khi đó mất một lớp, và đẩy thẳng được nếu ruleset chất lượng bị tắt |
 | 4 | Luật cho nhánh `main`: bắt buộc duyệt của code owner | OWNER kiểm tra tính khả thi | Đang giữ 0 lượt duyệt bắt buộc, không bật duyệt code owner; đổi thì OWNER quyết |
 | 5 | Luật cho thẻ `cycle/*`: chỉ tài khoản OWNER tạo, sửa, xóa | Bật | |
 | 6 | Cách merge | Chỉ squash; tắt merge commit và rebase | |
