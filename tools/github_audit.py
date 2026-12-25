@@ -545,6 +545,30 @@ def bypasses(detail):
     return "no"
 
 
+def owner_update_bypass(detail, data, state):
+    rules, actors = rule_map(detail), detail["bypass_actors"]
+    if rules is None:
+        return "unknown"
+    if len(detail["rules"]) != 1 or "update" not in rules or len(actors) != 1:
+        return "no"
+    repo = data["repo"] if state["repo"] == "ok" and isinstance(data["repo"], dict) else {}
+    owner = repo.get("owner") if isinstance(repo.get("owner"), dict) else {}
+    owner_id = owner.get("id") if type(owner.get("id")) is int else None
+    owner_type = owner.get("type") if isinstance(owner.get("type"), str) else None
+    actor = actors[0]
+    pairs = [
+        (actor.get("actor_type"), "User"),
+        (actor.get("bypass_mode"), "pull_request"),
+        (owner_type, "User"),
+        (actor.get("actor_id"), owner_id),
+    ]
+    if any(None not in pair and pair[0] != pair[1] for pair in pairs):
+        return "no"
+    if any(None in pair for pair in pairs):
+        return "unknown"
+    return "yes"
+
+
 def classic_bypass_status(prot):
     if prot is None or not isinstance(prot.get("required_pull_request_reviews"), dict):
         return "skip"
@@ -576,6 +600,8 @@ def line3(data, state):
         return "UNKNOWN", NEED_PROTECTION + " trường bypass_pull_request_allowances.users/teams/apps phải là list"
     uncertain = not known_rules(state)
     applicable = False
+    owner_bypass = False
+    strict_ruleset = False
     for detail, status in main_status(data):
         if status == "unknown":
             uncertain = True
@@ -586,7 +612,15 @@ def line3(data, state):
         if not fields_known(detail):
             return "UNKNOWN", NEED_RULESET + "; detail thiếu rules hoặc bypass_actors"
         found = bypasses(detail)
+        if found == "no":
+            strict_ruleset = True
         if found == "yes":
+            allowed = owner_update_bypass(detail, data, state)
+            if allowed == "yes":
+                owner_bypass = True
+                continue
+            if allowed == "unknown":
+                return "UNKNOWN", NEED_RULESET + "; cần đủ actor_id, actor_type, bypass_mode và owner.id, owner.type của repo"
             return "FAIL", "ruleset cho phép bỏ qua luật, kể cả bypass_mode pull_request"
         if found == "unknown":
             return "UNKNOWN", NEED_RULESET + "; bypass_actors không đủ actor_type hoặc bypass_mode"
@@ -594,10 +628,13 @@ def line3(data, state):
         return "UNKNOWN", NEED_RULESET + "; rulesets thiếu id hoặc detail sai cấu trúc"
     protected = branch_flag(data, state)
     if known_rules(state) and not uncertain and applicable:
+        if owner_bypass and not strict_ruleset:
+            return "FAIL", "OWNER bỏ qua được luật update mà không có ruleset khác cho main với bypass_actors rỗng"
+        how = "ruleset chỉ cho OWNER bỏ qua luật update qua PR" if owner_bypass else "ruleset không cho bỏ qua"
         if enforced is True:
-            return "PASS", "ruleset không cho bỏ qua; enforce_admins bật"
+            return "PASS", how + "; enforce_admins bật"
         if protected is False:
-            return "PASS", "ruleset không cho bỏ qua; main không bảo vệ classic"
+            return "PASS", how + "; main không bảo vệ classic"
         return "UNKNOWN", NEED_PROTECTION + " trường enforce_admins"
     if known_rules(state) and not uncertain and not applicable and enforced is True:
         return "PASS", "không cho bỏ qua, kể cả quản trị"
