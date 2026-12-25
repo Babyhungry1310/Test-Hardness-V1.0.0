@@ -644,3 +644,43 @@ def test_multiple_bypass_actors_fail(tmp_path):
         ]),
     )
     assert rows(directory)[3][0] == "FAIL"
+
+
+def fill_two_rulesets(directory, repo=None, quality=None, **over):
+    fill(
+        directory,
+        repo=repo or {},
+        branch={"name": "main", "protected": False},
+        protection={"http_status": 404, "message": "Branch not protected"},
+        rulesets=[{"id": 3}, {"id": 4}],
+    )
+    dump(directory / "ruleset_3.json", branch_rule(**(quality or {})))
+    update = {
+        "id": 4,
+        "bypass_actors": [{"actor_id": 7, "actor_type": "User", "bypass_mode": "pull_request"}],
+        "rules": [{"type": "update"}],
+    }
+    dump(directory / "ruleset_4.json", branch_rule(**(update | over)))
+    return rows(directory)[3]
+
+
+def test_row3_accepts_owner_pull_request_bypass_on_update_ruleset(tmp_path):
+    directory = tmp_path / "two rulesets"
+    result, reason = fill_two_rulesets(directory)
+    assert result == "PASS", f"row 3 must be PASS for the DEC-0093 two-ruleset design, got {result}"
+    assert "OWNER" in reason
+    assert fill_two_rulesets(directory, quality={"enforcement": "disabled"})[0] == "FAIL"
+    assert fill_two_rulesets(directory, repo={"owner": {"login": "owner", "type": "User"}})[0] == "UNKNOWN"
+
+
+def test_row3_rejects_other_bypass_on_update_ruleset(tmp_path):
+    owner = {"actor_id": 7, "actor_type": "User", "bypass_mode": "pull_request"}
+    cases = {
+        "always mode": {"bypass_actors": [owner | {"bypass_mode": "always"}]},
+        "non-owner actor": {"bypass_actors": [owner | {"actor_id": 8}]},
+        "extra rule": {"rules": [{"type": "update"}, {"type": "deletion"}]},
+        "two actors": {"bypass_actors": [owner, owner | {"actor_id": 8}]},
+    }
+    for name, over in cases.items():
+        result, _reason = fill_two_rulesets(tmp_path / name, **over)
+        assert result == "FAIL", f"row 3 must be FAIL for {name}, got {result}"

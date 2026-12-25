@@ -1,0 +1,21 @@
+base: 5ef8d78102f7dd4e77b98c5eafdb85a438397fc4
+tested: ea99f5d918ce98bf57fc5e44ca00e920e35bfa36
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_github_audit.py
+exit: 0
+collected: 41
+FAILED none
+---
+.........................................  [100%]
+41 passed in 2.63s
+Moi truong: win32; Git Bash; python 3.14.5; pytest 9.1.1; COLUMNS=300; PYTHONDONTWRITEBYTECODE=1.
+Verify: 2026-12-25 11:01:11 +0700 -> 2026-12-25 11:01:15 +0700.
+Doi chung: ban sao cach ly cua ea99f5d918ce98bf57fc5e44ca00e920e35bfa36, chi bo khoi goi owner_update_bypass trong line3; cung lenh verify; exit 1.
+FAILED tools/tests/test_github_audit.py::test_row3_accepts_owner_pull_request_bypass_on_update_ruleset - AssertionError: row 3 must be PASS for the DEC-0093 two-ruleset design, got FAIL
+1 failed, 40 passed in 3.24s
+Cong cu goc: tools/github_audit.py cua base voi tep test moi; cung lenh verify; exit 1.
+FAILED tools/tests/test_github_audit.py::test_row3_accepts_owner_pull_request_bypass_on_update_ruleset - AssertionError: row 3 must be PASS for the DEC-0093 two-ruleset design, got FAIL
+1 failed, 40 passed in 1.46s
+Dot bien: bo rieng kiem bypass_mode, actor_id, so luat, so actor deu lam test_row3_rejects_other_bypass_on_update_ruleset FAIL; bo kiem ruleset khac lam test accepts FAIL.
+Strict tren cay abc08780032b10d533fea3c66e9d607e56150dd2 (chua co tep Run va bang chung): exit 0, PASS; khong duoc tinh theo DEC-0096 muc 5.
+Strict tren cay 50876b548fd89c95293e1e6d3680405cd046ebd5 (co tep Run va bang chung), base 5ef8d78102f7dd4e77b98c5eafdb85a438397fc4: exit 1, WARN, E20 tools/tests/test_github_audit.py existing test change not declared in constraints.
+Run dung truoc khi day; DEC-0096 sua dong E20 cua the. Commit ea99f5d918ce98bf57fc5e44ca00e920e35bfa36 chi co o ban cuc bo, khong nam tren nhanh da day.

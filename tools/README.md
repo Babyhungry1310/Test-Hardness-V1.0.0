@@ -77,6 +77,8 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - Mục đích: Đối chiếu cấu hình bảo vệ nhánh/thẻ phía GitHub từ dữ liệu dump JSON với `MAIN_PROTECTION.md#GITHUB_RULES`.
 - Lệnh mẫu: `python tools/github_audit.py --help` (mã thoát: 0). Mã thoát: 0 tất cả 9 quy tắc PASS, 1 có FAIL/UNKNOWN, 2 lỗi thư mục/dữ liệu.
 - Đầu vào / Đầu ra: Vào thư mục chứa JSON từ GitHub API, `--json`, `--report <file>`. Ra dòng kết quả 1-9 hoặc JSON/file báo cáo.
+- Dòng 3 chấp nhận thiết kế hai ruleset của DEC-0093: ruleset `main` chỉ có đúng một luật `update` được có đúng một bypass là OWNER (`User`, `actor_id` trùng `owner.id`, `pull_request`), khi có ruleset khác áp cho `main` với `bypass_actors` rỗng.
+- Bypass khác trên `main` là FAIL; thiếu trường để xác định OWNER hoặc chế độ bypass là UNKNOWN.
 - Không làm: Không gọi mạng tới GitHub API, không thay đổi thiết lập repo trên GitHub.
 ### `tools/integrate_check.py`
 - Mục đích: Thử nghiệm merge nhiều nhánh trên worktree tạm detached; phát hiện xung đột và file ngoài phạm vi.
