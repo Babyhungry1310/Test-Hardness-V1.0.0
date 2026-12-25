@@ -12,7 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
-- DEC-0100 | ACTIVE | CYC-09: thêm thẻ TK-0099 sửa validate, phần tools/tests của G11 lấy từ CI
+- DEC-0100 | ACTIVE | CYC-09: thêm thẻ TK-0099, cho TK-0101 và TK-0099 chạy song song, G11 lấy từ CI
 - DEC-0099 | ACTIVE | CYC-09: phần tools/tests của G11 lấy từ CI trên đúng SHA thay cho chạy trên máy
 - DEC-0098 | ACTIVE | CYC-09: thử K5 với Haiku, ba thẻ soạn sẵn, cách đo và điều kiện dừng
 - DEC-0097 | ACTIVE | CYC-09: đặc tả kiểm tuyến (D2-05), thẻ TK-0097 và ghi TK-0095 DONE
@@ -24,7 +24,7 @@ PROFILE: SHORT
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự theo DEC-0095 mục 2; cổng giữa kỳ theo DEC-0082#ACCEPTANCE. Cổng giữa kỳ GO (DEC-0094); reviewer ở phiên độc lập.
-- Run kế: TK-0101 để OWNER xét `Go`; chưa có `Go`; trước `Go`, `test` trên SHA base phải `success` (DEC-0099 mục 5). Sau đó TK-0099 (DEC-0100); các thẻ K5 theo DEC-0098 (Haiku), mỗi Run một `Go`. TK-0098, TK-0100, TK-0101 lấy phần `tools/tests` của G11 từ CI (DEC-0099). Trước `Go` TK-0099 cần OWNER quyết cách xét strict cho thẻ cuối (`C6_UNKNOWN`). D2-01 còn một PR `upgrade/`. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
+- Run kế: TK-0101 và TK-0099, song song (DEC-0100), để OWNER xét `Go`; chưa có `Go`; trước `Go`, `test` trên SHA base phải `success` (DEC-0099 mục 5). Các thẻ K5 theo DEC-0098 (Haiku), mỗi Run một `Go`. TK-0098, TK-0100, TK-0101 lấy phần `tools/tests` của G11 từ CI (DEC-0099). Hai nhánh dựng từ cùng `origin/main`. D2-01 còn một PR `upgrade/`. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4: DEC-0093 đã lập, TK-0095 đã lập; O-1 đã làm 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`; phép kiểm OWNER merge đạt (PR #267); RSK-0004 `CLOSED`. `.github/` là 🔒.
 - Không đổi cài đặt GitHub ngoài DEC-0093 (DEC-0082 B9); tác tử không merge được `main`, chỉ OWNER merge.
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).

@@ -105,8 +105,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - B10 | tasks: TK-0097 | after: B9
 - B11 | tasks: TK-0098 | after: B10
 - B12 | tasks: TK-0100 | after: B11
-- B13 | tasks: TK-0101 | after: B12
-- B14 | tasks: TK-0099 | after: B13
+- B13 | tasks: TK-0101, TK-0099 | after: B12
 <!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
