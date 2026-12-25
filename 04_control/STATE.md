@@ -2,7 +2,7 @@ PHASE: VERIFY
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-26, main @ 2c9c3ab)
+## Handover board (updated: 2026-12-26, main @ 748af25)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
@@ -12,6 +12,7 @@ PROFILE: SHORT
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0101 | ACTIVE | Khung 2.0.1: MAIN_PROTECTION theo thiết kế hai ruleset của DEC-0093
 - DEC-0100 | ACTIVE | CYC-09: thêm thẻ TK-0099, cho TK-0101 và TK-0099 chạy song song, G11 lấy từ CI
 - DEC-0099 | ACTIVE | CYC-09: phần tools/tests của G11 lấy từ CI trên đúng SHA thay cho chạy trên máy
 - DEC-0098 | ACTIVE | CYC-09: thử K5 với Haiku, ba thẻ soạn sẵn, cách đo và điều kiện dừng
@@ -20,11 +21,10 @@ PROFILE: SHORT
 - DEC-0095 | ACTIVE | CYC-09: bảng D2 sang TK sau cổng giữa kỳ
 - DEC-0094 | ACTIVE | CYC-09: cổng giữa kỳ, kết luận GO
 - DEC-0093 | ACTIVE | CYC-09: DEC sau K4, giữ quyền merge cho OWNER bằng hai ruleset
-- DEC-0092 | ACTIVE | CYC-09: ghi nhận TK-0093/0094 và chuẩn bị PT-5 TK-0091
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự theo DEC-0095 mục 2; cổng giữa kỳ theo DEC-0082#ACCEPTANCE. Cổng giữa kỳ GO (DEC-0094); reviewer ở phiên độc lập.
-- Ba thẻ K5 đã xong; số đo ở `03_output/CYC-09/checks/W1W4_RESULTS.md` (D2-08): có lần chấm K5 hợp lệ nên đạt T, đã đạt N (DEC-0082 B8). Không còn Run nào mở. Còn lại: một PR `upgrade/` cho D2-01, rồi review độc lập RVW-CYC-09 và PR đóng chu kỳ; OWNER quyết kết quả đóng. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
+- Ba thẻ K5 đã xong; số đo ở `03_output/CYC-09/checks/W1W4_RESULTS.md` (D2-08): có lần chấm K5 hợp lệ nên đạt T, đã đạt N (DEC-0082 B8). Không còn Run nào mở. D2-01 xong (khung 2.0.1, DEC-0101). Còn lại: review độc lập RVW-CYC-09 và PR đóng chu kỳ; OWNER quyết kết quả đóng. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4: DEC-0093 đã lập, TK-0095 đã lập; O-1 đã làm 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`; phép kiểm OWNER merge đạt (PR #267); RSK-0004 `CLOSED`. `.github/` là 🔒.
 - Không đổi cài đặt GitHub ngoài DEC-0093 (DEC-0082 B9); tác tử không merge được `main`, chỉ OWNER merge.
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).
