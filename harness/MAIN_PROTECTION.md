@@ -15,7 +15,7 @@ Chi tiết của `harness/HARNESS.md` mục 10.1. Tài liệu này là đặc t�
 <!-- ANCHOR: LAYERS -->
 | # | Lớp | Ai dựng | Chặn được | Không chặn được |
 |:---:|---|---|---|---|
-| 1 | Luật bảo vệ nhánh và thẻ trên GitHub (mục 6) | OWNER, một lần cho mỗi repo | Đẩy thẳng, ép đẩy, xóa `main`; merge khi chưa qua PR; đẩy thẻ `cycle/*` từ tài khoản không được phép | Thao tác của chính tài khoản được phép. Khi tác tử dùng chung tài khoản hay token với OWNER, GitHub không phân biệt được hai bên. Tài khoản quản trị có quyền bỏ qua luật nếu OWNER không tắt quyền đó |
+| 1 | Luật bảo vệ nhánh và thẻ trên GitHub (mục 6) | OWNER, một lần cho mỗi repo | Đẩy thẳng, ép đẩy, xóa `main`; merge khi chưa qua PR; đẩy thẻ `cycle/*` từ tài khoản không được phép; tài khoản khác OWNER cập nhật `main`, kể cả merge PR (mục 6.1) | Thao tác của chính tài khoản được phép. Khi tác tử dùng chung tài khoản hay token với OWNER, GitHub không phân biệt được hai bên. Tài khoản quản trị có quyền bỏ qua luật nếu OWNER không tắt quyền đó |
 | 2 | Pre-flight gate (mục 5) | Tác tử, đầu phiên và trước mỗi commit, push | Làm cả phiên trên sai nhánh; commit nhầm khi đang đứng ở `main` | Tác tử bỏ qua bước kiểm; lệnh chạy ngoài phiên |
 | 3 | Hook `pre-commit` và `pre-push` cục bộ (mục 4) | OWNER cài một lần cho mỗi bản clone | Commit khi `HEAD` là `main`; đẩy tới `refs/heads/main` hoặc `refs/tags/*` từ bản clone đã cài hook | `--no-verify`; bản clone chưa cài hook; `core.hooksPath` bị đổi; merge qua giao diện web, `gh pr merge` hay API |
 | 4 | Chỉ dẫn cho tác tử: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `harness/rules/*.md` | Khung | Tác tử làm đúng luật không tự merge | Tác tử bỏ qua luật hoặc bị dữ liệu ngoài dẫn dắt |
@@ -83,13 +83,24 @@ Khi script `doctor` có, nó làm các dòng đầu phiên; ba dòng còn lại 
 |:---:|---|---|---|
 | 1 | Luật cho nhánh `main`: bắt buộc qua PR | Bật | Lớp chính |
 | 2 | Luật cho nhánh `main`: cấm ép đẩy, cấm xóa nhánh | Bật | |
-| 3 | Luật cho nhánh `main`: không cho ai bỏ qua luật, kể cả quản trị | Bật | Nếu tắt, tài khoản quản trị vẫn đẩy thẳng được |
-| 4 | Luật cho nhánh `main`: bắt buộc duyệt của code owner | OWNER kiểm tra tính khả thi | Tài khoản chung không tự duyệt PR do chính nó tạo; không đổi cài đặt nếu chưa được OWNER quyết |
+| 3 | Luật cho nhánh `main`: không cho ai bỏ qua luật, kể cả quản trị; ngoại lệ duy nhất là OWNER ở ruleset quyền, chỉ qua PR | Hai ruleset theo mục 6.1 | Không dùng chế độ bypass `always` hay `exempt`: khi đó mất một lớp, và đẩy thẳng được nếu ruleset chất lượng bị tắt |
+| 4 | Luật cho nhánh `main`: bắt buộc duyệt của code owner | OWNER kiểm tra tính khả thi | Đang giữ 0 lượt duyệt bắt buộc, không bật duyệt code owner; đổi thì OWNER quyết |
 | 5 | Luật cho thẻ `cycle/*`: chỉ tài khoản OWNER tạo, sửa, xóa | Bật | |
 | 6 | Cách merge | Chỉ squash; tắt merge commit và rebase | |
 | 7 | Auto-merge | Tắt | |
 | 8 | Tự xóa nhánh nguồn sau merge | OWNER quyết | Phân tích ở `harness/GIT_CONVENTIONS.md` mục 8 |
-| 9 | Tài khoản GitHub chung của OWNER và tác tử | Dùng tài khoản OWNER | Được đẩy nhánh làm việc, mở PR; không chứng minh ai thao tác, không ngăn tác tử dùng quyền merge hay thẻ của tài khoản (RSK-0004) |
+| 9 | Tài khoản GitHub của OWNER và tác tử | Hai tài khoản riêng; tài khoản tác tử chỉ có vai `write` | Tác tử đẩy nhánh làm việc và mở PR; không merge được `main` khi có ruleset quyền ở mục 6.1 |
 <!-- END: GITHUB_RULES -->
+
+### 6.1. Hai ruleset cho `main`
+
+| Ruleset | Luật | Được bỏ qua |
+|---|---|---|
+| Chất lượng | Bắt buộc PR; bắt buộc check `verify` từ GitHub Actions; cấm ép đẩy; cấm xóa | Không ai, kể cả OWNER |
+| Quyền cập nhật | Chỉ luật `update` (Restrict updates) | Đúng một tài khoản OWNER, chế độ `pull_request` (For pull requests only) |
+
+- Cả hai ở trạng thái Active, đích `main`. Tách riêng để ngoại lệ của OWNER ở ruleset quyền không kéo theo bỏ qua luật chất lượng.
+- Cách này chỉ có tác dụng khi tác tử dùng tài khoản khác OWNER, không có quyền `admin` hay `maintain`, và máy chạy tác tử không giữ thông tin đăng nhập của OWNER.
+- Bị kẹt không merge được: OWNER chuyển đúng ruleset gây kẹt sang Disabled, merge, bật lại, xuất lại cấu hình, ghi giờ và lý do. Không thêm bypass `always`.
 
 Luật bảo vệ nhánh và thẻ có sẵn hay không tùy gói GitHub và loại repo: cần kiểm trên gói đang dùng. Tác tử không tự bật, tắt hay sửa các cài đặt này; LEAD chỉ đọc trạng thái và ghi vào khối `MERGE` hoặc một `RSK`.
