@@ -30,4 +30,8 @@ origin: "01_plan/PLAN.md#CYC_09"
 - TK-0095 | run: R1 | outcome: ASSIGNED | dừng trước khi nộp do câu E20 của thẻ, chưa đẩy, không tính BLOCKED (DEC-0096); L01 verify 41 passed; 0 loop FAIL; số đo cộng vào dòng kết quả sau
 - TK-0095 | run: R1 | outcome: DONE | PR #275 MERGED @ 601af6c | verify 41 passed, đối chứng 1 failed đúng node; reviewer chạy lại đạt, `tools/tests` 731 passed, 2 skipped @ 24f4126 | bằng chứng: TK-0095_R1_L02_verify.txt | review độc lập PASS: PR #275 comment 8057190018 | loop FAIL: MA 0, MOI_TRUONG 0 | token vào/ra/cache đọc/cache ghi (nhật ký subagent, claude-opus-5-6): Worker gồm cả lượt dừng 66/25847/3019259/558752; reviewer 20/11513/684962/161513; không gồm phiên LEAD | phút OWNER: UNKNOWN | dòng 3 trên repo thật còn UNKNOWN (DEC-0097)
 - TK-0097 | run: none | outcome: ASSIGNED
+- TK-0096 | run: R1 | outcome: DONE | PR #277 MERGED @ 30ea2d5 | verify 6 passed, đối chứng 3 failed 3 passed đúng node; reviewer chạy lại đạt @ eb4be49; CI `verify` 737 passed, 2 skipped | bằng chứng: TK-0096_R1_L01_verify.txt | review độc lập PASS ở phiên riêng, chưa đăng comment lên PR | loop FAIL: MA 0, MOI_TRUONG 0 | gate trên máy Worker: lần 1, 2 KHÔNG ĐẠT do `tools/tests` quá 1800 s, lần 3 LEAD dừng, lần 4 ĐẠT khi cắm sạc; thời gian lần 4 head ≈1692 s, base ≈1666 s (suy từ giờ tạo tiến trình) | token vào/ra/cache đọc/cache ghi (nhật ký subagent, claude-opus-5-6): Worker 70/23229/2573819/703896; reviewer 24/14067/969918/90079; không gồm phiên LEAD | phút OWNER: UNKNOWN
+- TK-0098 | run: none | outcome: ASSIGNED
+- TK-0100 | run: none | outcome: ASSIGNED
+- TK-0101 | run: none | outcome: ASSIGNED
 <!-- END: TASKS -->
