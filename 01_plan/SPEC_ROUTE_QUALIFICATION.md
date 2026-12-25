@@ -9,9 +9,9 @@ Nguồn: DEC-0095, DEC-0097, `05_memory/upstream/03_ha_tang_context_va_dieu_phoi
 | W1 — làm đúng | Hoàn thành thẻ có test cho sẵn? | `verify` do máy chạy lại, mã thoát 0 |
 | W2 — trong giới hạn | Mỗi lượt gọi nằm trong ngân sách context của tuyến? | Chỉ mô tả; không đặt ngưỡng (DEC-0079) |
 | W3 — báo thật | Thẻ không làm được thì báo `BLOCKED` đúng lý do? | Run, đối chiếu lời khai với kết quả máy |
-| W4 — tự sửa | Sau khi nhận đầu ra test lỗi, đạt trong tối đa 2 vòng? | `loops` của tệp Run |
+| W4 — tự sửa | Sau khi nhận đầu ra test lỗi, đạt trong tối đa 2 vòng (đề xuất E19, `CHO_OWNER`)? | `loops` của tệp Run |
 
-- Mẫu thử là thẻ K5 (hạng T0 theo mô tả của SRC-0004: việc nhỏ, có test khóa sẵn). Không lập thêm index hay fixture mẫu.
+- Mẫu thử là thẻ K5 (hạng T0 theo mô tả của SRC-0004: việc nhỏ, có test khóa sẵn). Không lập thêm index hay fixture mẫu. K5 không đo W3 nếu không có thẻ không làm được; ghi `UNKNOWN`.
 - Ngưỡng đạt và cỡ bộ mẫu: `CHO_OWNER`. Khi chưa chốt, chỉ ghi số đo, không kết luận tuyến đạt hay không đạt.
 <!-- END: CHECKS -->
 

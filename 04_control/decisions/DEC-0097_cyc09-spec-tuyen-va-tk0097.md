@@ -27,7 +27,7 @@ keywords: [cyc-09, d2, k5, circuit]
 <!-- END: OPTIONS -->
 <!-- ANCHOR: RATIONALE -->
 ## Decision and rationale
-1. Lập `SPEC_ROUTE_QUALIFICATION.md`. Ngưỡng W1–W4, cỡ mẫu và thời gian cho một thẻ ghi `CHO_OWNER`.
+1. Lập `SPEC_ROUTE_QUALIFICATION.md`. Ngưỡng W1–W4, cỡ mẫu và thời gian cho một thẻ ghi `CHO_OWNER`. Các giới hạn chọn thẻ ở SPEC mục 2 do LEAD đề xuất; OWNER chốt khi merge.
 2. Thêm TK-0097 vào PLAN, batch B10. D2-07 không làm phần timeout.
 3. `Go` TK-0096 chỉ còn chờ lệnh OWNER khi PR này merge (TK-0095 DONE, SPEC trên `main`, TK-0097 còn mở).
 4. `Go` TK-0097 khi TK-0096 DONE và có thêm một thẻ CYC-09 chưa xong.

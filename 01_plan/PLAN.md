@@ -80,8 +80,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_08_BATCHES -->
 <!-- ANCHOR: CYC_09 -->
 ## CYC-09
-- Đã DONE (DEC-0082 Đ9, DEC-0092): TK-0089, TK-0092, TK-0090, TK-0093 (PR #257), TK-0094 (PR #260), TK-0088 (PR #269), TK-0091 (PR #271). Mô tả thẻ gốc: `git show e2cf6a2:01_plan/PLAN.md`; TK-0088, TK-0091: `git show 6157f85:01_plan/PLAN.md`
-- TK-0095 | Sau cổng giữa kỳ: github_audit dòng 3 theo thiết kế hai ruleset (DEC-0093) | depends: TK-0091 | assignee: W1
+- Đã DONE (DEC-0082 Đ9, DEC-0092): TK-0089, TK-0092, TK-0090, TK-0093 (PR #257), TK-0094 (PR #260), TK-0088 (PR #269), TK-0091 (PR #271), TK-0095 (PR #275). Mô tả thẻ gốc: `git show e2cf6a2:01_plan/PLAN.md`; TK-0088, TK-0091: `git show 6157f85:01_plan/PLAN.md`; TK-0095: `git show 601af6c:01_plan/PLAN.md`
 - TK-0096 | D2-06 bản thu gọn: route_preflight chọn tuyến chính, dự phòng hoặc dừng (DEC-0095) | depends: TK-0095 | assignee: W1
 - TK-0097 | D2-07 bản thu gọn: free_circuit báo ngắt mạch từ danh sách lỗi hạ tầng (DEC-0097) | depends: TK-0096 | assignee: W1
 <!-- END: CYC_09 -->
