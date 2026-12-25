@@ -50,6 +50,7 @@ keywords: [cyc-09, d2, gd3, k5]
 4. Thử K5 chưa được phép; cần một DEC riêng trước Run đầu. Tham số OWNER đã chọn để DEC đó ghi: Worker là Haiku; một thẻ T0 trước rồi mới xét thẻ thứ hai; LEAD viết test trước và khóa `--frozen`; ngắt khi 3 lỗi trong 30 phút, nghỉ 60 phút.
 5. Chưa có kết quả K5 hợp lệ thì giữ CYC-09 mở, không đóng theo Đ15, không tạo `CYC-09_PASS`. Riêng CYC-09, mục này thay Đ15 của DEC-0082 ở phần đóng khi chưa đạt T. OWNER đổi được bằng DEC sau.
 6. PLAN: gom TK-0088, TK-0091 vào dòng đã DONE; bỏ các dòng batch của CYC-03 đến CYC-08 (chu kỳ đã đóng), giữ neo và tiêu đề. Bản cũ: `git show 6157f85:01_plan/PLAN.md`.
+7. Ghi số đo: từ TK-0095, LEAD ghi vào dòng kết quả của mỗi Run trong `CYC-09.md`: token (vào/ra/cache, tách Worker và reviewer, kèm nguồn), số loop `FAIL` loại `MA` và loại `MOI_TRUONG`, số phút OWNER tự khai (DEC-0082 Đ7). Không có nguồn thì ghi `UNKNOWN`, không ước lượng. `UNKNOWN` không chặn `Go`, review, merge hay DONE. Số này chỉ mô tả; phép đo thay thế và cách kết luận M chốt ở DEC cho thử K5.
 <!-- END: RATIONALE -->
 <!-- ANCHOR: CONSEQUENCES -->
 ## Consequences
