@@ -1,7 +1,9 @@
 import json
 import os
+import subprocess
 from pathlib import Path
 
+from tools import validate
 from tools.batch_check import check_plan, main, normalize_scope, scopes_overlap
 
 PLAN = """---
@@ -252,3 +254,44 @@ def test_live_plan_passes_and_early_cycles_are_sequential():
         one = check_plan(root / "01_plan" / "PLAN.md", root / "02_work" / "tasks", cycle)
         assert one["ok"]
         assert one["sequential"] == []
+
+
+def test_validate_reports_wait_extra_for_unscheduled_task_card(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+
+    def git(*args):
+        identity = ["-c", "user.name=tester", "-c", "user.email=tester@localhost", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", *identity, *args], check=True, capture_output=True)
+
+    def strict():
+        git("add", "-A")
+        git("commit", "-q", "--allow-empty", "-m", "fixture")
+        code = validate.main(["--base", "HEAD", "--strict", "--json"])
+        return code, json.loads(capsys.readouterr().out)["issues"]
+
+    def extras():
+        return [item for item in check_plan(plan_path, tmp_path / "02_work" / "tasks")["violations"] if item["rule"] == "WAIT_EXTRA"]
+
+    git("init", "-q")
+    plan = PLAN.replace("id: PLAN\n", "id: PLAN\nbased_on: [DEC-0001]\n")
+    plan_path = write(tmp_path / "01_plan" / "PLAN.md", plan)
+    write(tmp_path / "04_control" / "decisions" / "DEC-0001_a.md", "---\nschema: 1\n---\n## Status\n- 2026-11-01 | ACTIVE\n")
+    for cycle, ids in {"CYC-01": ["TK-0001", "TK-0002"], "CYC-03": ["TK-0101", "TK-0102", "TK-0103"]}.items():
+        write(tmp_path / "02_work" / "cycles" / (cycle + ".md"), "<!-- ANCHOR: TASKS -->\n<!-- END: TASKS -->\n")
+        for task_id in ids:
+            card = task_text(task_id, ["tools/" + task_id + ".py"]).replace("schema: 1\n", "schema: 1\norigin: DEC-0001\n")
+            write(tmp_path / "02_work" / "tasks" / cycle / (task_id + ".md"), card)
+    code, issues = strict()
+    path = "02_work/tasks/CYC-03/TK-0103.md"
+    reported = [(item["code"], item["path"]) for item in issues]
+    assert reported == [("WAIT_EXTRA", path)], "validate must report WAIT_EXTRA for TK-0103 absent from the PLAN batch schedule"
+    assert code == 1
+    assert "TK-0103" in issues[0]["detail"] and "PLAN batch schedule" in issues[0]["detail"]
+    assert [(item["tasks"], item["paths"], item["message"]) for item in extras()] == [(["TK-0103"], [path], issues[0]["detail"])]
+    gate = write(tmp_path / "04_control" / "gates" / "CYC-03_PASS.md", "closed\n")
+    assert extras() == []
+    assert strict() == (0, [])
+    gate.unlink()
+    write(plan_path, plan.replace("TK-0101, TK-0102 |", "TK-0101, TK-0102, TK-0103 |"))
+    assert extras() == []
+    assert strict() == (0, [])

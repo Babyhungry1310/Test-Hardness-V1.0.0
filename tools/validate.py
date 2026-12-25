@@ -4,6 +4,8 @@ import os
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
 import unicodedata
 from pathlib import Path
 import importlib.util
@@ -21,6 +23,9 @@ REVIEW = 'CAN_KIEM_TRA'
 _SPEC = importlib.util.spec_from_file_location('c_checks', Path(__file__).with_name('c_checks.py'))
 c_checks = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(c_checks)
+_SPEC = importlib.util.spec_from_file_location('batch_check', Path(__file__).with_name('batch_check.py'))
+batch_check = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(batch_check)
 yaml = YAML(typ='safe')
 def git(*args, allow_missing=False):
     env = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
@@ -327,6 +332,17 @@ def c9(base):
             if not ok:
                 add('R6', PLAN, 'FAIL', detail)
     return items
+def unscheduled():
+    if not tree('HEAD', PLAN) or not tree('HEAD', '02_work/tasks'):
+        return []
+    paths = [PLAN, '02_work/tasks'] + (['04_control/gates'] if tree('HEAD', '04_control/gates') else [])
+    with tempfile.TemporaryDirectory() as temp:
+        archive = Path(temp) / 'head.tar'
+        git('archive', '--format=tar', '-o', str(archive), 'HEAD', '--', *paths)
+        with tarfile.open(archive) as stream:
+            stream.extractall(temp, filter='data')
+        result = batch_check.check_plan(Path(temp) / PLAN, Path(temp) / '02_work/tasks')
+    return [{'code': 'WAIT_EXTRA', 'path': row['paths'][0], 'detail': row['message']} for row in result['violations'] if row['rule'] == 'WAIT_EXTRA']
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--base', default='origin/main')
@@ -341,6 +357,7 @@ def main(argv=None):
         issues = check(args.base)
         checks9 = c9(args.base)
         issues.extend(checks9)
+        issues.extend(unscheduled())
         if args.drift:
             import importlib.util
             spec = importlib.util.spec_from_file_location('drift_check', Path(__file__).with_name('drift_check.py'))
@@ -358,7 +375,7 @@ def main(argv=None):
             issues.extend(module.check(args.base, branch=branch, open_lead=count))
             if not branch:
                 issues.append({'code': 'BRANCH_UNKNOWN', 'path': '', 'detail': 'detached HEAD: provide --branch', 'level': 'WARN'})
-    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+    except (OSError, UnicodeError, ValueError, TypeError, batch_check.YAMLError) as exc:
         if args.json:
             print(json.dumps({'status': 'ERROR', 'error': str(exc)}, ensure_ascii=False))
         else:

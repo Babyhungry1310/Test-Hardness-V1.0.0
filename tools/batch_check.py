@@ -8,12 +8,15 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from ruamel.yaml.error import YAMLError
+
 from tools.model_check import anchor_body, load_front_matter
 
 TASK_ID = re.compile(r"TK-\d{4}")
 CYCLE_ID = re.compile(r"CYC-\d{2}")
 BATCH_LINE = re.compile(r"^- (?P<batch>B\d+) \| tasks: (?P<tasks>.+?) \| after: (?P<after>\S+)\s*$")
 PLAN_TASK = re.compile(r"^- (TK-\d{4}) \|")
+BATCH_ANCHOR = re.compile(r"<!-- ANCHOR: CYC_(\d{2})_BATCHES -->")
 SHARED_NAMES = {
     "pytest.ini",
     "pyproject.toml",
@@ -188,7 +191,7 @@ def load_tasks(tasks_dir):
     for path in sorted(root.rglob("TK-*.md")):
         try:
             data, _body = load_front_matter(path)
-        except (OSError, UnicodeError, ValueError) as exc:
+        except (OSError, UnicodeError, ValueError, YAMLError) as exc:
             errors.append(issue(0, str(exc) + ": " + path.name))
             continue
         task_id = data.get("id") or path.stem
@@ -360,6 +363,22 @@ def pair_issues(left, right, tasks=None):
     return found
 
 
+def extra_cards(body, plan_path, tasks_dir, cycle=None):
+    gates = Path(plan_path).resolve().parent.parent / "04_control" / "gates"
+    found = []
+    for number in sorted(set(BATCH_ANCHOR.findall(body))):
+        name = "CYC-" + number
+        if cycle not in (None, name) or (gates / (name + "_PASS.md")).is_file():
+            continue
+        batches, _errors = parse_batches(body, name)
+        scheduled = {task_id for batch in batches or [] for task_id in batch["tasks"]}
+        for path in sorted((Path(tasks_dir) / name).glob("TK-*.md")):
+            if path.stem not in scheduled:
+                message = path.stem + " has a task card but is absent from the PLAN batch schedule of " + name
+                found.append(issue("WAIT_EXTRA", message, tasks=[path.stem], paths=["02_work/tasks/" + name + "/" + path.name]))
+    return found
+
+
 def check_plan(plan_path, tasks_dir, cycle=None):
     body, cycles = load_plan(plan_path)
     tasks, errors = load_tasks(tasks_dir)
@@ -376,6 +395,7 @@ def check_plan(plan_path, tasks_dir, cycle=None):
                 sequential.append({"cycle": name, "tasks": row.get("tasks", [])})
             else:
                 violations.append(row)
+    violations.extend(extra_cards(body, plan_path, tasks_dir, cycle))
     return {
         "ok": not violations,
         "violations": violations,
