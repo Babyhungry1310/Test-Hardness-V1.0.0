@@ -2,16 +2,17 @@ PHASE: EXECUTE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-25, main @ eaa715f)
+## Handover board (updated: 2026-12-25, main @ 6157f85)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
-- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ3 sau cổng giữa kỳ GO (DEC-0094) | TK-0089 R2 DONE (PR #243); TK-0092 R2 DONE (PR #250); TK-0090 R2 DONE (PR #255); TK-0093 R1 DONE (PR #257 @ a2c2182); TK-0094 R1 DONE (PR #260 @ e2cf6a2); TK-0088 R1 DONE (PR #269 @ d9cebd4); TK-0091 R1 DONE (PR #271 @ eaa715f); TK-0095 ASSIGNED (PR #266 @ e65e37b)
+- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ3 sau cổng giữa kỳ GO (DEC-0094) | TK-0089 R2 DONE (PR #243); TK-0092 R2 DONE (PR #250); TK-0090 R2 DONE (PR #255); TK-0093 R1 DONE (PR #257 @ a2c2182); TK-0094 R1 DONE (PR #260 @ e2cf6a2); TK-0088 R1 DONE (PR #269 @ d9cebd4); TK-0091 R1 DONE (PR #271 @ eaa715f); TK-0095 ASSIGNED (PR #266 @ e65e37b); TK-0096 ASSIGNED
 ### 2. Open risks
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
 ### 3. Recent decisions
+- DEC-0095 | ACTIVE | CYC-09: bảng D2 sang TK sau cổng giữa kỳ
 - DEC-0094 | ACTIVE | CYC-09: cổng giữa kỳ, kết luận GO
 - DEC-0093 | ACTIVE | CYC-09: DEC sau K4, giữ quyền merge cho OWNER bằng hai ruleset
 - DEC-0092 | ACTIVE | CYC-09: ghi nhận TK-0093/0094 và chuẩn bị PT-5 TK-0091
@@ -20,11 +21,10 @@ PROFILE: SHORT
 - DEC-0089 | ACTIVE | CYC-09: thẻ TK-0088, gói TK0087 V2.6 và bốn ca nghiệm thu
 - DEC-0088 | ACTIVE | CYC-09: cập nhật PLAN, tách PT-3 và phạm vi workflow của TK-0093
 - DEC-0087 | ACTIVE | TK-0092 R2: ghi nhận sai lệch và khắc phục hồ sơ
-- DEC-0086 | ACTIVE | Model metadata and independent review: scoped CYC-09 amendments
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự §4.2; cổng giữa kỳ theo DEC-0082#ACCEPTANCE. Cổng giữa kỳ GO (DEC-0094); reviewer ở phiên độc lập.
-- Run kế: chưa có. LEAD lập bảng D2 → TK (PR `lead/` riêng); TK-0095 chỉ được xét `Go` khi có thêm một thẻ CYC-09 chưa xong trên main (DEC-0093). Đã đạt N, chưa đạt T (DEC-0082 B8). OWNER còn phải bỏ scope `workflow` của token tác tử (DEC-0093 mục 8).
+- Run kế: TK-0095 đủ điều kiện để OWNER xét `Go`; chưa có `Go`. Sau đó LEAD viết SPEC_ROUTE_QUALIFICATION và thẻ TK-0097 (bảng D2: DEC-0095), rồi TK-0096. Thử K5 cần DEC riêng. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. OWNER còn phải bỏ scope `workflow` của token tác tử (DEC-0093 mục 8).
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4: DEC-0093 đã lập, TK-0095 đã lập; O-1 đã làm 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`; phép kiểm OWNER merge đạt (PR #267); RSK-0004 `CLOSED`. `.github/` là 🔒.
 - Không đổi cài đặt GitHub ngoài DEC-0093 (DEC-0082 B9); tác tử không merge được `main`, chỉ OWNER merge.
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).
