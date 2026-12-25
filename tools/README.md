@@ -73,6 +73,12 @@ OWNER chạy một lần cho mỗi bản clone: `git config core.hooksPath tools
 - Lệnh mẫu: `python tools/clean_list.py --help` (mã thoát: 0). Mã thoát: 0 thành công, 2 lỗi đối số/repo hoặc yêu cầu `--delete`.
 - Đầu vào / Đầu ra: Vào `--repo <dir>`, `--prs <json>`, `--out <file>` (ngoài repo), `--json`. Ra báo cáo phân loại kèm mã hash hoặc JSON.
 - Không làm: Không xóa nhánh/worktree (chế độ xóa chưa làm / trả mã 2), không sửa ref Git.
+### `tools/free_circuit.py`
+- Mục đích: Từ các thời điểm lỗi hạ tầng do LEAD khai, báo mạch của một tuyến là `CLOSED` hoặc `OPEN`.
+- Lệnh mẫu: `python -X utf8 tools/free_circuit.py <input.json> --max-errors 3 --window-min 30 --cooldown-min 60`. Mã thoát: 0 `CLOSED`, 1 `OPEN`, 2 `INPUT_ERROR`. Cả ba tùy chọn bắt buộc, là số nguyên dương.
+- Đầu vào: `{"now": "2026-12-25T10:00:00+07:00", "errors": []}`; mọi thời điểm theo ISO 8601 có độ lệch UTC, `errors` không được muộn hơn `now`.
+- Đầu ra: Một dòng JSON gồm `circuit`, `reopen_at`, `reason`; `reopen_at` là giờ UTC khi `OPEN`, còn lại là `null`.
+- Không làm: Không đọc đồng hồ máy, không gọi mạng, không ghi tệp, không có ngưỡng mặc định.
 ### `tools/github_audit.py`
 - Mục đích: Đối chiếu cấu hình bảo vệ nhánh/thẻ phía GitHub từ dữ liệu dump JSON với `MAIN_PROTECTION.md#GITHUB_RULES`.
 - Lệnh mẫu: `python tools/github_audit.py --help` (mã thoát: 0). Mã thoát: 0 tất cả 9 quy tắc PASS, 1 có FAIL/UNKNOWN, 2 lỗi thư mục/dữ liệu.

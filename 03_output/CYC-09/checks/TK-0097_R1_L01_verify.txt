@@ -1,0 +1,20 @@
+base: b6e909be826c3f4ff41889e620af38d08ba41065
+tested: 6df14a638c708e240273e230d07d4aa5cbede3db
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_free_circuit.py
+exit: 0
+collected: 6
+FAILED none
+---
+......  [100%]
+6 passed in 8.17s
+Moi truong: win32; Git Bash; python 3.14.5; pytest 9.1.1; COLUMNS=300; PYTHONDONTWRITEBYTECODE=1.
+Verify: 2026-12-25 19:24:48 +0700 -> 2026-12-25 19:24:59 +0700.
+Doi chung: ban sao cach ly cua 6df14a638c708e240273e230d07d4aa5cbede3db, chi bo gioi han tren cua cua so (if last - first <= window) trong decide; cung lenh verify; exit 1; thu thap 6.
+FAILED tools/tests/test_free_circuit.py::test_threshold_opens_circuit - AssertionError: assert (1, 'OPEN', '...:50:00+00:00') == (1, 'OPEN', '...:10:00+00:00')
+FAILED tools/tests/test_free_circuit.py::test_window_boundary - AssertionError: window_boundary
+2 failed, 4 passed in 8.40s
+Khoi phuc cong cu trong cung ban sao: cung lenh verify; exit 0; 6 passed in 7.76s.
+Dot bien them, moi lan mot thay doi: cua so < thay <= 1 failed; cooldown <= thay < 1 failed; lay trigger dau 1 failed; bo sap xep 1 failed; nguong N-1 2 failed.
+Doi chieu decide voi dinh nghia trigger trong the: 40000 bo ngau nhien, khong lech.
+Strict duoc tinh: chay tren cay nop co du tep Run va bang chung; ma cay va ket qua ghi o than PR theo DEC-0096 muc 5.
+N=0 do LEAD xac minh.
