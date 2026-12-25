@@ -12,10 +12,11 @@ outputs:
 evidence:
   - 03_output/CYC-09/checks/TK-0099_R1_counterexample.txt
   - 03_output/CYC-09/checks/TK-0099_R1_L01_verify.txt
+  - 03_output/CYC-09/checks/TK-0099_R1_gate.txt
 done_check:
   - "1 → 03_output/CYC-09/checks/TK-0099_R1_L01_verify.txt"
   - "1 → 03_output/CYC-09/checks/TK-0099_R1_counterexample.txt"
-  - "2 → 03_output/CYC-09/checks/TK-0099_R1_L01_verify.txt"
+  - "2 → 03_output/CYC-09/checks/TK-0099_R1_gate.txt"
 loops:
   - "L01 | PASS | loai=MA sha=c573ce6"
 deviations:
