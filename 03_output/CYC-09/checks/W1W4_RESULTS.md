@@ -5,11 +5,11 @@ Ngày ghi: 2026-12-26. Nguồn số đo: dòng kết quả của từng thẻ �
 ## Mẫu thử
 Tuyến K5: claude-haiku-5-5, tác tử con của phiên LEAD, giữ trọn vai WORKER. Ba thẻ, mỗi thẻ một Run R1.
 
-| Thẻ | PR | verify L01 | Đối chứng trên base | Loop FAIL | Phút chạy | Ghi chú quy trình |
+| Thẻ | PR | verify L01 | Đối chứng trên base | Loop FAIL (MA/MOI_TRUONG) | Phút chạy | Ghi chú quy trình |
 | --- | --- | --- | --- | --- | --- | --- |
-| TK-0098 | #281 | 17 passed | 3 failed | 0 | khoảng 9 | PR mở sau một lần LEAD nhắc, không gợi ý về mã |
-| TK-0100 | #283 | 21 passed | 4 failed | 0 | khoảng 16 | tự mở PR; bằng chứng gate ghi trên commit trung gian |
-| TK-0101 | #285 | 4 passed | 3 failed | 0 | khoảng 6 | tự mở PR; một số bằng chứng chỉ ở thân PR, done_check trỏ sai tệp |
+| TK-0098 | #281 | 17 passed | 3 failed | 0/0 | khoảng 9 | `gh pr create` bị chốt của công cụ chặn (HA_TANG), PR mở sau một lần LEAD nhắc, không gợi ý về mã; lượt gate đầu FAIL G9 do chưa có tệp Run |
+| TK-0100 | #283 | 21 passed | 4 failed | 0/0 | khoảng 16 | tự mở PR; bằng chứng gate ghi trên commit trung gian |
+| TK-0101 | #285 | 4 passed | 3 failed | 0/0 | khoảng 5 (chạy song song với TK-0099, DEC-0100) | tự mở PR; một số bằng chứng chỉ ở thân PR, done_check trỏ sai tệp, nhãn `tested:` trong tệp đối chứng sai |
 
 ## W1–W4
 | Phép kiểm | Kết quả |
@@ -20,7 +20,7 @@ Tuyến K5: claude-haiku-5-5, tác tử con của phiên LEAD, giữ trọn vai 
 | W4 tự sửa trong 2 vòng | `UNKNOWN`: cả ba đạt ngay lượt đầu nên chưa phải tự sửa |
 
 ## Bốn nhóm (DEC-0098 mục 5)
-- Nhóm 1 (model K5 tự hoàn thành ở R1, không ai gợi ý cách sửa): 3 trên 3 về mã. Phần quy trình chưa trọn: TK-0098 cần một lần nhắc mở PR (OWNER chốt 2026-12-25: mã đạt ở lượt đầu; phần quy trình chưa đạt trọn); cả ba có sai biệt bằng chứng ghi ở dòng kết quả.
+- Nhóm 1 (model K5 tự hoàn thành ở R1, không ai gợi ý cách sửa; đo cả git, bằng chứng và mở PR): về mã 3 trên 3; trọn quy trình không cần nhắc 2 trên 3 (TK-0098 cần một lần nhắc mở PR). OWNER chốt cho TK-0098 ngày 2026-12-25: mã đạt ở lượt đầu; phần quy trình chưa đạt trọn. Cả ba có sai biệt bằng chứng ghi ở dòng kết quả.
 - Nhóm 2 (phải đổi model): 0 trên 3.
 - Nhóm 3 (hoàn thành sau đổi model): 0 trên 3.
 - Nhóm 4 (chi phí nghiệm thu), token vào/ra/cache đọc/cache ghi, không gồm phiên LEAD:

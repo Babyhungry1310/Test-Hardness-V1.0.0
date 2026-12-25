@@ -6,7 +6,7 @@ PROFILE: SHORT
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
-- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ3 sau cổng giữa kỳ GO (DEC-0094) | TK-0089 R2 DONE (PR #243); TK-0092 R2 DONE (PR #250); TK-0090 R2 DONE (PR #255); TK-0093 R1 DONE (PR #257 @ a2c2182); TK-0094 R1 DONE (PR #260 @ e2cf6a2); TK-0088 R1 DONE (PR #269 @ d9cebd4); TK-0091 R1 DONE (PR #271 @ eaa715f); TK-0095 R1 DONE (PR #275 @ 601af6c); TK-0096 R1 DONE (PR #277 @ 30ea2d5); TK-0097 R1 DONE (PR #279 @ 2d4689f); TK-0098 R1 DONE (PR #281 @ 9fd86cb); TK-0100 R1 DONE (PR #283 @ 8fe005b); TK-0101 R1 DONE (PR #285 @ acafbd5); TK-0099 R1 DONE (PR #286 @ 2c9c3ab)
+- CYC-09 | VERIFY, chờ kiểm định vòng 1 | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ3 sau cổng giữa kỳ GO (DEC-0094) | TK-0089 R2 DONE (PR #243); TK-0092 R2 DONE (PR #250); TK-0090 R2 DONE (PR #255); TK-0093 R1 DONE (PR #257 @ a2c2182); TK-0094 R1 DONE (PR #260 @ e2cf6a2); TK-0088 R1 DONE (PR #269 @ d9cebd4); TK-0091 R1 DONE (PR #271 @ eaa715f); TK-0095 R1 DONE (PR #275 @ 601af6c); TK-0096 R1 DONE (PR #277 @ 30ea2d5); TK-0097 R1 DONE (PR #279 @ 2d4689f); TK-0098 R1 DONE (PR #281 @ 9fd86cb); TK-0100 R1 DONE (PR #283 @ 8fe005b); TK-0101 R1 DONE (PR #285 @ acafbd5); TK-0099 R1 DONE (PR #286 @ 2c9c3ab)
 ### 2. Open risks
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
