@@ -1,0 +1,19 @@
+base: f55271b19b8c91a8fa0a9b32d60de12feb2ab249
+tested: 3863d927f30cbddcf0a827ca12a8a3309f2f31ce
+cmd: python -X utf8 -m pytest -q -rf tools/tests/test_batch_check.py
+exit: 0
+collected: 13
+FAILED none
+---
+.............                                                            [100%]
+13 passed in 18.75s
+Moi truong: win32; Git Bash; python 3.14.5; pytest 9.1.1; COLUMNS=300; PYTHONDONTWRITEBYTECODE=1; khong dat PYTHONUNBUFFERED.
+Verify: 2026-12-25 08:32:26 +0700 -> 2026-12-25 08:32:46 +0700.
+Doi chung: ban sao cach ly cua 3863d927f30cbddcf0a827ca12a8a3309f2f31ce, chi bo dong violations.extend(extra_cards(...)) trong check_plan; cung lenh verify; exit 1.
+FAILED tools/tests/test_batch_check.py::test_validate_reports_wait_extra_for_unscheduled_task_card - AssertionError: validate must report WAIT_EXTRA for TK-0103 absent from the PLAN batch schedule
+1 failed, 12 passed in 4.34s
+PLAN that: python -X utf8 tools/batch_check.py --plan 01_plan/PLAN.md --tasks 02_work/tasks --json; exit 0; dau ra trung voi batch_check.py cua base; sequential la CYC-01 va CYC-02.
+{"ok": true, "violations": [], "sequential": [{"cycle": "CYC-01", "tasks": ["TK-0001", "TK-0002", "TK-0004"]}, {"cycle": "CYC-02", "tasks": []}]}
+Strict tren snapshot cach ly (cha f55271b19b8c91a8fa0a9b32d60de12feb2ab249, cay cc8e51b94c74008c6b76d32ef2ab859e15baff7a): python -X utf8 tools/validate.py --base f55271b19b8c91a8fa0a9b32d60de12feb2ab249 --strict --drift --open-lead 0 --branch task/TK-0091-R1 --json; exit 0
+{"status": "PASS", "c9": "PASS", "issues": []}
+N=0 do LEAD xac minh.
