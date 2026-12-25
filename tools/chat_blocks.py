@@ -14,7 +14,7 @@ GROUPS = {
     "MERGE": [("pr", "type"), ("checks",), ("done", "tests"), ("deviations",), ("protected",), ("order",)],
     "REVIEW": [("cycle", "verdict"), ("tasks", "pass", "fail"), ("record",)],
 }
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 KEY = re.compile(r"^([A-Za-z_]+):\s*(.*)$")
 CELL_SEP = re.compile(r"^:?-{3,}:?$")
 
@@ -37,15 +37,26 @@ def text_lines(text):
     return raw
 
 
+def closes_fence(line, opener):
+    stripped = line.strip()
+    return len(stripped) >= len(opener) and stripped == opener[0] * len(stripped)
+
+
 def code_flags(lines):
     flags = []
-    active = False
+    opener = None
     for line in lines:
-        if FENCE.match(line):
-            flags.append(True)
-            active = not active
+        if opener is None:
+            match = FENCE.match(line)
+            if match:
+                opener = match.group(1)
+                flags.append(True)
+            else:
+                flags.append(False)
         else:
-            flags.append(active)
+            flags.append(True)
+            if closes_fence(line, opener):
+                opener = None
     return flags
 
 

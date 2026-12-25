@@ -1,0 +1,56 @@
+command: COLUMNS=300 python -X utf8 -m pytest -q -rf tools/tests/test_chat_blocks_fence.py tools/tests/test_chat_blocks.py (counterexample on unchanged tool)
+commit: b98f18b5ac9773da4e2c6f386c81e616d55c38bc (base, unchanged tools/chat_blocks.py)
+time: 2026-12-25T22:19:18+07:00
+FFFF.................                                                                                                                                                                                                                                                                                [100%]
+================================================================================================================================================ FAILURES =================================================================================================================================================
+______________________________________________________________________________________________________________________________ test_tilde_line_does_not_close_backtick_fence ______________________________________________________________________________________________________________________________
+
+    def test_tilde_line_does_not_close_backtick_fence():
+>       assert codes(TICK, TILDE, *TABLE, TICK) == [], "fence_marker"
+E       AssertionError: fence_marker
+E       assert ['table', 'mi...'missing_key'] == []
+E         
+E         Left contains 3 more items, first extra item: 'table'
+E         Use -v to get more diff
+
+tools\tests\test_chat_blocks_fence.py:33: AssertionError
+______________________________________________________________________________________________________________________________ test_backtick_line_does_not_close_tilde_fence ______________________________________________________________________________________________________________________________
+
+    def test_backtick_line_does_not_close_tilde_fence():
+>       assert codes(TILDE, TICK, *TABLE, TILDE) == [], "fence_marker"
+E       AssertionError: fence_marker
+E       assert ['table', 'mi...'missing_key'] == []
+E         
+E         Left contains 3 more items, first extra item: 'table'
+E         Use -v to get more diff
+
+tools\tests\test_chat_blocks_fence.py:37: AssertionError
+______________________________________________________________________________________________________________________________ test_shorter_line_does_not_close_longer_fence ______________________________________________________________________________________________________________________________
+
+    def test_shorter_line_does_not_close_longer_fence():
+>       assert codes(TICK + "`", TICK, *TABLE[:2], TICK, TICK + "`") == [], "fence_length"
+E       AssertionError: fence_length
+E       assert ['table'] == []
+E         
+E         Left contains one more item: 'table'
+E         Use -v to get more diff
+
+tools\tests\test_chat_blocks_fence.py:41: AssertionError
+_____________________________________________________________________________________________________________________________ test_line_with_info_string_does_not_close_fence _____________________________________________________________________________________________________________________________
+
+    def test_line_with_info_string_does_not_close_fence():
+>       assert codes(TICK, TICK + "python", *TABLE, TICK) == [], "fence_info"
+E       AssertionError: fence_info
+E       assert ['table', 'mi...'missing_key'] == []
+E         
+E         Left contains 3 more items, first extra item: 'table'
+E         Use -v to get more diff
+
+tools\tests\test_chat_blocks_fence.py:45: AssertionError
+========================================================================================================================================= short test summary info =========================================================================================================================================
+FAILED tools/tests/test_chat_blocks_fence.py::test_tilde_line_does_not_close_backtick_fence - AssertionError: fence_marker
+FAILED tools/tests/test_chat_blocks_fence.py::test_backtick_line_does_not_close_tilde_fence - AssertionError: fence_marker
+FAILED tools/tests/test_chat_blocks_fence.py::test_shorter_line_does_not_close_longer_fence - AssertionError: fence_length
+FAILED tools/tests/test_chat_blocks_fence.py::test_line_with_info_string_does_not_close_fence - AssertionError: fence_info
+4 failed, 17 passed in 1.40s
+exit 1
