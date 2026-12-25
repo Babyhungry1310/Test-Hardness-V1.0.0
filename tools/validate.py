@@ -20,6 +20,7 @@ CLOSED = re.compile(r'^- (TK-\d{4}) \|.*\|\s*outcome:\s*(?:DONE|CANCELLED)\s*(?:
 STATUS = re.compile(r'^- (\d{4}-\d{2}-\d{2}) \| ([^|]*?)\s*(?:\|.*)?$')
 PLAN = '01_plan/PLAN.md'
 REVIEW = 'CAN_KIEM_TRA'
+RECORD_ONLY = {'MODEL_UNKNOWN', 'SAME_MODEL'}
 _SPEC = importlib.util.spec_from_file_location('c_checks', Path(__file__).with_name('c_checks.py'))
 c_checks = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(c_checks)
@@ -382,7 +383,8 @@ def main(argv=None):
             print(f'ERROR: {exc}', file=sys.stderr)
         return 2
     result9 = 'FAIL' if any(i['level'] == 'FAIL' for i in checks9) else REVIEW if checks9 else 'PASS'
-    status = result9 if checks9 else 'WARN' if issues else 'PASS'
+    blocking = [i for i in issues if i['code'] not in RECORD_ONLY]
+    status = result9 if checks9 else 'WARN' if blocking else 'PASS'
     if args.json:
         print(json.dumps({'status': status, 'c9': result9, 'issues': issues}, ensure_ascii=False))
     else:
@@ -390,6 +392,6 @@ def main(argv=None):
         print(f'C9 {result9}')
         for issue in issues:
             print(f"{issue['code']}: {issue['path']}: {issue['detail']}")
-    return 1 if checks9 or (args.strict and issues) else 0
+    return 1 if checks9 or (args.strict and blocking) else 0
 if __name__ == '__main__':
     sys.exit(main())

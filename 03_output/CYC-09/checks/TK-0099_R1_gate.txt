@@ -1,0 +1,18 @@
+base: ac7e4e5ad70ec422650e07a68bd73e99df12bc6e
+tested: 3c10a7687f604bd148b3321bc90287aa28267b8c
+cmd: python -X utf8 tools/gate.py --base ac7e4e5ad70ec422650e07a68bd73e99df12bc6e --head 3c10a7687f604bd148b3321bc90287aa28267b8c --task TK-0099 --branch task/TK-0099-R1 --run-verify --frozen tools/tests/test_validate_model_metadata.py=5541998fe693 --timeout 1800
+exit: 0
+---
+GATE TK-0099 ac7e4e5ad70e..3c10a7687f60: ĐẠT · FAIL: - · WARN: G11
+  G11 WARN: PR chạm ['tools/README.md', 'tools/tests/test_validate_model_metadata.py', 'tools/validate.py'] nhưng chưa chạy tools/tests (thêm --run-tools-tests)
+Chay: 2026-12-25T23:27:29+07:00 -> 2026-12-25T23:32:04+07:00.
+Chi tiet tung muc: chay lai cung commit voi --json-out, khong --run-verify; exit 0.
+G1 PASS 3 path trong scope; 3 file run/bằng chứng
+G2 PASS 2 commit đều của conchonomoconmeo-AIAIAI
+G3 PASS sổ chỉ thêm dòng; Status DEC đúng ngữ pháp
+G4 PASS UTF-8, không BOM, không CRLF, không NUL, không mã ANSI
+G5 PASS scan bằng tools/ của base: không có hit mới; kế thừa: tools/README.md: WARN, kế thừa 1, mới 0
+G6 PASS 1 file khớp hash bản nháp
+G9 PASS run: ['02_work/runs/TK-0099_R1_DONE.md']
+G10 PASS 1 file run qua run.schema.json
+G8 PASS nhánh task/TK-0099-R1

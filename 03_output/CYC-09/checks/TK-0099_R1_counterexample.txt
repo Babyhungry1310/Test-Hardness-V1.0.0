@@ -1,0 +1,12 @@
+base: ac7e4e5ad70ec422650e07a68bd73e99df12bc6e
+tested: ac7e4e5ad70ec422650e07a68bd73e99df12bc6e (tools/validate.py chua doi, chi them tep test khoa)
+cmd: COLUMNS=300 python -X utf8 -m pytest -q -rf -p no:cacheprovider tools/tests/test_validate_model_metadata.py
+exit: 1
+collected: 4
+FAILED tools/tests/test_validate_model_metadata.py::test_unknown_model_does_not_block - AssertionError: model_metadata
+FAILED tools/tests/test_validate_model_metadata.py::test_same_model_does_not_block - AssertionError: model_metadata
+---
+E       assert (1, 'WARN', {'MODEL_UNKNOWN'}) == (0, 'PASS', {'MODEL_UNKNOWN'})
+E       assert (1, 'WARN', {'SAME_MODEL'}) == (0, 'PASS', {'SAME_MODEL'})
+2 failed, 2 passed in 20.23s
+Chay: 2026-12-25T23:19:45+07:00 -> 2026-12-25T23:20:07+07:00.
