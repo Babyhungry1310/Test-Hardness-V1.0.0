@@ -2,9 +2,10 @@
 schema: 1
 id: PLAN
 date: 2026-11-12
-based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092, DEC-0093]
+based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017, DEC-0019, DEC-0020, DEC-0021, DEC-0026, DEC-0031, DEC-0033, DEC-0036, DEC-0082, DEC-0088, DEC-0089, DEC-0090, DEC-0092, DEC-0093, DEC-0094, DEC-0095]
 ---
 ## Status (newest first)
+- 2026-12-25 | ACTIVE | version: 20
 - 2026-12-24 | ACTIVE | version: 19
 - 2026-12-24 | ACTIVE | version: 18
 - 2026-12-24 | ACTIVE | version: 17
@@ -40,10 +41,6 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_03 -->
 <!-- ANCHOR: CYC_03_BATCHES -->
 ## CYC-03 batches
-- B1 | tasks: TK-0006, TK-0007, TK-0008 | after: none
-- B2 | tasks: TK-0027, TK-0032, TK-0034 | after: B1
-- B3 | tasks: TK-0035 | after: B2
-- B4 | tasks: TK-0018 | after: B3
 <!-- END: CYC_03_BATCHES -->
 <!-- ANCHOR: CYC_04 -->
 ## CYC-04
@@ -51,9 +48,6 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_04 -->
 <!-- ANCHOR: CYC_04_BATCHES -->
 ## CYC-04 batches
-- B1 | tasks: TK-0009 | after: none
-- B2 | tasks: TK-0010, TK-0019 | after: B1
-- B3 | tasks: TK-0029 | after: B2
 <!-- END: CYC_04_BATCHES -->
 <!-- ANCHOR: CYC_05 -->
 ## CYC-05
@@ -61,7 +55,6 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_05 -->
 <!-- ANCHOR: CYC_05_BATCHES -->
 ## CYC-05 batches
-- B1 | tasks: TK-0011, TK-0012, TK-0020, TK-0021 | after: none
 <!-- END: CYC_05_BATCHES -->
 <!-- ANCHOR: CYC_06 -->
 ## CYC-06
@@ -69,9 +62,6 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_06 -->
 <!-- ANCHOR: CYC_06_BATCHES -->
 ## CYC-06 batches
-- B1 | tasks: TK-0013 | after: none
-- B2 | tasks: TK-0014, TK-0022 | after: B1
-- B3 | tasks: TK-0023 | after: B2
 <!-- END: CYC_06_BATCHES -->
 <!-- ANCHOR: CYC_07 -->
 ## CYC-07
@@ -79,10 +69,6 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_07 -->
 <!-- ANCHOR: CYC_07_BATCHES -->
 ## CYC-07 batches
-- B1 | tasks: TK-0015, TK-0016, TK-0024, TK-0025 | after: none
-- B2 | tasks: TK-0026 | after: B1
-- B3 | tasks: TK-0028 | after: B2
-- B4 | tasks: TK-0017 | after: B3
 <!-- END: CYC_07_BATCHES -->
 <!-- ANCHOR: CYC_08 -->
 ## CYC-08
@@ -90,16 +76,12 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 <!-- END: CYC_08 -->
 <!-- ANCHOR: CYC_08_BATCHES -->
 ## CYC-08 batches
-- B1 | tasks: TK-0036 | after: none
-- B2 | tasks: TK-0037 | after: B1
-- B3 | tasks: TK-0038 | after: B2
 <!-- END: CYC_08_BATCHES -->
 <!-- ANCHOR: CYC_09 -->
 ## CYC-09
-- Đã DONE (DEC-0082 Đ9, DEC-0092): TK-0089, TK-0092, TK-0090, TK-0093 (PR #257), TK-0094 (PR #260). Mô tả thẻ gốc: `git show e2cf6a2:01_plan/PLAN.md`
-- TK-0088 | Lượt-5: luu_output ghi log hỏng giữa chừng thì mã 125 kèm dấu chưa đủ (PT-3 phần 2, DEC-0089; Go cần TK-0094 DONE, DEC-0090) | depends: TK-0093, TK-0094 | assignee: W1
-- TK-0091 | Lượt-6: batch_check báo WAIT_EXTRA cho thẻ thiếu lịch và được validate gọi (PT-5, SRC-0010 §5.2; Go cần thẻ CYC-09 khác chưa xong, DEC-0092) | depends: TK-0088 | assignee: W1
+- Đã DONE (DEC-0082 Đ9, DEC-0092): TK-0089, TK-0092, TK-0090, TK-0093 (PR #257), TK-0094 (PR #260), TK-0088 (PR #269), TK-0091 (PR #271). Mô tả thẻ gốc: `git show e2cf6a2:01_plan/PLAN.md`; TK-0088, TK-0091: `git show 6157f85:01_plan/PLAN.md`
 - TK-0095 | Sau cổng giữa kỳ: github_audit dòng 3 theo thiết kế hai ruleset (DEC-0093) | depends: TK-0091 | assignee: W1
+- TK-0096 | D2-06 bản thu gọn: route_preflight chọn tuyến chính, dự phòng hoặc dừng (DEC-0095) | depends: TK-0095 | assignee: W1
 <!-- END: CYC_09 -->
 <!-- ANCHOR: CYC_09_BATCHES -->
 ## CYC-09 batches
@@ -111,6 +93,7 @@ based_on: [DEC-0002, DEC-0006, DEC-0010, DEC-0013, DEC-0015, DEC-0016, DEC-0017,
 - B6 | tasks: TK-0094 | after: B4
 - B7 | tasks: TK-0091 | after: B5
 - B8 | tasks: TK-0095 | after: B7
+- B9 | tasks: TK-0096 | after: B8
 <!-- END: CYC_09_BATCHES -->
 <!-- ANCHOR: RISKS -->
 ## Risks
