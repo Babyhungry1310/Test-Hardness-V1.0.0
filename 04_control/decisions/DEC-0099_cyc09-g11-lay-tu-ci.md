@@ -43,7 +43,7 @@ Trong DEC này, "check `verify`" là job CI; "`verify` của thẻ" là lệnh t
 | Mã | Điều kiện |
 | --- | --- |
 | H1 | SHA head đầy đủ của PR, `head_sha` của lượt chạy và SHA do bước `checkout-sha` in ra là một |
-| H2 | Lượt mới nhất của `.github/workflows/verify.yml` trên SHA đó kết luận `success`, và riêng bước `tools-tests` là `success`, không phải `skipped` |
+| H2 | Lượt mới nhất của `.github/workflows/verify.yml` trên SHA đó kết luận `success`, và riêng bước `tools-tests` là `success`, không phải `skipped`. Có lần chạy trước trên cùng SHA thì reviewer đọc cả lần đó và xử lý theo mục 5 |
 | H3 | Base là SHA đã đưa vào `gate --base`, nằm trên `main` và bằng `git merge-base origin/main <head>` |
 | H4 | Lượt mới nhất của `.github/workflows/test.yml` trên SHA base kết luận `success`, `checkout-sha` in đúng SHA đó |
 | H5 | Diff không chạm `.github/`. Số test (passed cộng skipped) ở head không ít hơn base và số skipped không tăng; có lệch thì reviewer phải chỉ ra lý do trong diff |
@@ -68,7 +68,7 @@ ket_luan: DAT | KHONG_DAT · reviewer: <tham chiếu phiên> · <giờ>
 
 | Tình huống | Xử lý |
 | --- | --- |
-| Check `verify` đỏ do test hoặc bước kiểm | KHÔNG ĐẠT. LEAD chỉ chuyển log lỗi. Worker sửa trong cùng PR, nếu còn loop: sửa mã rồi chạy lại `verify` của thẻ là một loop mới. Hết loop thì `BLOCKED`. Head mới phải kiểm lại từ đầu |
+| Check `verify` đỏ do test hoặc bước kiểm | KHÔNG ĐẠT. LEAD chỉ chuyển log lỗi. Worker sửa trong cùng PR, nếu còn loop và còn trong 60 phút (mục 9): sửa mã rồi chạy lại `verify` của thẻ là một loop mới. Hết loop thì `BLOCKED`. Head mới phải kiểm lại từ đầu |
 | Đỏ do hạ tầng (mất máy chạy, lỗi mạng khi checkout hoặc cài gói), không có test hay bước kiểm nào báo hỏng | LEAD được chạy lại một lần trên cùng SHA, ghi cả hai lần. Vẫn đỏ thì dừng, báo OWNER |
 | Test hỏng rồi xanh khi chạy lại cùng SHA | Không tự coi là đạt; LEAD báo OWNER |
 | Đang chờ hoặc đang chạy | Chờ, chưa có verdict. Quá 60 phút thì LEAD tìm nguyên nhân (PR xung đột, dấu bỏ qua CI trong commit, hàng đợi) |
