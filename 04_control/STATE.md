@@ -2,11 +2,11 @@ PHASE: EXECUTE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-25, main @ 2d4689f)
+## Handover board (updated: 2026-12-25, main @ 9fd86cb)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
-- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ3 sau cổng giữa kỳ GO (DEC-0094) | TK-0089 R2 DONE (PR #243); TK-0092 R2 DONE (PR #250); TK-0090 R2 DONE (PR #255); TK-0093 R1 DONE (PR #257 @ a2c2182); TK-0094 R1 DONE (PR #260 @ e2cf6a2); TK-0088 R1 DONE (PR #269 @ d9cebd4); TK-0091 R1 DONE (PR #271 @ eaa715f); TK-0095 R1 DONE (PR #275 @ 601af6c); TK-0096 R1 DONE (PR #277 @ 30ea2d5); TK-0097 R1 DONE (PR #279 @ 2d4689f); TK-0098 ASSIGNED; TK-0100 ASSIGNED; TK-0101 ASSIGNED
+- CYC-09 | EXECUTE | Kaizen Đợt 2, phương án A+ (DEC-0082, SRC-0010) | GĐ3 sau cổng giữa kỳ GO (DEC-0094) | TK-0089 R2 DONE (PR #243); TK-0092 R2 DONE (PR #250); TK-0090 R2 DONE (PR #255); TK-0093 R1 DONE (PR #257 @ a2c2182); TK-0094 R1 DONE (PR #260 @ e2cf6a2); TK-0088 R1 DONE (PR #269 @ d9cebd4); TK-0091 R1 DONE (PR #271 @ eaa715f); TK-0095 R1 DONE (PR #275 @ 601af6c); TK-0096 R1 DONE (PR #277 @ 30ea2d5); TK-0097 R1 DONE (PR #279 @ 2d4689f); TK-0098 R1 DONE (PR #281 @ 9fd86cb); TK-0100 ASSIGNED; TK-0101 ASSIGNED
 ### 2. Open risks
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
@@ -24,7 +24,7 @@ PROFILE: SHORT
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
 - Con trỏ tiếp quản: SRC-0010 §9.1; thứ tự theo DEC-0095 mục 2; cổng giữa kỳ theo DEC-0082#ACCEPTANCE. Cổng giữa kỳ GO (DEC-0094); reviewer ở phiên độc lập.
-- Run kế: TK-0098 để OWNER xét `Go`; chưa có `Go`; trước `Go`, `test` trên SHA base phải `success` (DEC-0099 mục 5). Sau đó TK-0100, TK-0101; cả ba theo DEC-0098 (Haiku), mỗi Run một `Go`. TK-0098, TK-0100, TK-0101 lấy phần `tools/tests` của G11 từ CI (DEC-0099). TK-0099 chưa có thẻ, cần có trên `main` trước `Go` TK-0101. D2-01 còn một PR `upgrade/`. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
+- Run kế: TK-0100 để OWNER xét `Go`; chưa có `Go`; trước `Go`, `test` trên SHA base phải `success` (DEC-0099 mục 5). Sau đó TK-0101; các thẻ K5 theo DEC-0098 (Haiku), mỗi Run một `Go`. TK-0098, TK-0100, TK-0101 lấy phần `tools/tests` của G11 từ CI (DEC-0099). TK-0099 chưa có thẻ, cần có trên `main` trước `Go` TK-0101. D2-01 còn một PR `upgrade/`. Đã đạt N, chưa đạt T (DEC-0082 B8); chưa đạt T thì giữ CYC-09 mở. Token tác tử trên máy làm việc đã bỏ scope `workflow` ngày 2026-12-25 (DEC-0093 mục 8).
 - PT-3 (DEC-0088): TK-0093, TK-0088, TK-0094 đã lập; PT-4: DEC-0093 đã lập, TK-0095 đã lập; O-1 đã làm 2026-12-24, bằng chứng ở `03_output/CYC-09/checks/O1_bang-chung-quyen.md`; phép kiểm OWNER merge đạt (PR #267); RSK-0004 `CLOSED`. `.github/` là 🔒.
 - Không đổi cài đặt GitHub ngoài DEC-0093 (DEC-0082 B9); tác tử không merge được `main`, chỉ OWNER merge.
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).
