@@ -7,6 +7,7 @@ related: [DEC-0002]
 keywords: [quiz-bank, zone-2]
 ---
 ## Status (newest first)
+- 2026-12-26 | OPEN | level: MEDIUM | due: 2027-01-31 | owner: LEAD | OWNER chốt chuyển sang chu kỳ sau khi đóng CYC-09
 - 2026-11-12 | OPEN | level: MEDIUM | due: 2026-11-26 | owner: LEAD
 <!-- ANCHOR: IMPACT -->
 ## Impact

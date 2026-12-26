@@ -1,0 +1,47 @@
+---
+schema: 1
+id: CYC-09_PASS
+cycle: CYC-09
+date: 2026-12-26
+---
+<!-- ANCHOR: ACCEPTANCE -->
+## Acceptance
+| task | outcome | run | done | loops | review | deviations |
+|---|---|---|---|---|---|---|
+| TK-0089 | DONE | R2 | 2/2 | 2 · last PASS | PASS | 0 |
+| TK-0092 | DONE | R2 | 2/2 | 1 · last PASS | PASS | 1 |
+| TK-0090 | DONE | R2 | 2/2 | 1 · last PASS | PASS | 1 |
+| TK-0093 | DONE | R1 | 2/2 | 2 · last PASS | PASS | 3 |
+| TK-0094 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 2 |
+| TK-0088 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 3 |
+| TK-0091 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 4 |
+| TK-0095 | DONE | R1 | 2/2 | 2 · last PASS | PASS | 5 |
+| TK-0096 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 4 |
+| TK-0097 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 3 |
+| TK-0098 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 2 |
+| TK-0100 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 0 |
+| TK-0101 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 2 |
+| TK-0099 | DONE | R1 | 2/2 | 1 · last PASS | PASS | 1 |
+<!-- END: ACCEPTANCE -->
+<!-- ANCHOR: QUESTIONS -->
+## Questions
+| # | Câu hỏi | Kết quả | Bằng chứng |
+|---|---|---|---|
+| 1 | Mọi task đã DONE hoặc CANCELLED có DEC chưa? | PASS | 02_work/cycles/CYC-09.md: 14 DONE, 0 CANCELLED |
+| 2 | RVW của reviewer độc lập, không tham gia tạo phần được kiểm, có verdict: PASS chưa? | PASS | RVW-CYC-09 vòng 1; reviewer claude-opus-5-6, cùng model với Worker sáu thẻ, độc lập theo phiên |
+| 3 | Sản phẩm có đạt đúng "xong" đã thống nhất không? | PASS | DEC-0082#ACCEPTANCE: N ở DEC-0094; T ở 03_output/CYC-09/checks/W1W4_RESULTS.md |
+| 4 | Có sai biệt nào so với điều đã chốt mà OWNER cần biết không? | PASS | Có; liệt kê ở mục dưới bảng |
+| 5 | Rủi ro nào chuyển sang chu kỳ sau? | PASS | RSK-0001, RSK-0005, RSK-0006, RSK-0008 |
+| 6 | OWNER đã tự xem sản phẩm chưa? | PASS | OWNER xác nhận "Đã xem" ngày 2026-12-26 trong phiên LEAD |
+| 7 | Mọi thay đổi vào nhánh chính đều do OWNER merge chứ? | CONDITIONAL | RSK-0008 |
+| 8 | Một model mới, chỉ đọc rules/LEAD.md và STATE.md, có trả lời đúng 5 câu không? | PASS | 04_control/STATE.md |
+
+### Sai biệt OWNER cần biết (câu 4)
+1. TK-0093: bốn ca CI được chạy bù sau merge (#261–#264), không phải trước merge; `main` từng đỏ tại a2c2182. DEC-0092 và DEC-0094 ghi nhận; OWNER miễn yêu cầu nguyên văn chỉ cho cổng giữa kỳ.
+2. Review: review độc lập của TK-0097 đăng sau merge; TK-0096 không có bản review gốc trên PR; TK-0093 chỉ có bản review FAIL ở commit cũ trước merge; TK-0092 R2 chưa có xác nhận trên head cuối (DEC-0087).
+3. Bằng chứng: một số thẻ có bằng chứng gate, `done_check` hoặc nhãn commit không khớp (TK-0098, TK-0100, TK-0101); TK-0088 tệp Linux xuất sau khi Run bắt đầu (DEC-0094). Reviewer chạy lại một số phép kiểm và đạt; điều đó không làm bằng chứng ban đầu thành đầy đủ.
+4. TK-0095: trường hợp hai ruleset chỉ được chứng minh bằng dữ liệu mẫu. Trên cấu hình GitHub thật, dòng 3 của `github_audit` vẫn UNKNOWN vì API không trả `bypass_actors`; cấu hình thật chưa được công cụ xác minh đầy đủ.
+5. Giới hạn kiểm, không phải test thất bại: reviewer không có gói gốc của TK-0088 nên không chạy lại 40 ca đối chứng; kết quả toàn bộ `tools/tests` lấy từ CI, reviewer không tự chạy; không chạy trên Linux.
+6. K5: ba thẻ đạt phần mã ở R1; một thẻ cần LEAD nhắc mở PR; cả ba có sai biệt bằng chứng. "Quy trình 2/3" chỉ có nghĩa hai thẻ không cần nhắc mở PR, không phải hai thẻ có hồ sơ hoàn hảo. W3, W4 là UNKNOWN. Ba mẫu nhỏ chưa đủ để kết luận tuyến model rẻ đạt hay để mở rộng.
+7. F01 (commit 61a3281) mức tác động chưa rõ (DEC-0085, DEC-0094). Phạm vi D2 thu gọn (DEC-0095). Các findings khác ở RVW-CYC-09.
+<!-- END: QUESTIONS -->
