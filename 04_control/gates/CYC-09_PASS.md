@@ -34,7 +34,7 @@ date: 2026-12-26
 | 5 | Rủi ro nào chuyển sang chu kỳ sau? | PASS | RSK-0001, RSK-0005, RSK-0006, RSK-0008 |
 | 6 | OWNER đã tự xem sản phẩm chưa? | PASS | OWNER xác nhận "Đã xem" ngày 2026-12-26 trong phiên LEAD |
 | 7 | Mọi thay đổi vào nhánh chính đều do OWNER merge chứ? | CONDITIONAL | RSK-0008 |
-| 8 | Một model mới, chỉ đọc rules/LEAD.md và STATE.md, có trả lời đúng 5 câu không? | PASS | 04_control/STATE.md |
+| 8 | Một model mới, chỉ đọc rules/LEAD.md và STATE.md, có trả lời đúng 5 câu không? | PASS | 04_control/STATE.md; hai phiên mới ngày 2026-12-26: Sonnet đúng cả 5; Haiku (chạy trước) sai một phần câu 5, thêm ngoại lệ "trừ khi OWNER yêu cầu" cho việc đụng thẻ git, trái LEAD luật 33, và nói thừa một việc ở câu 4; OWNER chốt ghi PASS |
 
 ### Sai biệt OWNER cần biết (câu 4)
 1. TK-0093: bốn ca CI được chạy bù sau merge (#261–#264), không phải trước merge; `main` từng đỏ tại a2c2182. DEC-0092 và DEC-0094 ghi nhận; OWNER miễn yêu cầu nguyên văn chỉ cho cổng giữa kỳ.
