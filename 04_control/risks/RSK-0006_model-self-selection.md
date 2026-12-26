@@ -7,7 +7,7 @@ related: [DEC-0017, DEC-0018, RSK-0005]
 keywords: [model-selection, reviewer-independence, route-check, quota]
 ---
 ## Status (newest first)
-- 2026-12-26 | OPEN | level: MEDIUM | due: 2027-01-31 | owner: LEAD | OWNER chốt chuyển sang chu kỳ sau khi đóng CYC-09
+- 2026-12-26 | OPEN | level: MEDIUM | due: 2027-01-31 | owner: LEAD
 - 2026-11-14 | OPEN | level: MEDIUM | due: 2026-12-12 | owner: LEAD
 <!-- ANCHOR: IMPACT -->
 ## Impact

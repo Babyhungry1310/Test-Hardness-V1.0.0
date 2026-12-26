@@ -38,10 +38,10 @@ date: 2026-12-26
 
 ### Sai biệt OWNER cần biết (câu 4)
 1. TK-0093: bốn ca CI được chạy bù sau merge (#261–#264), không phải trước merge; `main` từng đỏ tại a2c2182. DEC-0092 và DEC-0094 ghi nhận; OWNER miễn yêu cầu nguyên văn chỉ cho cổng giữa kỳ.
-2. Review: review độc lập của TK-0097 đăng sau merge; TK-0096 không có bản review gốc trên PR; TK-0093 chỉ có bản review FAIL ở commit cũ trước merge; TK-0092 R2 chưa có xác nhận trên head cuối (DEC-0087).
-3. Bằng chứng: một số thẻ có bằng chứng gate, `done_check` hoặc nhãn commit không khớp (TK-0098, TK-0100, TK-0101); TK-0088 tệp Linux xuất sau khi Run bắt đầu (DEC-0094). Reviewer chạy lại một số phép kiểm và đạt; điều đó không làm bằng chứng ban đầu thành đầy đủ.
+2. Review: review độc lập của TK-0097 đăng sau merge; TK-0096 không có bản review gốc trên PR; TK-0092 R2: review trên đúng head cuối 30cee2d (PR #250, review 6434405480) ghi "BLOCKED — kiểm tra kỹ thuật PASS, chưa đủ điều kiện nghiệm thu"; phần thiếu review độc lập xử lý ở DEC-0087. Đính chính RVW-CYC-09: finding thứ hai về TK-0093 sai; PR #257 có review PASS trên head cuối 419eb1f trước khi merge (review 6480418468, mục PR reviews).
+3. Bằng chứng: một số thẻ có bằng chứng gate, `done_check` hoặc nhãn commit không khớp (TK-0098, TK-0100, TK-0101); TK-0099 bằng chứng gate ghi trên commit cha; TK-0088 tệp Linux xuất sau khi Run bắt đầu (DEC-0094). Reviewer chạy lại một số phép kiểm và đạt; điều đó không làm bằng chứng ban đầu thành đầy đủ.
 4. TK-0095: trường hợp hai ruleset chỉ được chứng minh bằng dữ liệu mẫu. Trên cấu hình GitHub thật, dòng 3 của `github_audit` vẫn UNKNOWN vì API không trả `bypass_actors`; cấu hình thật chưa được công cụ xác minh đầy đủ.
-5. Giới hạn kiểm, không phải test thất bại: reviewer không có gói gốc của TK-0088 nên không chạy lại 40 ca đối chứng; kết quả toàn bộ `tools/tests` lấy từ CI, reviewer không tự chạy; không chạy trên Linux.
+5. Giới hạn kiểm của vòng RVW-CYC-09, không phải test thất bại: reviewer vòng này không có gói gốc của TK-0088 nên không chạy lại 40 ca đối chứng (review của PR TK-0088 đã chạy lại đạt); kết quả toàn bộ `tools/tests` lấy từ CI; head của TK-0089 và TK-0092 không có log CI `tools-tests`; không chạy trên Linux.
 6. K5: ba thẻ đạt phần mã ở R1; một thẻ cần LEAD nhắc mở PR; cả ba có sai biệt bằng chứng. "Quy trình 2/3" chỉ có nghĩa hai thẻ không cần nhắc mở PR, không phải hai thẻ có hồ sơ hoàn hảo. W3, W4 là UNKNOWN. Ba mẫu nhỏ chưa đủ để kết luận tuyến model rẻ đạt hay để mở rộng.
-7. F01 (commit 61a3281) mức tác động chưa rõ (DEC-0085, DEC-0094). Phạm vi D2 thu gọn (DEC-0095). Các findings khác ở RVW-CYC-09.
+7. F01 (commit 61a3281) mức tác động chưa rõ (DEC-0085, DEC-0094). Phạm vi D2 thu gọn (DEC-0095). Sau TK-0099, RVW thiếu hoặc sai kiểu `reviewer_model` không còn bị `validate --strict` chặn (đúng DEC-0100). Các findings khác ở RVW-CYC-09.
 <!-- END: QUESTIONS -->

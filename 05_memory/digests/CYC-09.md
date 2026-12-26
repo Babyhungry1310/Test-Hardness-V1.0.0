@@ -55,6 +55,7 @@ keywords: [kaizen, dot-2, a-plus, gate, ruleset, k5, haiku]
 - RSK-0008 | Năm PR vào `main` do tài khoản tác tử merge trước khi có ruleset; LOW; hạn 2027-01-31
 - Lỗi lọt còn mở (DEC-0094 mục 6): `validate` từ thư mục con bỏ qua phép kiểm thẻ thiếu lịch; thẻ thiếu lịch chưa commit không bị báo; symlink lạ gây traceback (phần YAMLError của PLAN đã sửa ở TK-0098); `luu_output` trả 125 thay 124 và Ctrl+C không dừng cây tiến trình
 - Việc sau D2-01: `github_audit` dòng 9 còn theo tài khoản chung; `.github/README.md` còn câu tài khoản chung
+- RSK-0005, RSK-0006: OWNER chốt giữ mở ngày 2026-12-26; điều kiện đóng cũ (cổng CYC-07) đã qua, cần viết lại
 - Hoãn: phần D2 ngoài bảng thu gọn (DEC-0095); điều tra điểm dừng 15% (đề xuất Đợt 3); đồng bộ X1, X2 của RVW-CYC-08
 <!-- END: RISKS -->
 <!-- ANCHOR: LESSONS -->
