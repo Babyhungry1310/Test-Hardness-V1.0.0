@@ -2,7 +2,7 @@ PHASE: CLOSE
 CYCLE: CYC-09
 PROFILE: SHORT
 
-## Handover board (updated: 2026-12-26, main @ 8768768)
+## Handover board (updated: 2026-12-26, main @ 418a67a)
 ### 1. Progress
 - CYC-01…CYC-07 | PASS | chi tiết theo thẻ cycle và RVW tương ứng
 - CYC-08 | PASS | Kaizen Đợt 1 | 47 DONE, TK-0048 CANCELLED | RVW-CYC-08 vòng 1 PASS (grok-4.6-build) | thẻ cycle/CYC-08 @ a012da0; Q7 CONDITIONAL (DEC-0081)
@@ -11,7 +11,6 @@ PROFILE: SHORT
 - RSK-0005 | OPEN | MEDIUM | owner: LEAD | Kết quả PROVISIONAL trên nền tích hợp tạm bị hiểu là nghiệm thu hoặc lệch với main thực tế
 - RSK-0006 | OPEN | MEDIUM | owner: LEAD | LEAD tự chọn model: REVIEWER cùng dòng với WORKER, model thực tế khác tên tuyến, hạn mức chưa xác minh
 - RSK-0001 | OPEN | MEDIUM | owner: LEAD | Ngân hàng câu hỏi thật có thể chứa tên học viên
-- RSK-0008 | OPEN | LOW | owner: OWNER | Năm PR của CYC-09 vào main do tài khoản tác tử merge trước khi có ruleset
 ### 3. Recent decisions
 - DEC-0102 | ACTIVE | Ghi nhận đóng CYC-09: thẻ cycle/CYC-09
 - DEC-0101 | ACTIVE | Khung 2.0.1: MAIN_PROTECTION theo thiết kế hai ruleset của DEC-0093
@@ -24,7 +23,7 @@ PROFILE: SHORT
 - DEC-0094 | ACTIVE | CYC-09: cổng giữa kỳ, kết luận GO
 - Danh sách DEC ACTIVE đầy đủ: `04_control/decisions/`.
 ### 4. Next action
-- CYC-09 đã đóng: cổng `04_control/gates/CYC-09_PASS.md`, thẻ `cycle/CYC-09` (DEC-0102), tóm tắt ở `05_memory/digests/CYC-09.md`. Chưa mở chu kỳ sau; không còn Run nào mở. Việc sau ở digest mục Risks.
+- CYC-09 đã đóng: cổng `04_control/gates/CYC-09_PASS.md`, thẻ `cycle/CYC-09` (DEC-0102), tóm tắt ở `05_memory/digests/CYC-09.md`. Chưa mở chu kỳ sau; không còn Run nào mở. Việc sau ở digest mục Risks. RSK-0008 đã đóng theo bản xuất ruleset của OWNER; còn chưa làm: xem lại năm PR, kiểm kê hai App, lịch sử ruleset (`03_output/CYC-09/checks/RSK-0008_bang-chung-dong.md`).
 - Không đổi cài đặt GitHub ngoài DEC-0093 (DEC-0082 B9); tác tử không merge được `main`, chỉ OWNER merge.
 - Số nền @ 8915eec (DEC-0082 B10): `tools/tests` Linux 0 failed; Windows 1 FAIL lỗi môi trường (thiếu `sh`).
 - Còn mở: đồng bộ X1, X2 của RVW-CYC-08 (hoãn); điều tra điểm dừng 15% (đề xuất Đợt 3). F01: commit `61a3281`, quyền/hook/động cơ/mức ảnh hưởng chưa rõ; điều kiện 8 đã chấm ở DEC-0094. Hook pre-push giữ baseline (DEC-0061); O3.4 vẫn tắt (DEC-0055). Gate: `tools/gate.py` v5 từ origin/main; WORKER chạy `run_checks.py` trước khi đẩy.
